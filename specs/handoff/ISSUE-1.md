@@ -4,8 +4,8 @@
 
 - **Issue:** #1 `[DOCS] Discovery & foundation documents` — https://github.com/phuccngo/Manga-Translation-System/issues/1
 - **Branch:** `docs/issue-1-discovery-foundation`
-- **Labels:** docs, priority:high, size:medium, status:in-progress
-- **Trạng thái:** In Progress
+- **Labels:** docs, priority:high, size:medium, status:in-review
+- **Trạng thái:** In Review — PR #2 https://github.com/phuccngo/Manga-Translation-System/pull/2 (chờ người dùng review/merge)
 - **Bắt đầu:** 2026-12-13 (người dùng duyệt Issue và yêu cầu triển khai)
 
 ## Objective
@@ -53,8 +53,9 @@ Theo Discovery plan đã được duyệt (2026-12-12), ghi tại `docs/ARCHITEC
 - [x] Tạo Issue #1, chuyển `status:in-progress`.
 - [x] Tạo branch từ `main` mới nhất.
 - [x] Viết toàn bộ tài liệu in-scope.
-- [ ] Kiểm tra (JSON, link, gitignore, secret).
-- [ ] Commit, push, mở PR.
+- [x] Kiểm tra (JSON, link, gitignore, secret).
+- [x] Commit, push, mở PR #2.
+- [ ] Người dùng review và merge PR #2.
 
 ## Files changed
 
@@ -62,7 +63,10 @@ Theo Discovery plan đã được duyệt (2026-12-12), ghi tại `docs/ARCHITEC
 
 ## Commits
 
-(cập nhật sau khi commit)
+- `0f988f1` chore: add repo config, issue and PR templates
+- `2892c38` docs: add CLAUDE.md, README and architecture/development/testing/CI docs
+- `db88dff` docs: add requirements, roadmap, ADRs, master prompt and ISSUE-1 handoff
+- (commit cập nhật HANDOFF này)
 
 ## Tests & results (2026-12-13)
 
@@ -73,7 +77,7 @@ Theo Discovery plan đã được duyệt (2026-12-12), ghi tại `docs/ARCHITEC
 | TC-03 | `git check-ignore -v .env data/x cache/x browser-profile/a` | PASS — cả 4 bị ignore |
 | TC-04 | grep pattern secret trên diff staged | PASS — chỉ khớp từ ngữ trong tài liệu, không có giá trị secret (gitleaks chưa cài) |
 
-AC-01…AC-05: đạt. AC-06: chờ mở PR.
+AC-01…AC-06: đạt (PR #2 đã mở, chưa merge).
 
 ## Self-review
 
@@ -96,7 +100,7 @@ AC-01…AC-05: đạt. AC-06: chờ mở PR.
 
 ## Remaining work
 
-Kiểm tra, commit, push, mở PR, cập nhật HANDOFF và Issue.
+Chờ người dùng review PR #2; xử lý góp ý nếu có (commit mới trên cùng nhánh, không force push).
 
 ## Next step
 
