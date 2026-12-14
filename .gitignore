@@ -1,0 +1,48 @@
+# --- Secrets & local config ---
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# --- Runtime data (never commit) ---
+data/
+cache/
+exports/
+*.log
+
+# --- Browser automation profiles / sessions / cookies ---
+browser-profile/
+.browser/
+playwright/.auth/
+*.cookies
+storage_state*.json
+
+# --- Model weights ---
+models/
+*.onnx
+*.pt
+*.safetensors
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+reports/
+.benchmarks/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
