@@ -74,7 +74,7 @@ Chi tiết: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 - Tên nhánh: `{prefix}/issue-{id}-{mo-ta-ngan}` — prefix `feat|fix|refactor|test|docs|chore|spike`; mô tả kebab-case ASCII không dấu, ≤ 40 ký tự.
 - Nhánh luôn tạo từ `main` mới nhất. Không làm trực tiếp trên `main`. **Không force push, không `--no-verify`.**
-- Nhánh đã push: cập nhật bằng `git merge origin/main` (không rebase). PR merge bằng **squash**. (OVR-12 — đề xuất, chờ người dùng xác nhận.)
+- Nhánh đã push: cập nhật bằng `git merge origin/main` (không rebase). PR merge bằng **squash**. (OVR-12 — người dùng xác nhận 2026-12-14.)
 - Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`), commit nhỏ, có thể review.
 - PR dùng `Closes #id`. **Không bao giờ tự merge PR** — chỉ người dùng merge.
 

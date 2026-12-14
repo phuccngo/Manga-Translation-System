@@ -17,7 +17,7 @@ Nguồn gốc: [source/master-prompt.md](source/master-prompt.md). Khi mâu thu�
 | OVR-09 | 2026-12-12 | Bản phát hành chỉ có `externalUrl` hiển thị trong bảng tổng hợp, đánh dấu "không tải được", không cho chọn. | §2.2 |
 | OVR-10 | 2026-12-12 | Định danh nguồn phát hành = **tập** scanlation group. | §2.2 |
 | OVR-11 | 2026-12-12 | Coverage gate ban đầu: ≥ 70% tổng, ≥ 80% code mới. | §8.3 |
-| OVR-12 | 2026-12-13 | **(Đề xuất — chờ người dùng xác nhận khi review PR #1)** Nhánh đã push cập nhật bằng merge `main` (không rebase, vì cấm force push); PR merge bằng squash; thêm prefix `spike/`; chỉ đổi tên nhánh khi chưa mở PR. | §5.3.3, §6 |
+| OVR-12 | 2026-12-13 (xác nhận 2026-12-14) | Nhánh đã push cập nhật bằng merge `main` (không rebase, vì cấm force push); PR merge bằng squash; thêm prefix `spike/`; chỉ đổi tên nhánh khi chưa mở PR. | §5.3.3, §6 |
 
 ## 2. Quyết định người dùng (Discovery, 2026-12-11)
 
