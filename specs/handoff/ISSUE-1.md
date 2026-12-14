@@ -4,8 +4,8 @@
 
 - **Issue:** #1 `[DOCS] Discovery & foundation documents` — https://github.com/phuccngo/Manga-Translation-System/issues/1
 - **Branch:** `docs/issue-1-discovery-foundation`
-- **Labels:** docs, priority:high, size:medium, status:in-review
-- **Trạng thái:** In Review — PR #2 https://github.com/phuccngo/Manga-Translation-System/pull/2 (chờ người dùng review/merge)
+- **Labels:** docs, priority:high, size:medium (`status:in-review` đã gỡ 2026-12-14 khi Issue đóng)
+- **Trạng thái:** **Completed** — PR #2 https://github.com/phuccngo/Manga-Translation-System/pull/2 đã merge 2026-12-14; Issue #1 closed. (Cập nhật trong Issue #3, theo OVR-13.)
 - **Bắt đầu:** 2026-12-13 (người dùng duyệt Issue và yêu cầu triển khai)
 
 ## Objective
@@ -20,12 +20,12 @@ Out of scope: code nghiệp vụ, scaffold Python, Git hooks, GitHub Actions, da
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Tất cả file in-scope tồn tại trên branch.
-- [ ] AC-02: `.claude/settings.json` hợp lệ, có `showClearContextOnPlanAccept: true`.
-- [ ] AC-03: Link nội bộ trong tài liệu không gãy.
-- [ ] AC-04: REQUIREMENTS.md có mục Overrides đầy đủ.
-- [ ] AC-05: `.gitignore` loại trừ `.env`, `data/`, `cache/`, browser profile; `.env.example` không có giá trị thật.
-- [ ] AC-06: PR `Closes #1` được tạo, chưa merge.
+- [x] AC-01: Tất cả file in-scope tồn tại trên branch.
+- [x] AC-02: `.claude/settings.json` hợp lệ, có `showClearContextOnPlanAccept: true`.
+- [x] AC-03: Link nội bộ trong tài liệu không gãy.
+- [x] AC-04: REQUIREMENTS.md có mục Overrides đầy đủ.
+- [x] AC-05: `.gitignore` loại trừ `.env`, `data/`, `cache/`, browser profile; `.env.example` không có giá trị thật.
+- [x] AC-06: PR `Closes #1` được tạo, chưa merge.
 
 (Trạng thái AC cập nhật ở mục Tests & results.)
 
@@ -55,7 +55,7 @@ Theo Discovery plan đã được duyệt (2026-12-12), ghi tại `docs/ARCHITEC
 - [x] Viết toàn bộ tài liệu in-scope.
 - [x] Kiểm tra (JSON, link, gitignore, secret).
 - [x] Commit, push, mở PR #2.
-- [ ] Người dùng review và merge PR #2.
+- [x] Người dùng review và merge PR #2 (2026-12-14).
 
 ## Files changed
 
@@ -67,7 +67,8 @@ Theo Discovery plan đã được duyệt (2026-12-12), ghi tại `docs/ARCHITEC
 - `2892c38` docs: add CLAUDE.md, README and architecture/development/testing/CI docs
 - `db88dff` docs: add requirements, roadmap, ADRs, master prompt and ISSUE-1 handoff
 - `300b4c4` docs: update ISSUE-1 handoff with commits, tests and PR
-- (commit chốt OVR-12 và label trạng thái — 2026-12-14)
+- `e7b7b3c` Merge pull request #2 (merge vào `main`, 2026-12-14)
+- `8a2bfc8` docs: confirm branch conventions (OVR-12) and status labels — **push sau khi PR #2 đã merge**, chỉ nằm trên `docs/issue-1-discovery-foundation`, không vào `main`. Nội dung được chuyển sang Issue #3 (commit `3120520`, cherry-pick, không sửa lịch sử).
 
 ## Tests & results (2026-12-13)
 
@@ -78,7 +79,7 @@ Theo Discovery plan đã được duyệt (2026-12-12), ghi tại `docs/ARCHITEC
 | TC-03 | `git check-ignore -v .env data/x cache/x browser-profile/a` | PASS — cả 4 bị ignore |
 | TC-04 | grep pattern secret trên diff staged | PASS — chỉ khớp từ ngữ trong tài liệu, không có giá trị secret (gitleaks chưa cài) |
 
-AC-01…AC-06: đạt (PR #2 đã mở, chưa merge).
+AC-01…AC-06: đạt (PR #2 đã mở, sau đó người dùng merge).
 
 ## Self-review
 
@@ -100,11 +101,11 @@ AC-01…AC-06: đạt (PR #2 đã mở, chưa merge).
 
 ## Remaining work
 
-Chờ người dùng review PR #2; xử lý góp ý nếu có (commit mới trên cùng nhánh, không force push).
+Không còn. Việc phát sinh sau merge (`8a2bfc8` không vào `main`, quy tắc PR/Git) xử lý ở Issue #3.
 
 ## Next step
 
-Sau khi PR #2 được người dùng merge: cập nhật HANDOFF = Completed; đề xuất Issue P0 tiếp theo (project scaffold) để người dùng xác nhận.
+Không có (Issue đã đóng). Issue kế tiếp: Issue #3; sau đó đề xuất Issue P0 project scaffold.
 
 ## Definition of Done
 
@@ -112,4 +113,9 @@ Theo Issue #1. CI chưa tồn tại → mục "GitHub Actions CI đạt Hard Gat
 
 ## Completion Summary
 
-(chỉ cập nhật khi hoàn thành)
+- **Pull Request:** PR #2 — merged 2026-12-14 08:53 UTC.
+- **Merge commit:** `e7b7b3c`. Kiểu *merge commit*, không phải squash như OVR-12 quy định — ghi nhận, không cần sửa.
+- **Test results:** TC-01…TC-04 PASS (2026-12-13).
+- **Acceptance Criteria:** AC-01…AC-06 đạt.
+- **Vấn đề còn tồn tại:** commit `8a2bfc8` (chốt OVR-12, label `status:*`) push sau khi merge nên không có trong `main` → chuyển sang Issue #3. Nhánh `docs/issue-1-discovery-foundation` giữ nguyên, người dùng tự quyết xóa hay giữ. Đề xuất `.gitattributes` vẫn để cho Issue scaffold.
+- **Trạng thái cuối cùng:** Done (Issue #1 closed).
