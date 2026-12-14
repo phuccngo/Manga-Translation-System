@@ -43,8 +43,8 @@ Theo Discovery plan đã được duyệt (2026-12-12), ghi tại `docs/ARCHITEC
 | Coverage 70% / 80% code mới | Người dùng | OVR-11, CI-CD.md |
 | Link-only reference, context theo bộ truyện, loại MangaDex `vi`, version + checksum, bảng tổng hợp, long-strip ngoài phạm vi | Người dùng | OVR-01…06, ADR-0005, ADR-0007 |
 | `externalUrl` không cho chọn; nguồn = tập group | Người dùng | OVR-09, OVR-10 |
-| Quy ước nhánh (merge thay rebase, squash merge, `spike/`) | Đề xuất của subagent tư vấn — **chưa được người dùng xác nhận rõ** | OVR-12 (đánh dấu Đề xuất), DEVELOPMENT.md §3 |
-| Trạng thái Issue tạm dùng label `status:*` | Claude (do GitHub Issue chỉ có open/closed) — **chờ người dùng quyết định có dùng GitHub Projects không** | DEVELOPMENT.md §1.2 |
+| Quy ước nhánh (merge thay rebase, squash merge, `spike/`) | Subagent tư vấn đề xuất; **người dùng xác nhận 2026-12-14** | OVR-12, CLAUDE.md §7, DEVELOPMENT.md §3 |
+| Trạng thái Issue dùng label `status:*`, chưa dùng GitHub Projects | **Người dùng xác nhận 2026-12-14** | DEVELOPMENT.md §1.2 |
 | `specs/source/master-prompt.md`: template §5.5 thay bằng link tới file template để tránh hai bản sao | Claude | Ghi chú đầu file |
 
 ## Progress
@@ -66,7 +66,8 @@ Theo Discovery plan đã được duyệt (2026-12-12), ghi tại `docs/ARCHITEC
 - `0f988f1` chore: add repo config, issue and PR templates
 - `2892c38` docs: add CLAUDE.md, README and architecture/development/testing/CI docs
 - `db88dff` docs: add requirements, roadmap, ADRs, master prompt and ISSUE-1 handoff
-- (commit cập nhật HANDOFF này)
+- `300b4c4` docs: update ISSUE-1 handoff with commits, tests and PR
+- (commit chốt OVR-12 và label trạng thái — 2026-12-14)
 
 ## Tests & results (2026-12-13)
 
@@ -83,14 +84,13 @@ AC-01…AC-06: đạt (PR #2 đã mở, chưa merge).
 
 | Mức | Phát hiện | Xử lý |
 |---|---|---|
-| Medium | CLAUDE.md ghi quy ước merge/squash như đã chốt trong khi OVR-12 chưa được xác nhận | Đã thêm ghi chú "đề xuất, chờ xác nhận" |
+| Medium | CLAUDE.md ghi quy ước merge/squash như đã chốt trong khi OVR-12 chưa được xác nhận | Đã thêm ghi chú chờ xác nhận; người dùng xác nhận 2026-12-14 → đã đổi thành đã chốt |
 | Low | Git cảnh báo LF→CRLF trên Windows; chưa có `.gitattributes` | Ngoài phạm vi; đề xuất thêm `.gitattributes` trong Issue scaffold |
 | Info | `master-prompt.md` không hoàn toàn nguyên văn (template §5.5 thay bằng link) | Ghi rõ ở đầu file |
 | Info | Không có Critical/High | — |
 
 ## Open issues
 
-- Người dùng cần xác nhận quy ước nhánh (OVR-12) và cách quản lý trạng thái Issue (label hay GitHub Projects — cần `gh auth refresh -s project`).
 - `gh` chưa có trong PATH (`C:\Program Files\GitHub CLI\gh.exe`).
 
 ## Blockers & risks
@@ -104,7 +104,7 @@ Chờ người dùng review PR #2; xử lý góp ý nếu có (commit mới trê
 
 ## Next step
 
-Sau khi PR #1 được người dùng merge: cập nhật HANDOFF = Completed; đề xuất Issue P0 tiếp theo (project scaffold) để người dùng xác nhận.
+Sau khi PR #2 được người dùng merge: cập nhật HANDOFF = Completed; đề xuất Issue P0 tiếp theo (project scaffold) để người dùng xác nhận.
 
 ## Definition of Done
 

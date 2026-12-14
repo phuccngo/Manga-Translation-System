@@ -24,7 +24,7 @@ Issue mới: `status:backlog` hoặc (nếu đủ điều kiện) `status:ready`
 | In Review | `status:in-review` | PR đã mở |
 | Done | closed (PR merged) | Người dùng merge |
 
-> GitHub Issue chỉ có open/closed nên trạng thái trung gian tạm dùng label `status:*`. Có thể chuyển sang GitHub Projects khi token có scope `project` (cần người dùng quyết định).
+> GitHub Issue chỉ có open/closed nên trạng thái trung gian dùng label `status:*` (người dùng xác nhận 2026-12-14; chưa dùng GitHub Projects).
 
 Labels: `feature`, `bug`, `refactor`, `test`, `docs`, `chore`, `spike`*, `priority:{critical,high,medium,low}`, `size:{small,medium,large}`, `blocked`, `needs-clarification`. (*`spike` sẽ được tạo khi có Issue spike đầu tiên.)
 
