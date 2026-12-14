@@ -66,6 +66,12 @@ Trạng thái: `Backlog → Ready → In Progress → In Review → Done` (hiệ
 
 **Cuối phiên:** kiểm tra diff, chạy test liên quan, review, cập nhật HANDOFF (tiến độ, quyết định, file, commit, test, blocker, bước tiếp theo). Không tạo HANDOFF mới.
 
+**Mở PR (OVR-13):** chỉ khi mọi AC đạt, test đã chạy, self-review toàn bộ diff xong và HANDOFF đã ở trạng thái cuối (`Completed — chờ merge`) **trong commit cuối trước PR**. Không mở PR khi còn việc dở.
+
+**Sau khi mở PR:** chỉ commit để xử lý góp ý review của người dùng, và chỉ khi PR còn OPEN.
+
+**PR đã merge/đóng hoặc Issue đã đóng:** **cấm commit/push vào nhánh đó**. Mọi việc phát sinh (kể cả ghi merge commit vào HANDOFF cũ) đi vào Issue mới, làm trong Issue kế tiếp.
+
 **Vấn đề ngoài phạm vi:** ghi nhận và tạo Issue mới ở Backlog; không làm song song.
 
 Chi tiết: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
@@ -77,6 +83,19 @@ Chi tiết: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 - Nhánh đã push: cập nhật bằng `git merge origin/main` (không rebase). PR merge bằng **squash**. (OVR-12 — người dùng xác nhận 2026-12-14.)
 - Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`), commit nhỏ, có thể review.
 - PR dùng `Closes #id`. **Không bao giờ tự merge PR** — chỉ người dùng merge.
+- **Trước mỗi `git push`:** chạy `gh pr view <branch> --json state`; chỉ push khi chưa có PR hoặc PR đang `OPEN`. `MERGED`/`CLOSED` → dừng, mở Issue mới.
+- **Số Issue/PR:** GitHub dùng chung một dãy số cho Issue và PR. Nhánh, HANDOFF và `Refs` luôn theo số Issue thật. Trong tài liệu, commit, PR, báo cáo luôn ghi kèm loại ("Issue #3", "PR #4"); `#3` trơn chỉ dùng trong cú pháp `Closes #3`/`Refs #3`. Tiêu đề PR kết thúc bằng `[Issue #N]`.
+
+### Lệnh git/gh Claude không được chạy
+
+Chi tiết và lý do: [docs/DEVELOPMENT.md §3.6](docs/DEVELOPMENT.md#36-lệnh-bị-cấm).
+
+- Viết lại lịch sử: `git push --force`/`-f`/`--force-with-lease`, push `+refspec`; `git rebase` (mọi dạng); `git commit --amend`; `git reset --hard` hoặc `git reset` lùi qua commit đã push; `git filter-branch`, `git filter-repo`; `git replace`; `git reflog expire`, `git gc --prune=now`.
+- Bỏ qua hook: `--no-verify` (commit/push), `-c core.hooksPath=…`.
+- Xóa dữ liệu/nhánh: `git branch -d`/`-D`; `git push origin --delete`, `git push origin :<branch>`; `git tag -d`; `git clean -f…`; `git checkout -- .`, `git restore`, `git stash drop`/`clear` khi đụng thay đổi của người dùng.
+- Commit, push hoặc merge trực tiếp vào `main`; commit/push vào nhánh có PR đã merge/đóng hoặc Issue đã đóng.
+- `gh pr merge`, `gh issue close`, `gh issue delete`, `gh repo delete`, `gh repo edit`, `gh api` với method `DELETE`/`PATCH`/`PUT` trên cài đặt repo hoặc branch.
+- `git config --global`, `git config --system`.
 
 ## 8. Test & review
 
@@ -91,7 +110,8 @@ Thay đổi kiến trúc → cập nhật `docs/ARCHITECTURE.md` + ADR. Thay đ�
 ## 10. Claude KHÔNG được tự ý
 
 - Bắt đầu Issue mới, chuyển Issue sang In Progress, tạo branch/HANDOFF cho Issue khác.
-- Merge PR, đóng hoặc xóa Issue, xóa branch, force push, bỏ qua hook.
+- Merge PR, đóng hoặc xóa Issue, xóa branch, force push, bỏ qua hook — và mọi lệnh trong danh sách "Lệnh git/gh Claude không được chạy" (§7).
+- Commit/push vào nhánh có PR đã merge/đóng hoặc Issue đã đóng.
 - Phê duyệt giải pháp kiến trúc lớn, thay đổi phạm vi đã thống nhất mà không thông báo.
 - Sửa code khi chưa có `START IMPLEMENTATION` (với Issue cần plan).
 - Sửa cấu hình user-level (`~/.claude/settings.json`) khi chưa được phép.

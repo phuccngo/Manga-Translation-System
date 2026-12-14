@@ -18,6 +18,7 @@ Nguồn gốc: [source/master-prompt.md](source/master-prompt.md). Khi mâu thu�
 | OVR-10 | 2026-12-12 | Định danh nguồn phát hành = **tập** scanlation group. | §2.2 |
 | OVR-11 | 2026-12-12 | Coverage gate ban đầu: ≥ 70% tổng, ≥ 80% code mới. | §8.3 |
 | OVR-12 | 2026-12-13 (xác nhận 2026-12-14) | Nhánh đã push cập nhật bằng merge `main` (không rebase, vì cấm force push); PR merge bằng squash; thêm prefix `spike/`; chỉ đổi tên nhánh khi chưa mở PR. | §5.3.3, §6 |
+| OVR-13 | 2026-12-14 | Chỉ mở PR khi Issue đã hoàn tất mọi AC và HANDOFF đã finalize trong commit cuối. Sau khi mở PR chỉ commit để xử lý góp ý khi PR còn OPEN; kiểm tra trạng thái PR trước mỗi `git push`. PR đã merge/đóng hoặc Issue đã đóng → cấm commit/push vào nhánh đó, việc phát sinh đi vào Issue mới. Không viết lại lịch sử; danh sách lệnh git/gh bị cấm ở `docs/DEVELOPMENT.md` §3.6. Issue/PR giữ số GitHub (dãy số chung), luôn ghi kèm loại ("Issue #3", "PR #4"), tiêu đề PR kết thúc bằng `[Issue #N]`. (Nguyên nhân: commit `8a2bfc8` push sau khi PR #2 đã merge nên không vào `main`.) | §5, §6 |
 
 ## 2. Quyết định người dùng (Discovery, 2026-12-11)
 

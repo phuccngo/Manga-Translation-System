@@ -38,9 +38,36 @@ Labels: `feature`, `bug`, `refactor`, `test`, `docs`, `chore`, `spike`*, `priori
 
 `.claude/settings.json` bật `showClearContextOnPlanAccept` để người dùng có thể xóa context khi chấp nhận plan — chỉ làm sau khi plan đã lưu vào tài liệu bền vững.
 
-### 1.4 Hoàn thành Issue
+### 1.4 Hoàn thành Issue (OVR-13)
 
-AC đạt → test chạy thành công → Quality Gates đạt → self-review toàn bộ diff → HANDOFF cập nhật → PR `Closes #id` → **người dùng review và merge**. Sau merge: HANDOFF = Completed (ghi PR, merge commit), đồng bộ `main` local, mới đề xuất Issue tiếp theo.
+Thứ tự bắt buộc:
+
+1. **Hoàn tất:** mọi AC đạt → test bắt buộc đã chạy thành công → Quality Gates đạt → self-review toàn bộ diff so với `main`, không còn Critical/High.
+2. **Finalize HANDOFF:** trạng thái `Completed — chờ merge`, điền Progress, Files, Commits, Tests, Self-review, Completion Summary (để trống PR/merge commit nếu chưa có). Commit HANDOFF là **commit cuối** trước khi mở PR.
+3. **Kiểm tra trạng thái PR rồi push** (xem §3.5).
+4. **Mở PR** `Closes #id`, tiêu đề kết thúc bằng `[Issue #N]`; đổi label Issue sang `status:in-review`.
+5. **Trong lúc PR OPEN:** chỉ commit để xử lý góp ý review của người dùng, mỗi lần push đều kiểm tra lại trạng thái PR.
+6. **Người dùng review và merge.** Claude không merge.
+7. **Sau merge:** Claude chỉ đồng bộ `main` local (`git switch main && git pull --ff-only`). **Không** commit/push gì thêm vào nhánh cũ, kể cả cập nhật HANDOFF. Số PR/merge commit của Issue vừa xong được ghi vào HANDOFF cũ ở Issue kế tiếp. Gỡ `status:in-review` khỏi Issue đã đóng (label, không phải commit), rồi đề xuất Issue tiếp theo.
+
+Không mở PR khi còn việc dở. PR mở sớm để lấy góp ý phải là **Draft** và người dùng yêu cầu rõ.
+
+### 1.4.1 Phát hiện vấn đề sau khi merge
+
+PR đã merge/đóng hoặc Issue đã đóng → nhánh đó **đóng băng**:
+
+1. Không commit, không push, không revert trên nhánh cũ; không sửa lịch sử.
+2. Tạo Issue mới (theo §1.1) mô tả vấn đề và tham chiếu Issue/PR cũ ("Issue #1", "PR #2").
+3. Làm trên nhánh mới tạo từ `main`. Nếu cần lấy lại commit đã lỡ push vào nhánh cũ: `git cherry-pick -n <sha>` rồi commit mới (`Refs #<issue mới>`, ghi "carried over from <sha>").
+4. Nhánh cũ giữ nguyên; người dùng tự quyết xóa hay giữ.
+
+### 1.4.2 Số Issue và PR
+
+GitHub dùng **chung một dãy số** cho Issue và PR (ví dụ Issue #1, PR #2, Issue #3, PR #4). Quy ước (người dùng chọn 2026-12-14):
+
+- Nhánh, HANDOFF và `Refs` trong commit luôn theo **số Issue thật**: `docs/issue-3-…`, `ISSUE-3.md`, `Refs #3`.
+- Trong tài liệu, commit, PR và báo cáo luôn ghi kèm loại: "Issue #3", "PR #4". Không viết `#3` trơn, trừ cú pháp `Closes #3`/`Refs #3`.
+- Tiêu đề PR kết thúc bằng `[Issue #N]`, ví dụ `docs: tighten workflow rules [Issue #3]`.
 
 ### 1.5 Hủy Issue
 
@@ -97,24 +124,60 @@ git push -u origin docs/issue-1-discovery-foundation
 
 ### 3.3 Khi `main` thay đổi
 
-Cấm force push nên **không rebase nhánh đã push**:
-- Chưa push lần nào: được `git rebase origin/main`.
-- Đã push: `git fetch origin && git merge origin/main`.
+Claude không dùng `git rebase` (§3.6). Cập nhật nhánh bằng `git fetch origin && git merge origin/main`, dù đã push hay chưa.
 
-PR merge bằng **squash merge**, title theo Conventional Commits (vd. `docs: discovery & foundation documents (#1)`).
+PR merge bằng **squash merge** (người dùng thực hiện), title theo Conventional Commits và kết thúc bằng `[Issue #N]` (vd. `docs: discovery & foundation documents [Issue #1]`).
 
 ### 3.4 Đổi loại Issue
 
-- Chưa mở PR: `git branch -m <mới>`, `git push -u origin <mới>`, `git push origin --delete <cũ>` (cần người dùng đồng ý vì xóa nhánh remote).
+- Chưa mở PR: `git branch -m <mới>`, `git push -u origin <mới>`; nhánh remote cũ do **người dùng** tự xóa (Claude không chạy `git push origin --delete`).
 - Đã mở PR: giữ tên nhánh, chỉ đổi label/title.
 
-### 3.5 Commit
+### 3.5 Commit và push
 
-Conventional Commits: `feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`, `perf:`, `ci:`. Scope tùy chọn theo module (`feat(ingestion): …`). Commit nhỏ, có thể review riêng.
+Conventional Commits: `feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`, `perf:`, `ci:`. Scope tùy chọn theo module (`feat(ingestion): …`). Commit nhỏ, có thể review riêng. Thân commit có `Refs #<issue>`.
 
-### 3.6 Cấm
+**Trước mỗi `git push`:**
 
-Làm trực tiếp trên `main`, force push, `--no-verify`, tự merge PR, nhiều Issue In Progress.
+```bash
+gh issue view <issue> --json state          # phải OPEN
+gh pr view <branch> --json state,number     # không có PR, hoặc state = OPEN
+```
+
+- Không có PR hoặc PR `OPEN` → được push.
+- PR `MERGED`/`CLOSED`, hoặc Issue `CLOSED` → **không push**, không commit thêm; xử lý theo §1.4.1.
+
+Sửa sai bằng commit mới, không amend.
+
+### 3.6 Lệnh bị cấm
+
+Claude **không được chạy** các lệnh sau, kể cả khi "chỉ trên nhánh của mình". Nếu thật sự cần, trình bày lý do và để người dùng tự chạy.
+
+| Nhóm | Lệnh | Lý do |
+|---|---|---|
+| Viết lại lịch sử | `git push --force`, `git push -f`, `git push --force-with-lease`, push với `+refspec` | Ghi đè lịch sử remote |
+| | `git rebase` (mọi dạng, kể cả `-i`, `--onto`, `pull --rebase`) | Viết lại commit; dùng `git merge origin/main` |
+| | `git commit --amend` | Viết lại commit; sửa bằng commit mới |
+| | `git reset --hard`; `git reset` lùi qua commit đã push | Mất thay đổi / lịch sử |
+| | `git filter-branch`, `git filter-repo`, `git replace` | Viết lại / thay thế object |
+| | `git reflog expire`, `git gc --prune=now` | Xóa khả năng khôi phục |
+| Bỏ qua hook | `--no-verify` (commit/push), `-c core.hooksPath=…` | Né Quality Gates |
+| Xóa dữ liệu/nhánh | `git branch -d`, `git branch -D` | Xóa nhánh — người dùng quyết |
+| | `git push origin --delete <b>`, `git push origin :<b>` | Xóa nhánh remote |
+| | `git tag -d` | Xóa tag |
+| | `git clean -f…` | Xóa file chưa track |
+| | `git checkout -- .`, `git restore`, `git stash drop`, `git stash clear` khi đụng thay đổi của người dùng | Mất thay đổi chưa commit |
+| Thao tác trên `main` | commit, push, merge trực tiếp vào `main` | Chỉ thay đổi `main` qua PR do người dùng merge |
+| Nhánh đã đóng | commit/push vào nhánh có PR đã merge/đóng hoặc Issue đã đóng | Thay đổi không vào `main` (sự cố Issue #1 / PR #2) |
+| GitHub CLI | `gh pr merge` | Chỉ người dùng merge |
+| | `gh issue close`, `gh issue delete` | Người dùng đóng Issue (qua merge PR) |
+| | `gh repo delete`, `gh repo edit` | Cài đặt repo |
+| | `gh api` với method `DELETE`/`PATCH`/`PUT` trên cài đặt repo hoặc branch | Cài đặt repo / branch protection |
+| Cấu hình | `git config --global`, `git config --system` | Cấu hình ngoài repo |
+
+Ngoài ra cấm: nhiều Issue In Progress cùng lúc.
+
+`git config` cục bộ của repo (vd. `core.hooksPath .githooks` ở Issue scaffold) được phép khi Issue yêu cầu.
 
 ## 4. Code review
 

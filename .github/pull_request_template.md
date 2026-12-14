@@ -1,3 +1,6 @@
+<!-- PR title: Conventional Commits, ending with [Issue #N], e.g. `docs: tighten workflow rules [Issue #3]`.
+     Refer to items as "Issue #N" / "PR #N" in text; bare #N only in `Closes #N` / `Refs #N`. -->
+
 ## Issue
 
 Closes #
@@ -22,6 +25,8 @@ HANDOFF: `specs/handoff/ISSUE-<id>.md`
 
 ## Self-review
 
+- [ ] Mọi AC đạt, HANDOFF đã finalize (`Completed — chờ merge`) trong commit cuối; không còn việc dở
+- [ ] Checked PR/Issue state before every push (no push to a merged/closed PR or closed Issue)
 - [ ] Diff reviewed against `main` (whole Issue, not only the last commit)
 - [ ] Findings classified (Critical / High / Medium / Low / Info); no open Critical/High
 - [ ] No module-boundary violations
