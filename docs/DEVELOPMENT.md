@@ -77,6 +77,30 @@ Cập nhật HANDOFF (lý do, trạng thái code), đề xuất xử lý branch;
 
 Issue B phụ thuộc A → A phải merge trước. Không tạo branch B từ branch chưa merge của A.
 
+### 1.7 Vấn đề phát sinh trong lúc làm Issue (OVR-14)
+
+Phân loại dựa trên Issue trên GitHub (Objective, Scope, Acceptance Criteria):
+
+| Loại | Khi nào |
+|---|---|
+| **Trong phạm vi** | Thuộc Objective / In scope; hoặc phải sửa để AC đạt, test bắt buộc pass; hoặc là lỗi do chính thay đổi của Issue này gây ra (kể cả phát hiện khi self-review) |
+| **Ngoài phạm vi** | Thuộc Out of scope; lỗi có sẵn từ trước và không chặn AC; cải tiến, refactor, tính năng mới; thuộc module/Issue khác |
+
+Không chắc thuộc loại nào → hỏi người dùng, không tự quyết.
+
+**Trong phạm vi:**
+
+1. Xử lý ngay trong Issue hiện tại; ghi vào HANDOFF (Decisions hoặc Self-review).
+2. Nếu làm lệch đáng kể plan đã duyệt → dừng, trình bày, chờ quyết định (§1.3 bước 5).
+3. Khi PR đã mở: chỉ xử lý khi PR còn OPEN (§1.4 bước 5). PR đã merge/đóng → coi là vấn đề mới, theo §1.4.1.
+
+**Ngoài phạm vi:**
+
+1. Không sửa trong Issue hiện tại, không làm song song.
+2. Ghi vào HANDOFF (Open issues) và tạo Issue mới ở Backlog ngay (§1.1) để không bị quên. Tạo Issue không có nghĩa là được triển khai.
+3. Chỉ bắt đầu Issue đó **sau khi** Issue hiện tại hoàn tất (PR được người dùng merge), theo quy trình bình thường: người dùng cho phép, `APPROVE PLAN`, `START IMPLEMENTATION`.
+4. Nếu vấn đề ngoài phạm vi **chặn** Issue hiện tại → giữ In Progress, gắn `blocked`, ghi HANDOFF, báo người dùng quyết định (tách Issue phụ thuộc theo §1.6, hoặc mở rộng phạm vi). Claude không tự mở rộng phạm vi.
+
 ## 2. HANDOFF
 
 - Đường dẫn: `specs/handoff/ISSUE-{id}.md`. Một Issue một file, dùng xuyên suốt mọi phiên.

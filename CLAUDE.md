@@ -72,7 +72,10 @@ Trạng thái: `Backlog → Ready → In Progress → In Review → Done` (hiệ
 
 **PR đã merge/đóng hoặc Issue đã đóng:** **cấm commit/push vào nhánh đó**. Mọi việc phát sinh (kể cả ghi merge commit vào HANDOFF cũ) đi vào Issue mới, làm trong Issue kế tiếp.
 
-**Vấn đề ngoài phạm vi:** ghi nhận và tạo Issue mới ở Backlog; không làm song song.
+**Vấn đề phát sinh (OVR-14):** phân loại theo Objective/Scope/AC của Issue.
+- *Trong phạm vi* (thuộc scope, cần để AC/test đạt, hoặc lỗi do chính thay đổi của Issue) → xử lý luôn trong Issue, ghi HANDOFF. Lệch đáng kể plan đã duyệt → dừng, hỏi.
+- *Ngoài phạm vi* → không sửa, không làm song song; ghi HANDOFF (Open issues) + tạo Issue Backlog; chỉ xử lý **sau khi** Issue hiện tại hoàn tất (PR đã merge).
+- Không chắc thuộc loại nào → hỏi người dùng. Vấn đề ngoài phạm vi chặn Issue → gắn `blocked`, chờ quyết định.
 
 Chi tiết: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
