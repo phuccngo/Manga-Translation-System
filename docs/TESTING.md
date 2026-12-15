@@ -55,8 +55,43 @@ Marker `slow` cho test > 5 s; không chạy trong pre-commit.
 - Test xác định: seed cố định, không phụ thuộc mạng, không phụ thuộc AI ngẫu nhiên.
 - Không viết test vô nghĩa để tăng coverage; ưu tiên logic nghiệp vụ, nhánh lỗi, bất biến.
 - Ảnh/dữ liệu truyện có bản quyền **không** được commit vào fixtures.
-- Không tuyên bố pass khi chưa chạy; ghi lệnh và kết quả vào HANDOFF.
+- Không tuyên bố pass khi chưa chạy; ghi lệnh và kết quả vào HANDOFF. Không skip test — xem §7.
 
 ## 6. Coverage
 
 Hard gate: ≥ 70% tổng (line + branch), không giảm > 1% so với `main`, ≥ 80% cho code mới (diff-cover). Xem [CI-CD.md](CI-CD.md).
+
+## 7. Chạy test và báo cáo kết quả (OVR-15)
+
+### 7.1 Trạng thái kết quả
+
+Dùng trong HANDOFF, PR và báo cáo cho người dùng:
+
+| Trạng thái | Ý nghĩa |
+|---|---|
+| `PASS` | Đã chạy **đúng** lệnh/công cụ của test case, có output chứng minh |
+| `FAIL` | Đã chạy, kết quả sai |
+| `NOT RUN` | Chưa chạy được — **bắt buộc** ghi lý do (vd. "thiếu gitleaks", "chưa có PostgreSQL test DB") |
+
+Chạy lệnh khác thay cho test gốc (vd. `grep` thay `gitleaks`) → ghi riêng là **kiểm tra thay thế** kèm kết quả. Test gốc vẫn là `NOT RUN`, không được tính là `PASS`.
+
+### 7.2 Cấm
+
+- Skip test dưới mọi hình thức: `pytest.mark.skip`/`skipif`/`xfail` để né lỗi, `--deselect`, `-k` để loại test, comment/xóa test, `|| true`, `continue-on-error`, `--no-verify`.
+- Sửa expected result cho khớp output sai.
+- Mock hoặc giả dữ liệu để test pass; hạ ngưỡng coverage hoặc gate.
+- Ghi `PASS` khi chưa chạy, chỉ chạy một phần, hoặc chỉ chạy kiểm tra thay thế.
+
+### 7.3 Thiếu công cụ hoặc môi trường
+
+1. Dừng và báo người dùng ngay: test nào, thiếu gì, cách cài hoặc cách lấy.
+2. Ghi `NOT RUN` vào HANDOFF (Tests & results và Blockers & risks).
+3. AC phụ thuộc test đó **chưa đạt** → không được mở PR.
+4. Chỉ đi tiếp khi:
+   - người dùng cài/cung cấp công cụ, rồi chạy lại test; hoặc
+   - người dùng quyết định rõ ràng chấp nhận `NOT RUN` — quyết định được ghi vào HANDOFF và PR. Claude không tự quyết.
+5. Không tự cài công cụ ở cấp hệ thống khi chưa được người dùng cho phép.
+
+### 7.4 Ngoại lệ skip theo thiết kế
+
+`skipif` hợp lệ theo thiết kế được giữ (vd. test chỉ chạy trên một hệ điều hành; test cần dịch vụ ngoài được tách khỏi bộ mặc định theo §2). Các test này vẫn phải xuất hiện trong báo cáo với số lượng skip và lý do. Mọi skip **mới** phải được người dùng đồng ý.

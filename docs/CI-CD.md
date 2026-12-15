@@ -64,6 +64,8 @@
 
 Ngưỡng sẽ được xem lại sau khi có baseline; không nâng quá cao khiến dự án khó phát triển.
 
+Hard Gate không được làm mềm bằng `continue-on-error`, `|| true` hay skip test (OVR-15). Skip mới cần người dùng đồng ý và phải hiện trong Job Summary (số lượng + lý do). Xem [TESTING.md §7](TESTING.md#7-chạy-test-và-báo-cáo-kết-quả-ovr-15).
+
 ### Exceptions
 
 File `quality/exceptions.yml`: mỗi mục có `id`, `tool`, `rule`, `path`, `reason`, `approved_by`, `review_by` (ngày). CI cảnh báo khi exception quá hạn.
