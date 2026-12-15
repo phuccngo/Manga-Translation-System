@@ -42,7 +42,7 @@ Labels: `feature`, `bug`, `refactor`, `test`, `docs`, `chore`, `spike`*, `priori
 
 Thứ tự bắt buộc:
 
-1. **Hoàn tất:** mọi AC đạt → test bắt buộc đã chạy thành công → Quality Gates đạt → self-review toàn bộ diff so với `main`, không còn Critical/High.
+1. **Hoàn tất:** mọi AC đạt → test bắt buộc đã chạy thành công, không còn `NOT RUN` chưa được người dùng chấp nhận ([TESTING.md §7](TESTING.md#7-chạy-test-và-báo-cáo-kết-quả-ovr-15)) → Quality Gates đạt → self-review toàn bộ diff so với `main`, không còn Critical/High.
 2. **Finalize HANDOFF:** trạng thái `Completed — chờ merge`, điền Progress, Files, Commits, Tests, Self-review, Completion Summary (để trống PR/merge commit nếu chưa có). Commit HANDOFF là **commit cuối** trước khi mở PR.
 3. **Kiểm tra trạng thái PR rồi push** (xem §3.5).
 4. **Mở PR** `Closes #id`, tiêu đề kết thúc bằng `[Issue #N]`; đổi label Issue sang `status:in-review`.

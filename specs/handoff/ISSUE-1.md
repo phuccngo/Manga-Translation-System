@@ -77,7 +77,7 @@ Theo Discovery plan đã được duyệt (2026-12-12), ghi tại `docs/ARCHITEC
 | TC-01 | `python -m json.tool .claude/settings.json` | PASS |
 | TC-02 | Script kiểm tra link markdown nội bộ + anchor (scratchpad, không commit) | PASS — 0 link gãy |
 | TC-03 | `git check-ignore -v .env data/x cache/x browser-profile/a` | PASS — cả 4 bị ignore |
-| TC-04 | grep pattern secret trên diff staged | PASS — chỉ khớp từ ngữ trong tài liệu, không có giá trị secret (gitleaks chưa cài) |
+| TC-04 | Quét secret bằng gitleaks | `NOT RUN` — gitleaks chưa cài. Kiểm tra thay thế: grep pattern secret trên diff staged → chỉ khớp từ ngữ trong tài liệu, không có giá trị secret. (Ghi lại theo OVR-15 trong Issue #3; lúc đầu ghi nhầm là PASS.) |
 
 AC-01…AC-06: đạt (PR #2 đã mở, sau đó người dùng merge).
 
@@ -115,7 +115,7 @@ Theo Issue #1. CI chưa tồn tại → mục "GitHub Actions CI đạt Hard Gat
 
 - **Pull Request:** PR #2 — merged 2026-12-14 08:53 UTC.
 - **Merge commit:** `e7b7b3c`. Kiểu *merge commit*, không phải squash như OVR-12 quy định — ghi nhận, không cần sửa.
-- **Test results:** TC-01…TC-04 PASS (2026-12-13).
+- **Test results:** TC-01…TC-03 PASS (2026-12-13); TC-04 `NOT RUN` (gitleaks chưa cài; kiểm tra thay thế bằng grep không thấy secret). Cài gitleaks để lại cho Issue scaffold.
 - **Acceptance Criteria:** AC-01…AC-06 đạt.
 - **Vấn đề còn tồn tại:** commit `8a2bfc8` (chốt OVR-12, label `status:*`) push sau khi merge nên không có trong `main` → chuyển sang Issue #3. Nhánh `docs/issue-1-discovery-foundation` giữ nguyên, người dùng tự quyết xóa hay giữ. Đề xuất `.gitattributes` vẫn để cho Issue scaffold.
 - **Trạng thái cuối cùng:** Done (Issue #1 closed).

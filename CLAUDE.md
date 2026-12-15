@@ -104,6 +104,7 @@ Chi tiết và lý do: [docs/DEVELOPMENT.md §3.6](docs/DEVELOPMENT.md#36-lệnh
 
 - Test phân tầng (unit/integration/contract/e2e/regression/perf). Unit test không gọi dịch vụ ngoài; test không phụ thuộc kết quả AI ngẫu nhiên. Chi tiết: [docs/TESTING.md](docs/TESTING.md), CI: [docs/CI-CD.md](docs/CI-CD.md).
 - **Không tuyên bố test pass khi chưa chạy.** Không tạo dữ liệu giả để che lỗi.
+- **Không skip test (OVR-15).** Kết quả chỉ có `PASS` (đã chạy đúng lệnh/công cụ, có output), `FAIL`, hoặc `NOT RUN` kèm lý do. Kiểm tra thay thế (vd. `grep` thay `gitleaks`) ghi riêng, test gốc vẫn `NOT RUN`. Thiếu công cụ/môi trường → dừng, báo người dùng (thiếu gì, cách cài), ghi `NOT RUN` vào HANDOFF; AC liên quan chưa đạt, không mở PR cho tới khi người dùng cung cấp công cụ hoặc chấp nhận rõ ràng. Chi tiết: [docs/TESTING.md §7](docs/TESTING.md#7-chạy-test-và-báo-cáo-kết-quả-ovr-15).
 - Review mỗi commit: đúng đắn, lỗi tiềm ẩn, bảo mật, hiệu năng, bảo trì, test đủ, ranh giới module. Phân loại Critical/High/Medium/Low/Info; Critical/High phải sửa trước khi tiếp tục. Trước PR review toàn bộ diff so với `main`.
 
 ## 9. Cập nhật tài liệu
