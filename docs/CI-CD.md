@@ -7,7 +7,7 @@
 ### pre-commit (nhanh, < ~10 s)
 - `ruff format --check` và `ruff check` trên file staged.
 - Kiểm tra cú pháp (`python -m py_compile`) file staged.
-- `gitleaks protect --staged`.
+- `gitleaks git --staged` (`protect` đã deprecated trong gitleaks 8.x).
 - Chặn commit trực tiếp trên `main`.
 
 ### pre-push (tin cậy, có timeout)

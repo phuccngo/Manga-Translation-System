@@ -1,0 +1,43 @@
+#!/bin/sh
+# pre-commit — fast local checks (docs/CI-CD.md §1). Target: < ~10 s.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Never bypass with --no-verify.
+
+set -u
+
+BRANCH_REGEX='^(feat|fix|refactor|test|docs|chore|spike)/issue-([1-9][0-9]*)-[a-z0-9]+(-[a-z0-9]+)*$'
+
+fail() {
+    echo "pre-commit: $*" >&2
+    exit 1
+}
+
+# --- 1. Branch rules ---------------------------------------------------------
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)
+if [ "$branch" = "main" ]; then
+    fail "committing directly on 'main' is not allowed. Create a branch: {prefix}/issue-{id}-{short-desc}."
+fi
+if [ -n "$branch" ] && ! printf '%s\n' "$branch" | grep -Eq "$BRANCH_REGEX"; then
+    fail "branch name '$branch' does not match $BRANCH_REGEX (docs/DEVELOPMENT.md §3.1)."
+fi
+
+# --- 2. Required tools -------------------------------------------------------
+command -v gitleaks >/dev/null 2>&1 || fail "gitleaks not found in PATH (https://github.com/gitleaks/gitleaks#installing)."
+
+# --- 3. Python files staged for commit ---------------------------------------
+py_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.py')
+if [ -n "$py_files" ]; then
+    command -v uv >/dev/null 2>&1 || fail "uv not found in PATH (https://docs.astral.sh/uv/)."
+    # Paths inside the repository contain no spaces; word splitting is intended.
+    # shellcheck disable=SC2086
+    uv run --quiet ruff format --check -- $py_files || fail "ruff format --check failed (run: uv run ruff format)."
+    # shellcheck disable=SC2086
+    uv run --quiet ruff check -- $py_files || fail "ruff check failed."
+    # shellcheck disable=SC2086
+    uv run --quiet python -m py_compile $py_files || fail "python -m py_compile failed."
+fi
+
+# --- 4. Secrets in the staged changes ----------------------------------------
+gitleaks git --staged --no-banner --redact || fail "gitleaks found a potential secret in the staged changes."
+
+exit 0
