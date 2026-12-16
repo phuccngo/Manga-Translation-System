@@ -1,0 +1,141 @@
+[project]
+name = "manga-translation"
+version = "0.1.0"
+description = "Local, single-user system that translates manga from MangaDex into Vietnamese."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.13",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "sqlalchemy>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.1",
+    "mypy>=1.11",
+    "pytest>=8.3",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/manga_translation"]
+
+# --------------------------------------------------------------------------- ruff
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["manga_translation"]
+
+# --------------------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "tests", "migrations"]
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+explicit_package_bases = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unused_configs = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["manga_translation.domain.*", "manga_translation.application.*"]
+strict = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+# --------------------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+markers = [
+    "unit: pure logic, no external I/O, no database",
+    "contract: fixture-based contract tests (MangaDex, adapters, providers)",
+    "integration: real PostgreSQL / filesystem",
+    "e2e: full pipeline on a sample chapter with FakeProvider",
+    "regression: fixed bugs and golden output",
+    "perf: performance benchmarks",
+    "slow: tests that take more than 5 seconds",
+]
+
+# --------------------------------------------------------------------------- import-linter
+# Module boundaries: CLAUDE.md §3.1, docs/ARCHITECTURE.md §2.
+[tool.importlinter]
+root_package = "manga_translation"
+include_external_packages = false
+
+[[tool.importlinter.contracts]]
+name = "domain does not import any other project module"
+type = "forbidden"
+source_modules = ["manga_translation.domain"]
+forbidden_modules = [
+    "manga_translation.ingestion",
+    "manga_translation.storage",
+    "manga_translation.ocr",
+    "manga_translation.context",
+    "manga_translation.translation",
+    "manga_translation.imaging",
+    "manga_translation.output",
+    "manga_translation.jobs",
+    "manga_translation.application",
+    "manga_translation.web",
+    "manga_translation.config",
+    "manga_translation.db",
+]
+
+[[tool.importlinter.contracts]]
+name = "business modules are independent of each other"
+type = "independence"
+modules = [
+    "manga_translation.ingestion",
+    "manga_translation.storage",
+    "manga_translation.ocr",
+    "manga_translation.context",
+    "manga_translation.translation",
+    "manga_translation.imaging",
+    "manga_translation.output",
+    "manga_translation.jobs",
+]
+
+[[tool.importlinter.contracts]]
+name = "web only goes through application (and domain DTOs)"
+type = "forbidden"
+source_modules = ["manga_translation.web"]
+forbidden_modules = [
+    "manga_translation.ingestion",
+    "manga_translation.storage",
+    "manga_translation.ocr",
+    "manga_translation.context",
+    "manga_translation.translation",
+    "manga_translation.imaging",
+    "manga_translation.output",
+    "manga_translation.jobs",
+]
+
+[[tool.importlinter.contracts]]
+name = "layers: web -> application -> business modules -> domain"
+type = "layers"
+layers = [
+    "manga_translation.web",
+    "manga_translation.application",
+    "manga_translation.ingestion | manga_translation.storage | manga_translation.ocr | manga_translation.context | manga_translation.translation | manga_translation.imaging | manga_translation.output | manga_translation.jobs",
+    "manga_translation.domain",
+]
