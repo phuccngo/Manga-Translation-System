@@ -4,8 +4,8 @@
 
 - **Issue:** Issue #5 `[CHORE] Project scaffold: uv, Python 3.12, src layout, ruff/mypy/pytest, githooks, PostgreSQL + Alembic baseline, import-linter` — https://github.com/phuccngo/Manga-Translation-System/issues/5
 - **Branch:** `chore/issue-5-project-scaffold` (tạo từ `main` @ `defe564`)
-- **Labels:** chore, priority:high, size:medium, status:in-progress
-- **Trạng thái:** **Plan approved (2026-12-16) — chờ `START IMPLEMENTATION`**
+- **Labels:** chore, priority:high, size:medium, status:in-progress (→ `status:in-review` khi mở PR)
+- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13)
 - **Bắt đầu:** 2026-12-15 (người dùng yêu cầu "bắt đầu tiến hành")
 
 ## Objective
@@ -18,13 +18,13 @@ Xem Issue #5 (In scope / Out of scope). Tóm tắt out of scope: GitHub Actions,
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `uv sync` thành công trên Python 3.12 (do uv quản lý).
-- [ ] AC-02: `ruff check`, `ruff format --check`, `mypy`, `lint-imports` cho 0 lỗi.
-- [ ] AC-03: `pytest -m unit` pass.
-- [ ] AC-04: `pytest -m integration` pass với PostgreSQL qua `docker compose`; fail rõ ràng khi DB không chạy.
-- [ ] AC-05: Hook chặn commit lên `main` và chặn tên nhánh sai.
-- [ ] AC-06: `gitleaks` không phát hiện secret.
-- [ ] AC-07: Tài liệu cài đặt + OVR-16 cập nhật; HANDOFF ISSUE-3 có Completion Summary đầy đủ.
+- [x] AC-01: `uv sync` thành công trên Python 3.12 (do uv quản lý).
+- [x] AC-02: `ruff check`, `ruff format --check`, `mypy`, `lint-imports` cho 0 lỗi.
+- [x] AC-03: `pytest -m unit` pass.
+- [x] AC-04: `pytest -m integration` pass với PostgreSQL qua `docker compose`; fail rõ ràng khi DB không chạy.
+- [x] AC-05: Hook chặn commit lên `main` và chặn tên nhánh sai.
+- [x] AC-06: `gitleaks` không phát hiện secret.
+- [x] AC-07: Tài liệu cài đặt + OVR-16 cập nhật; HANDOFF ISSUE-3 có Completion Summary đầy đủ.
 
 ## Technical design (Implementation Plan — đã duyệt 2026-12-16)
 
@@ -120,9 +120,18 @@ tests/unit/, tests/integration/, tests/conftest.py
 | Quyết định | Nguồn | Ghi tại |
 |---|---|---|
 | Python 3.12 qua `uv python install` (không cài hệ thống) | Người dùng (2026-12-15) | Plan |
-| PostgreSQL chạy qua Docker Compose, không dùng bản cài Windows | **Người dùng (2026-12-15)** | OVR-16 (sẽ thêm) |
-| `config.py`/`db.py` ở gốc package, tạm thời | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-16) | Plan |
+| PostgreSQL chạy qua Docker Compose, không dùng bản cài Windows | **Người dùng (2026-12-15)** | OVR-16 (`specs/REQUIREMENTS.md`) |
+| `config.py`/`db.py` ở gốc package, tạm thời | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-16) | Plan, DEVELOPMENT.md §5 |
 | Không thêm FastAPI/ML deps trong scaffold | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-16) | Plan |
+| Không ADR mới (OVR-16 chỉ đổi cách chạy PostgreSQL; ADR-0002 giữ nguyên) | Plan đã duyệt | Plan |
+| Kích hoạt `git config core.hooksPath .githooks` (config cục bộ repo) | **Người dùng cho phép (2026-12-16)** | — |
+| URL DB dùng `127.0.0.1` thay `localhost` | Claude, trong phạm vi (OVR-14): `localhost` thử `::1` trước, mỗi kết nối chờ ~2 s (integration 10.07 s → 1.72 s) | `.env.example`, commit `b78fe4c` |
+| Bỏ `env_file: .env` trong `compose.yaml`; container chỉ nhận `POSTGRES_*` | Claude, self-review (Medium): tránh lộ secret khác của `.env` vào container | commit `14998b5` |
+| Kiểm tra kết nối DB nằm trong thân test (không ở fixture) để kết quả là `FAILED` (không phải `ERROR`), mật khẩu bị che | Claude, trong phạm vi NFR-02 | `tests/integration/test_db_smoke.py` |
+| `create_db_engine(..., poolclass=)` thay vì thay pool bằng thuộc tính private trong `migrations/env.py` | Claude, self-review | `src/manga_translation/db.py` |
+| Hook pre-commit dùng `gitleaks git --staged` (`protect` deprecated) | Plan; cập nhật CI-CD.md §1 | `docs/CI-CD.md` |
+
+Lệch nhỏ so với plan (không ảnh hưởng phạm vi/AC): test hook bằng repo tạm trong scratchpad + chạy script với stdin giả lập thay vì biến môi trường override tên nhánh (biến override sẽ là đường bypass hook).
 
 ## Progress
 
@@ -131,53 +140,98 @@ tests/unit/, tests/integration/, tests/conftest.py
 - [x] Chuyển Issue #5 sang In Progress (2026-12-16), tạo nhánh `chore/issue-5-project-scaffold` từ `main` @ `defe564`.
 - [x] Commit HANDOFF này, push nhánh, lưu plan vào body Issue #5.
 - [x] `APPROVE PLAN` (người dùng, 2026-12-16).
-- [ ] `START IMPLEMENTATION`.
+- [x] `START IMPLEMENTATION` (người dùng, 2026-12-16).
+- [x] Bước 1–3: uv project, layout, ruff/mypy/pytest/import-linter.
+- [x] Bước 4–6: Settings, compose + init script, Alembic baseline, unit + integration test.
+- [x] Bước 7: git hooks, `.gitattributes`; `core.hooksPath` đã kích hoạt (người dùng cho phép).
+- [x] Bước 8: tài liệu, OVR-16, Completion Summary ISSUE-3.
+- [x] Self-review toàn diff; sửa 2 vấn đề phát sinh trong phạm vi (`b78fe4c`, `14998b5`); tạo Issue #6 (Backlog) cho vấn đề ngoài phạm vi.
+- [x] Finalize HANDOFF (commit này) → mở PR.
 
 ## Files changed
 
-(chưa có)
+- Mới: `pyproject.toml`, `uv.lock`, `.python-version`, `.gitattributes`, `.githooks/pre-commit`, `.githooks/pre-push`, `compose.yaml`, `docker/postgres/initdb/01-create-test-db.sql`, `alembic.ini`, `migrations/{README,env.py,script.py.mako,versions/0001_baseline.py}`, `src/manga_translation/` (`__init__.py`, `py.typed`, `config.py`, `db.py`, 11 package `__init__.py`), `tests/` (`unit/test_packages.py`, `unit/test_config.py`, `integration/test_db_smoke.py`), `specs/handoff/ISSUE-5.md`.
+- Sửa: `.env.example`, `README.md`, `docs/ARCHITECTURE.md` §1, `docs/CI-CD.md` §1, `docs/DEVELOPMENT.md` §5, `docs/TESTING.md` (đầu trang, §3), `specs/REQUIREMENTS.md` (OVR-16), `specs/handoff/ISSUE-3.md` (Completion Summary).
+- Cục bộ, không commit: `.env` (mật khẩu ngẫu nhiên, gitignored), `.venv/`, volume Docker `manga-translation_mts_pgdata`, `git config core.hooksPath .githooks`.
 
 ## Commits
 
-(chưa có)
+| Commit | Nội dung |
+|---|---|
+| `4a9d4a5` | docs: add ISSUE-5 handoff with implementation plan |
+| `66ecf7d` | docs: record plan approval in ISSUE-5 handoff |
+| `e3bb46d` | chore: add uv project, src layout and quality tooling |
+| `2575f80` | chore: add settings, docker compose postgres and alembic baseline |
+| `1cf823d` | test: add unit and integration smoke tests |
+| `abf7272` | chore: add git hooks |
+| `37a681b` | docs: document local setup and OVR-16; complete ISSUE-3 summary |
+| `b78fe4c` | fix: use 127.0.0.1 in example database URLs |
+| `14998b5` | fix: pass only POSTGRES_* variables to the database container |
+| (commit này) | docs: finalize ISSUE-5 handoff |
 
 ## Tests & results
 
-(chưa chạy)
+Chạy ngày 2026-12-16 trên Windows 11, Python 3.12.16 (uv), Docker 29.0.1, PostgreSQL 18.7 (container), gitleaks 8.30.1.
+
+| TC | Lệnh | Kết quả |
+|---|---|---|
+| AC-01 | `uv python install 3.12`; `uv sync`; `uv sync --locked` | **PASS** (3.12.16; 33 package, lock khớp) |
+| TC-01/02/03 | `uv run pytest -m unit` | **PASS** — 19 passed |
+| TC-04 | `docker compose up -d --wait` → `uv run pytest -m integration` | **PASS** — 2 passed (1.56–1.72 s); `alembic upgrade head` trên DB chính → `0001_baseline (head)` |
+| TC-05 | `docker compose stop postgres` → `uv run pytest -m integration` → `docker compose start postgres` | **PASS** — 2 **FAILED** như kỳ vọng, exit 1, thông báo "Cannot connect … Start PostgreSQL with `docker compose up -d --wait`", mật khẩu hiển thị `***`; sau khi start lại: 2 passed |
+| TC-06 | thêm import vi phạm tạm (không commit) → `uv run lint-imports` | **PASS** — `ocr→translation`, `domain→jobs`, `web→storage`, `ingestion→application` đều bị báo BROKEN; hoàn tác → 4 kept, 0 broken |
+| TC-07 | pre-commit trong repo tạm: commit trên `main`, nhánh `my-branch`, nhánh hợp lệ, file có secret giả | **PASS** — exit 1 / 1 / 0 / 1 đúng kỳ vọng; file `.py` sai format, sai cú pháp → exit 1; file đúng → exit 0 |
+| TC-08 | pre-push với stdin giả lập: push `main`, `HEAD:main`, tên sai, prefix sai, thiếu HANDOFF, push rỗng; `MTS_PREPUSH_TIMEOUT=1` | **PASS** — exit 1 ×5, 0; timeout → exit 1 "total time budget … exhausted" |
+| TC-08 (thật) | `git push` với hook đã kích hoạt | **PASS** — ruff, mypy, lint-imports, pytest (21 passed) ok, tổng 8 s |
+| TC-09 | `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run lint-imports` | **PASS** — 0 lỗi; mypy "no issues found in 22 source files"; 4 contracts kept |
+| TC-10 | `gitleaks git --no-banner --redact --log-opts="origin/main..HEAD"` | **PASS** — no leaks found (~115 KB) |
+| Full | `uv run pytest` | **PASS** — 21 passed |
+
+Không có `NOT RUN`.
 
 ## Self-review
 
-(chưa có)
+Review toàn diff `origin/main..HEAD` (đúng đắn, lỗi tiềm ẩn, bảo mật, hiệu năng, bảo trì, test, ranh giới module):
+
+| Mức | Phát hiện | Xử lý |
+|---|---|---|
+| Medium | `compose.yaml` `env_file: .env` đưa mọi biến (gồm secret tương lai) vào container | Sửa — `14998b5` |
+| Medium | `localhost` → mỗi kết nối DB chậm ~2 s trên Windows | Sửa — `b78fe4c` |
+| Low | pre-commit chạy ruff trên bản working tree của file staged, không phải nội dung staged (khác nhau khi stage một phần) | Chấp nhận cho hook nhanh; CI (Issue riêng) kiểm lại trên commit |
+| Low | App dùng role superuser của container | Ngoài phạm vi → Issue #6 (Backlog) |
+| Info | `alembic.ini` giữ phần lớn template mặc định | Giữ, dễ đối chiếu tài liệu Alembic |
+| Info | Git cảnh báo LF→CRLF (`core.autocrlf`) với file thường; hooks được ép LF qua `.gitattributes` (đã kiểm `i/lf w/lf`) | Không ảnh hưởng |
+
+Không còn Critical/High.
 
 ## Open issues
 
-- PR #4 (Issue #3) được merge bằng merge commit thay vì squash (OVR-12) — Info, không sửa lịch sử.
+- PR #4 (Issue #3) được merge bằng merge commit thay vì squash (OVR-12) — Info, không sửa lịch sử; đã ghi vào Completion Summary ISSUE-3.
 - Nhánh `docs/issue-1-discovery-foundation` và `docs/issue-3-workflow-rules` còn trên remote — người dùng tự quyết.
+- Issue #6 (Backlog): role PostgreSQL least-privilege cho ứng dụng — xử lý sau khi Issue #5 merge.
 
 ## Blockers & risks
 
-- Trùng cổng 5432 với PostgreSQL cài trên Windows → `POSTGRES_PORT`.
-- Wheel `psycopg[binary]` trên Windows/Python 3.12 — có sẵn, kiểm chứng khi `uv sync`.
-- Hook shell trên Windows: line ending LF qua `.gitattributes`.
-- `git config core.hooksPath` cần người dùng cho phép (config cục bộ repo).
+- Không có blocker.
+- pre-push cần PostgreSQL đang chạy (integration); DB tắt → push bị chặn với thông báo rõ.
 
 ## Remaining work
 
-Toàn bộ Implementation Plan.
+Không còn (trong phạm vi Issue #5). Người dùng review và merge PR.
 
 ## Next step
 
-Chờ người dùng gửi `START IMPLEMENTATION`, sau đó bắt đầu Bước 1.
+Người dùng review PR, merge bằng **squash** (OVR-12). Sau merge: ghi PR/merge commit vào Completion Summary ở Issue kế tiếp (OVR-13), chọn Issue Ready tiếp theo (vd. "CI quality gates" hoặc Issue #6).
 
 ## Definition of Done
 
-Theo Issue #5. CI chưa tồn tại → "GitHub Actions CI đạt Hard Gates" là N/A.
+Theo Issue #5. Mọi AC đạt; test đã chạy (bảng trên); self-review xong; tài liệu + HANDOFF cập nhật. CI chưa tồn tại → "GitHub Actions CI đạt Hard Gates" là N/A. Merge do người dùng.
 
 ## Completion Summary
 
-- **Pull Request:**
-- **Merge commit:**
-- **Test results:**
-- **Acceptance Criteria:**
-- **Vấn đề còn tồn tại:**
-- **Trạng thái cuối cùng:**
+- **Pull Request:** mở ngay sau commit này (`chore: project scaffold … [Issue #5]`, `Closes #5`).
+- **Merge commit:** (điền ở Issue kế tiếp, theo OVR-13)
+- **Test results:** AC-01, TC-01…TC-10 PASS; không có `NOT RUN`.
+- **Acceptance Criteria:** AC-01…AC-07 đạt.
+- **Vấn đề còn tồn tại:** Issue #6 (least-privilege DB role); pre-commit kiểm working tree thay vì nội dung staged (Low).
+- **Trạng thái cuối cùng:** Completed — chờ người dùng merge.
