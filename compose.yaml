@@ -1,0 +1,31 @@
+# Local PostgreSQL 18 for development and integration tests (OVR-16).
+# Start:  docker compose up -d --wait
+# Stop:   docker compose stop
+# Data lives in the named volume "mts_pgdata"; `docker compose down` keeps it.
+name: manga-translation
+
+services:
+  postgres:
+    image: postgres:18
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-manga_translation}
+    ports:
+      # Bind to localhost only; never expose the database on the network.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # postgres:18 keeps PGDATA under /var/lib/postgresql/18/docker; mount the parent.
+      - mts_pgdata:/var/lib/postgresql
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  mts_pgdata:

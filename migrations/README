@@ -1,0 +1,7 @@
+Alembic migrations for the Manga Translation System (PostgreSQL 18).
+
+  uv run alembic upgrade head                 # uses DATABASE_URL from .env
+  uv run alembic -x db_url=... upgrade head   # explicit target
+  uv run alembic revision -m "describe change"
+
+Never edit a migration that has been merged to main; add a new revision.
