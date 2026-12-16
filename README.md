@@ -2,7 +2,7 @@
 
 Hệ thống chạy local hỗ trợ dịch truyện tranh từ MangaDex sang tiếng Việt: thu thập ảnh, OCR, dịch thuật có ngữ cảnh của chính bộ truyện, xóa chữ và typeset tiếng Việt, lưu ảnh đã dịch để đọc offline.
 
-> **Trạng thái:** Discovery & Architecture Planning (Phase P0). Chưa có code chức năng.
+> **Trạng thái:** Phase P0 — đã có khung dự án (Issue #5). Chưa có code chức năng.
 
 ## Tài liệu
 
@@ -25,9 +25,21 @@ Python 3.12 (`uv`) · FastAPI + Jinja/HTMX · PostgreSQL 18 · comic-text-detect
 ## Môi trường yêu cầu
 
 - Windows 11 / Linux, CPU (không bắt buộc GPU), ≥ 16 GB RAM
-- Python 3.12, `uv`, PostgreSQL 18, Ollama (tùy chọn), Git, GitHub CLI
+- `uv` (cài Python 3.12), Docker Desktop (PostgreSQL 18 chạy trong container), Git, `gitleaks`, GitHub CLI, Ollama (tùy chọn)
 
-Hướng dẫn cài đặt sẽ được bổ sung khi có scaffold dự án (xem [specs/ROADMAP.md](specs/ROADMAP.md), Phase P0).
+## Cài đặt
+
+```bash
+uv python install 3.12
+uv sync
+cp .env.example .env                 # đặt mật khẩu PostgreSQL thật trong .env
+docker compose up -d --wait          # PostgreSQL 18, chỉ lắng nghe trên 127.0.0.1
+uv run alembic upgrade head
+git config core.hooksPath .githooks  # bật git hooks của dự án
+uv run pytest                        # unit + integration (cần DB đang chạy)
+```
+
+Chi tiết (đổi cổng, `psql`, kiểm tra chất lượng): [docs/DEVELOPMENT.md §5](docs/DEVELOPMENT.md#5-môi-trường-local).
 
 ## Lưu ý pháp lý
 

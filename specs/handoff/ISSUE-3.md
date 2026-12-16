@@ -126,9 +126,9 @@ Theo Issue #3. CI chưa tồn tại → "GitHub Actions CI đạt Hard Gates" l�
 
 ## Completion Summary
 
-- **Pull Request:** (điền ở Issue kế tiếp, theo OVR-13)
-- **Merge commit:** (điền ở Issue kế tiếp)
+- **Pull Request:** PR #4 (`docs/issue-3-workflow-rules`), merged 2026-12-15.
+- **Merge commit:** `defe564` trên `main`. Ghi chú (Info): PR #4 được merge bằng *merge commit* thay vì *squash* như OVR-12 quy định; không viết lại lịch sử. Ghi bổ sung trong Issue #5 (theo OVR-13, không commit vào nhánh đã merge).
 - **Test results:** TC-01…TC-06 PASS (chạy lại 2026-12-15); không có `NOT RUN`.
 - **Acceptance Criteria:** AC-01…AC-08 đạt.
 - **Vấn đề còn tồn tại:** chưa có cưỡng chế kỹ thuật cho quy tắc Git; nhánh cũ còn trên remote.
-- **Trạng thái cuối cùng:** Completed — chờ người dùng merge.
+- **Trạng thái cuối cùng:** Done — PR #4 đã merge (`defe564`).

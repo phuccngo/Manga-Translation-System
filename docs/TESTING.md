@@ -1,6 +1,6 @@
 # Testing Strategy
 
-> Testing là một phần của phát triển. Công cụ dưới đây là đề xuất; sẽ được cài đặt trong Issue scaffold (P0).
+> Testing là một phần của phát triển. pytest (marker ở §2), mypy, ruff, import-linter đã cài từ Issue #5 (scaffold); các công cụ còn lại trong bảng dưới được thêm khi Issue tương ứng cần.
 
 ## 1. Công cụ
 
@@ -31,7 +31,15 @@ Marker `slow` cho test > 5 s; không chạy trong pre-commit.
 ## 3. Database trong test
 
 - Unit test **không** chạm DB (dùng repository fake).
-- Integration test dùng PostgreSQL thật: local là database `manga_translation_test`; CI dùng `services: postgres:18`.
+- Integration test dùng PostgreSQL thật: local là database `manga_translation_test` trong container Docker Compose (OVR-16); CI dùng `services: postgres:18`.
+- Khởi động DB trước khi chạy integration (và trước `git push`, vì pre-push chạy integration):
+
+  ```bash
+  docker compose up -d --wait        # PostgreSQL healthy trên 127.0.0.1:${POSTGRES_PORT}
+  uv run pytest -m integration
+  ```
+
+- Test đọc `TEST_DATABASE_URL` từ `.env`; phải khác database của `DATABASE_URL`. DB không chạy → test **FAIL** kèm hướng dẫn, không skip (OVR-15).
 - Chạy `alembic upgrade head` trước suite; mỗi test trong transaction và rollback.
 
 ## 4. Yêu cầu đặc thù
