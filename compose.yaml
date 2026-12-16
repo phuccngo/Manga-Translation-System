@@ -7,7 +7,8 @@ name: manga-translation
 services:
   postgres:
     image: postgres:18
-    env_file: .env
+    # Only these variables reach the container; Compose interpolates them from .env.
+    # (No env_file: other secrets in .env must not leak into the database container.)
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
