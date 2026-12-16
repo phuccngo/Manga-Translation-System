@@ -5,7 +5,7 @@
 - **Issue:** Issue #5 `[CHORE] Project scaffold: uv, Python 3.12, src layout, ruff/mypy/pytest, githooks, PostgreSQL + Alembic baseline, import-linter` — https://github.com/phuccngo/Manga-Translation-System/issues/5
 - **Branch:** `chore/issue-5-project-scaffold` (tạo từ `main` @ `defe564`)
 - **Labels:** chore, priority:high, size:medium, status:in-progress
-- **Trạng thái:** **Planning — chờ `APPROVE PLAN`**
+- **Trạng thái:** **Plan approved (2026-12-16) — chờ `START IMPLEMENTATION`**
 - **Bắt đầu:** 2026-12-15 (người dùng yêu cầu "bắt đầu tiến hành")
 
 ## Objective
@@ -26,7 +26,7 @@ Xem Issue #5 (In scope / Out of scope). Tóm tắt out of scope: GitHub Actions,
 - [ ] AC-06: `gitleaks` không phát hiện secret.
 - [ ] AC-07: Tài liệu cài đặt + OVR-16 cập nhật; HANDOFF ISSUE-3 có Completion Summary đầy đủ.
 
-## Technical design (Implementation Plan — chờ duyệt)
+## Technical design (Implementation Plan — đã duyệt 2026-12-16)
 
 ### Bước 1 — Python & dự án uv
 - `uv python install 3.12` (bản do uv quản lý; không đụng Python 3.14/3.10 hệ thống).
@@ -121,8 +121,8 @@ tests/unit/, tests/integration/, tests/conftest.py
 |---|---|---|
 | Python 3.12 qua `uv python install` (không cài hệ thống) | Người dùng (2026-12-15) | Plan |
 | PostgreSQL chạy qua Docker Compose, không dùng bản cài Windows | **Người dùng (2026-12-15)** | OVR-16 (sẽ thêm) |
-| `config.py`/`db.py` ở gốc package, tạm thời | Claude (đề xuất, chờ duyệt) | Plan |
-| Không thêm FastAPI/ML deps trong scaffold | Claude (đề xuất, chờ duyệt) | Plan |
+| `config.py`/`db.py` ở gốc package, tạm thời | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-16) | Plan |
+| Không thêm FastAPI/ML deps trong scaffold | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-16) | Plan |
 
 ## Progress
 
@@ -130,7 +130,7 @@ tests/unit/, tests/integration/, tests/conftest.py
 - [x] Tạo Issue #5.
 - [x] Chuyển Issue #5 sang In Progress (2026-12-16), tạo nhánh `chore/issue-5-project-scaffold` từ `main` @ `defe564`.
 - [x] Commit HANDOFF này, push nhánh, lưu plan vào body Issue #5.
-- [ ] `APPROVE PLAN`.
+- [x] `APPROVE PLAN` (người dùng, 2026-12-16).
 - [ ] `START IMPLEMENTATION`.
 
 ## Files changed
@@ -167,7 +167,7 @@ Toàn bộ Implementation Plan.
 
 ## Next step
 
-Người dùng xem plan → `APPROVE PLAN` → `START IMPLEMENTATION`.
+Chờ người dùng gửi `START IMPLEMENTATION`, sau đó bắt đầu Bước 1.
 
 ## Definition of Done
 
