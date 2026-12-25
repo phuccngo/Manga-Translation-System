@@ -1,0 +1,74 @@
+#!/bin/sh
+# pre-push — reliable local quality gate (docs/CI-CD.md §1). Target: < 3 min.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Never bypass with --no-verify.
+#
+# Integration tests need PostgreSQL: docker compose up -d --wait
+# Total time budget (seconds): MTS_PREPUSH_TIMEOUT, default 300.
+# Every check runs and reports PASS/FAIL/TIMEOUT with its duration, then a summary table.
+
+set -u
+
+BRANCH_REGEX='^(feat|fix|refactor|test|docs|chore|spike)/issue-([1-9][0-9]*)-[a-z0-9]+(-[a-z0-9]+)*$'
+ZERO_SHA=0000000000000000000000000000000000000000
+
+fail() {
+    echo "pre-push: $*" >&2
+    exit 1
+}
+
+# --- 1. Ref rules (stdin: <local ref> <local sha> <remote ref> <remote sha>) ---
+refs_checked=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+    [ -n "${remote_ref:-}" ] || continue
+    refs_checked=$((refs_checked + 1))
+    remote_branch=${remote_ref#refs/heads/}
+
+    if [ "$remote_branch" = "main" ]; then
+        fail "pushing to 'main' is not allowed; changes reach main only through a Pull Request."
+    fi
+    case "$remote_ref" in
+        refs/heads/*) ;;
+        *) continue ;;  # tags and other refs: no branch-name rules
+    esac
+    if ! printf '%s\n' "$remote_branch" | grep -Eq "$BRANCH_REGEX"; then
+        fail "branch name '$remote_branch' does not match $BRANCH_REGEX (docs/DEVELOPMENT.md §3.1)."
+    fi
+    if [ "$local_sha" = "$ZERO_SHA" ]; then
+        continue  # deleting a remote branch: nothing to inspect
+    fi
+    issue_id=$(printf '%s\n' "$remote_branch" | sed -E 's#^[a-z]+/issue-([0-9]+)-.*$#\1#')
+    handoff="specs/handoff/ISSUE-${issue_id}.md"
+    if ! git cat-file -e "${local_sha}:${handoff}" 2>/dev/null; then
+        fail "'$handoff' is missing in the pushed commit ${local_sha}; every Issue branch needs its HANDOFF."
+    fi
+done
+
+if [ "$refs_checked" -eq 0 ]; then
+    echo "pre-push: nothing to push, checks skipped"
+    exit 0
+fi
+
+# --- 2. Quality checks (timed, bounded, all reported) ---------------------------
+command -v uv >/dev/null 2>&1 || fail "uv not found in PATH (https://docs.astral.sh/uv/)."
+command -v timeout >/dev/null 2>&1 || fail "'timeout' not found (it ships with Git for Windows / coreutils)."
+
+HOOK_DIR=$(cd "$(dirname "$0")" && pwd) || fail "cannot locate the hooks directory."
+STEPS_BUDGET=${MTS_PREPUSH_TIMEOUT:-300}
+# shellcheck source=lib/steps.sh
+. "$HOOK_DIR/lib/steps.sh"
+
+step_run "ruff check" uv run --quiet ruff check
+step_run "mypy" uv run --quiet mypy
+step_run "lint-imports" uv run --quiet lint-imports
+# -v: one line per test; --durations: the 10 slowest test phases; -ra (addopts): failure list.
+step_run --log "$STEPS_TMPDIR/pytest.log" "pytest" \
+    uv run --quiet pytest -v --durations=10 --durations-min=0 \
+    -m "unit or contract or (integration and not slow)"
+
+step_summary "pre-push"
+status=$?
+if [ "$status" -ne 0 ]; then
+    echo "pre-push: push blocked; fix the FAIL/TIMEOUT steps above." >&2
+fi
+exit "$status"

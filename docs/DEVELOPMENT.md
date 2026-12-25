@@ -207,10 +207,35 @@ Ngoài ra cấm: nhiều Issue In Progress cùng lúc.
 
 Mỗi commit và toàn bộ diff trước PR được review theo: đúng đắn, lỗi tiềm ẩn, bảo mật, hiệu năng, khả năng bảo trì, test đủ khóa hành vi, ranh giới module. Phân loại **Critical / High / Medium / Low / Informational**; Critical/High sửa trước khi tiếp tục. Kết quả ghi vào HANDOFF và PR.
 
-## 5. Môi trường local (sẽ hoàn thiện ở Issue scaffold)
+## 5. Môi trường local
 
-- Python 3.12 qua `uv` (không dùng Python 3.14 của hệ thống).
-- PostgreSQL 18: database `manga_translation` và `manga_translation_test`, user riêng.
-- Ollama: tùy chọn, model chọn sau spike.
-- GitHub CLI: `C:\Program Files\GitHub CLI\gh.exe` (chưa có trong PATH).
-- Hooks: `git config core.hooksPath .githooks` (sau Issue scaffold).
+Yêu cầu: Git (kèm Git Bash trên Windows), [`uv`](https://docs.astral.sh/uv/), Docker Desktop (Compose v2), [`gitleaks`](https://github.com/gitleaks/gitleaks), GitHub CLI. Ollama tùy chọn (model chọn sau spike).
+
+```bash
+uv python install 3.12              # Python do uv quản lý; không dùng Python 3.14 của hệ thống
+uv sync                             # tạo .venv từ uv.lock (gồm nhóm dev)
+cp .env.example .env                # đổi POSTGRES_PASSWORD và mật khẩu trong DATABASE_URL/TEST_DATABASE_URL
+docker compose up -d --wait         # PostgreSQL 18 (OVR-16), healthy trên 127.0.0.1:${POSTGRES_PORT}
+uv run alembic upgrade head         # migrate database chính
+git config core.hooksPath .githooks # bật hook (config cục bộ của repo, mỗi clone một lần)
+```
+
+- **PostgreSQL** chạy trong container `postgres` (image `postgres:18`), dữ liệu trong named volume `mts_pgdata`. Lần khởi tạo volume đầu tiên tạo user `POSTGRES_USER`, database `manga_translation` và `manga_translation_test`.
+  - Dừng: `docker compose stop` (giữ dữ liệu). `docker compose down` cũng giữ volume.
+  - `psql`: `docker compose exec postgres psql -U mts_app -d manga_translation`.
+  - Trùng cổng 5432 → đổi `POSTGRES_PORT` (vd. 5433) và cổng trong hai URL ở `.env`.
+  - Đổi `POSTGRES_PASSWORD` sau khi volume đã tạo **không** đổi mật khẩu trong DB; dùng `ALTER ROLE` qua `psql`.
+- **Kiểm tra chất lượng** (giống pre-push):
+
+  ```bash
+  uv run ruff format --check
+  uv run ruff check
+  uv run mypy
+  uv run lint-imports
+  uv run pytest -m "unit or contract or (integration and not slow)"
+  ```
+
+- **Hooks** (`.githooks/`, chi tiết [CI-CD.md §1](CI-CD.md#1-git-hooks-githooks-git-config-corehookspath-githooks)): pre-commit chặn commit trên `main` và tên nhánh sai, chạy ruff/`py_compile` cho file `.py` staged và `gitleaks`; pre-push chặn push `main`, kiểm tra tên nhánh và HANDOFF, chạy ruff/mypy/lint-imports/pytest (cần DB đang chạy). Thời gian tối đa đặt bằng `MTS_PREPUSH_TIMEOUT` (giây, mặc định 300). Mỗi bước in `PASS`/`FAIL`/`SKIP`/`TIMEOUT` kèm thời gian và hook kết thúc bằng bảng tổng kết; pre-commit không chạy test. Chạy `git commit`/`git push` trong terminal để thấy output trực tiếp — commit/push từ VS Code Source Control thì xem ở **Output → Git**.
+- **Cấu trúc mã:** `src/manga_translation/<module>/` theo [ARCHITECTURE.md §2](ARCHITECTURE.md#2-tổng-quan--modular-monolith); ranh giới module được `import-linter` kiểm (`[tool.importlinter]` trong `pyproject.toml`). `config.py` (Settings) và `db.py` (engine) tạm ở gốc package; vị trí lâu dài quyết định ở Issue job engine.
+- **Migration:** `uv run alembic revision -m "..."`; không sửa migration đã merge vào `main`.
+- GitHub CLI: `C:\Program Files\GitHub CLI\gh.exe`.

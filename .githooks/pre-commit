@@ -1,0 +1,63 @@
+#!/bin/sh
+# pre-commit — fast local checks (docs/CI-CD.md §1). Target: < ~10 s.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Never bypass with --no-verify.
+#
+# Every check runs and reports PASS/FAIL/SKIP with its duration, then a summary table.
+# Tests are not run here; pre-push runs them.
+
+set -u
+
+BRANCH_REGEX='^(feat|fix|refactor|test|docs|chore|spike)/issue-([1-9][0-9]*)-[a-z0-9]+(-[a-z0-9]+)*$'
+
+fail() {
+    echo "pre-commit: $*" >&2
+    exit 1
+}
+
+# --- 1. Branch rules (prerequisite: stop at once) ------------------------------
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)
+if [ "$branch" = "main" ]; then
+    fail "committing directly on 'main' is not allowed. Create a branch: {prefix}/issue-{id}-{short-desc}."
+fi
+if [ -n "$branch" ] && ! printf '%s\n' "$branch" | grep -Eq "$BRANCH_REGEX"; then
+    fail "branch name '$branch' does not match $BRANCH_REGEX (docs/DEVELOPMENT.md §3.1)."
+fi
+
+HOOK_DIR=$(cd "$(dirname "$0")" && pwd) || fail "cannot locate the hooks directory."
+# shellcheck source=lib/steps.sh
+. "$HOOK_DIR/lib/steps.sh"
+
+# --- 2. Python files staged for commit -----------------------------------------
+py_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.py')
+if [ -z "$py_files" ]; then
+    step_skip "ruff format --check" "no staged .py files"
+    step_skip "ruff check" "no staged .py files"
+    step_skip "py_compile" "no staged .py files"
+elif ! command -v uv >/dev/null 2>&1; then
+    step_fail "python checks" "uv not found in PATH (https://docs.astral.sh/uv/)"
+else
+    # Paths inside the repository contain no spaces; word splitting is intended.
+    # shellcheck disable=SC2086
+    step_run "ruff format --check" uv run --quiet ruff format --check -- $py_files
+    # shellcheck disable=SC2086
+    step_run "ruff check" uv run --quiet ruff check -- $py_files
+    # shellcheck disable=SC2086
+    step_run "py_compile" uv run --quiet python -m py_compile $py_files
+fi
+
+# --- 3. Secrets in the staged changes ------------------------------------------
+if command -v gitleaks >/dev/null 2>&1; then
+    step_run "gitleaks" gitleaks git --staged --no-banner --redact
+else
+    step_fail "gitleaks" "gitleaks not found in PATH (https://github.com/gitleaks/gitleaks#installing)"
+fi
+
+# --- 4. Summary ------------------------------------------------------------------
+step_summary "pre-commit"
+status=$?
+echo "pre-commit: tests are run by pre-push (pre-commit runs no tests)"
+if [ "$status" -ne 0 ]; then
+    echo "pre-commit: commit blocked; fix the FAIL steps above (ruff format fixes: uv run ruff format)." >&2
+fi
+exit "$status"

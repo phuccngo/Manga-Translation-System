@@ -9,7 +9,7 @@
 | CPU / RAM | i5-12500H, 16 GB | Model phải nhẹ, xử lý page-by-page |
 | GPU | Intel Iris Xe, **không CUDA** | OCR, inpaint, LLM chạy CPU (ONNX Runtime / OpenVINO) |
 | Python | Hệ thống 3.14 | Dùng **Python 3.12 qua `uv`** vì wheel ML chưa hỗ trợ 3.14 |
-| Database | PostgreSQL 18 đã cài | Dùng PostgreSQL ([ADR-0002](../specs/DECISIONS/ADR-0002-postgresql-and-db-backed-jobs.md)) |
+| Database | PostgreSQL 18 chạy qua Docker Compose (OVR-16) | Dùng PostgreSQL ([ADR-0002](../specs/DECISIONS/ADR-0002-postgresql-and-db-backed-jobs.md)); `compose.yaml`, chỉ bind `127.0.0.1` |
 | LLM local | Ollama 0.40.17 đã cài | `OllamaProvider` ([ADR-0004](../specs/DECISIONS/ADR-0004-ai-provider-interface.md)) |
 
 ## 2. Tổng quan — Modular Monolith

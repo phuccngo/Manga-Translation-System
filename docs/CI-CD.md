@@ -7,7 +7,7 @@
 ### pre-commit (nhanh, < ~10 s)
 - `ruff format --check` và `ruff check` trên file staged.
 - Kiểm tra cú pháp (`python -m py_compile`) file staged.
-- `gitleaks protect --staged`.
+- `gitleaks git --staged` (`protect` đã deprecated trong gitleaks 8.x).
 - Chặn commit trực tiếp trên `main`.
 
 ### pre-push (tin cậy, có timeout)
@@ -16,6 +16,22 @@
 - `mypy`, `ruff check`, `lint-imports` (import-linter).
 - Đo thời gian từng bước, in rõ bước thất bại, exit code ≠ 0 khi lỗi, timeout tổng (mục tiêu < 3 phút).
 - Không được bỏ qua bằng `--no-verify`.
+
+### Output của hook (PR #7 review)
+- Hai hook dùng chung `.githooks/lib/steps.sh`: mỗi bước in `==> [tên]`, rồi `PASS|FAIL|TIMEOUT [tên] 1.23 s` (thời gian đến 0,01 s); bước không cần chạy in `SKIP [tên] lý do` (vd. không có file `.py` staged). Hook **không dừng ở bước lỗi đầu tiên** (trừ kiểm tra nhánh/ref) — mọi bước đều báo kết quả, cuối cùng in bảng tổng kết và exit 1 nếu có `FAIL`/`TIMEOUT`:
+  ```
+  ---------------- pre-push summary ----------------
+  PASS     ruff check              0.36 s
+  PASS     mypy                    1.84 s
+  PASS     lint-imports            1.04 s
+  FAIL     pytest                 17.56 s   2 failed, 26 passed
+  --------------------------------------------------
+  total                           22.23 s   -> FAILED (1 of 4 steps)
+  ```
+- pre-commit **không chạy test** (dòng cuối nhắc: test do pre-push chạy).
+- pre-push chạy pytest với `-v` (từng test `PASSED`/`FAILED`), `--durations=10 --durations-min=0` (10 phase test chậm nhất) và `-ra` (danh sách lỗi cuối); dòng tổng kết pytest được đưa vào bảng. Hết ngân sách `MTS_PREPUSH_TIMEOUT` → bước đang chạy và các bước sau là `TIMEOUT`. Push không có ref nào → `pre-push: nothing to push, checks skipped`.
+- **Xem output ở đâu:** chạy `git commit`/`git push` trong terminal thì output hiện trực tiếp. Commit/push bằng VS Code Source Control thì output nằm ở **Output → Git** (khi hook lỗi, VS Code chỉ hiện hộp thoại ngắn — mở "Show Command Output").
+- Test tự động: `tests/integration/test_git_hooks.py` (repo git tạm + remote bare, gọi `git commit`/`git push` thật; cần `git` và `gitleaks`).
 
 ## 2. GitHub Actions
 
