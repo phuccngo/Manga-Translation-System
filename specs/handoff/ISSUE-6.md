@@ -5,7 +5,7 @@
 - **Issue:** Issue #6 `[CHORE] PostgreSQL: use a least-privilege role for the application instead of the superuser` — https://github.com/phuccngo/Manga-Translation-System/issues/6
 - **Branch:** `chore/issue-6-least-privilege-db-role` (tạo từ `main` @ `817cf74`)
 - **Labels:** chore, priority:medium, size:small, status:in-progress
-- **Trạng thái:** **In Progress — chờ `APPROVE PLAN`**
+- **Trạng thái:** **In Progress — plan đã duyệt (2026-12-25), chờ `START IMPLEMENTATION`**
 - **Bắt đầu:** 2026-12-25 (người dùng yêu cầu "giải quyết issue 6")
 
 ## Objective
@@ -29,7 +29,7 @@
 - PG16+ không cho gỡ `SUPERUSER` khỏi bootstrap role → trên volume cũ `mts_app` vẫn là superuser, nên role app mới phải có **tên khác**.
 - PG15+: schema `public` thuộc `pg_database_owner` → owner của database có quyền DDL trong `public`; `PUBLIC` không còn quyền `CREATE` mặc định (vẫn `REVOKE` tường minh cho chắc).
 
-## Technical design (Implementation Plan)
+## Technical design (Implementation Plan — đã duyệt 2026-12-25)
 
 ### Ba role
 
@@ -100,16 +100,16 @@ Cập nhật `.env` local: thêm `MTS_DB_*` (mật khẩu ngẫu nhiên, không 
 |---|---|---|
 | Tên role `mts_owner` (migration) + `mts_runtime` (app) | **Người dùng (2026-12-25)** | Plan |
 | Claude cập nhật `.env` local (mật khẩu ngẫu nhiên) và chạy script cấp role trên volume hiện có | **Người dùng cho phép (2026-12-25)** | Plan |
-| `POSTGRES_USER` mặc định mới `postgres`; volume cũ giữ `mts_app` (không gỡ được SUPERUSER) | Claude đề xuất (chờ `APPROVE PLAN`) | Plan |
-| Không fallback Alembic sang `DATABASE_URL` | Claude đề xuất (chờ `APPROVE PLAN`) | Plan |
-| Không ADR mới (ADR-0002 đã yêu cầu user quyền tối thiểu) | Claude đề xuất (chờ `APPROVE PLAN`) | Plan |
+| `POSTGRES_USER` mặc định mới `postgres`; volume cũ giữ `mts_app` (không gỡ được SUPERUSER) | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-25) | Plan |
+| Không fallback Alembic sang `DATABASE_URL` | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-25) | Plan |
+| Không ADR mới (ADR-0002 đã yêu cầu user quyền tối thiểu) | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-25) | Plan |
 
 ## Progress
 
 - [x] Gỡ `status:in-review` khỏi Issue #5 (đã đóng); ghi Completion Summary Issue #5 (PR #7, `817cf74`).
 - [x] Chuyển Issue #6 sang In Progress (2026-12-25), tạo nhánh từ `main` @ `817cf74`.
 - [x] Tạo HANDOFF này; commit, push, chép plan vào body Issue #6.
-- [ ] `APPROVE PLAN`.
+- [x] `APPROVE PLAN` (người dùng, 2026-12-25).
 - [ ] `START IMPLEMENTATION`.
 - [ ] Bước 1–5.
 - [ ] Self-review toàn diff; finalize HANDOFF; mở PR.
@@ -123,7 +123,8 @@ Cập nhật `.env` local: thêm `MTS_DB_*` (mật khẩu ngẫu nhiên, không 
 
 | Commit | Nội dung |
 |---|---|
-| (commit này) | docs: add ISSUE-6 handoff with implementation plan |
+| `51ae6a5` | docs: add ISSUE-6 handoff with implementation plan |
+| (commit này) | docs: record plan approval in ISSUE-6 handoff |
 
 ## Tests & results
 
@@ -151,7 +152,7 @@ Toàn bộ Bước 1–5, test, self-review, finalize HANDOFF, PR.
 
 ## Next step
 
-Người dùng review plan → `APPROVE PLAN` → `START IMPLEMENTATION`.
+Chờ người dùng gửi `START IMPLEMENTATION`.
 
 ## Definition of Done
 
