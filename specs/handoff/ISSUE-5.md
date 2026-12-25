@@ -5,7 +5,7 @@
 - **Issue:** Issue #5 `[CHORE] Project scaffold: uv, Python 3.12, src layout, ruff/mypy/pytest, githooks, PostgreSQL + Alembic baseline, import-linter` — https://github.com/phuccngo/Manga-Translation-System/issues/5
 - **Branch:** `chore/issue-5-project-scaffold` (tạo từ `main` @ `defe564`)
 - **Labels:** chore, priority:high, size:medium, status:in-progress (→ `status:in-review` khi mở PR)
-- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13)
+- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13; cập nhật lại sau góp ý review PR #7, 2026-12-25)
 - **Bắt đầu:** 2026-12-15 (người dùng yêu cầu "bắt đầu tiến hành")
 
 ## Objective
@@ -146,12 +146,14 @@ Lệch nhỏ so với plan (không ảnh hưởng phạm vi/AC): test hook bằn
 - [x] Bước 7: git hooks, `.gitattributes`; `core.hooksPath` đã kích hoạt (người dùng cho phép).
 - [x] Bước 8: tài liệu, OVR-16, Completion Summary ISSUE-3.
 - [x] Self-review toàn diff; sửa 2 vấn đề phát sinh trong phạm vi (`b78fe4c`, `14998b5`); tạo Issue #6 (Backlog) cho vấn đề ngoài phạm vi.
-- [x] Finalize HANDOFF (commit này) → mở PR.
+- [x] Finalize HANDOFF (`ba3affa`) → mở PR #7.
+- [x] Xử lý góp ý review PR #7: kết quả và thời gian từng bước trong hook (xem mục Review feedback).
 
 ## Files changed
 
 - Mới: `pyproject.toml`, `uv.lock`, `.python-version`, `.gitattributes`, `.githooks/pre-commit`, `.githooks/pre-push`, `compose.yaml`, `docker/postgres/initdb/01-create-test-db.sql`, `alembic.ini`, `migrations/{README,env.py,script.py.mako,versions/0001_baseline.py}`, `src/manga_translation/` (`__init__.py`, `py.typed`, `config.py`, `db.py`, 11 package `__init__.py`), `tests/` (`unit/test_packages.py`, `unit/test_config.py`, `integration/test_db_smoke.py`), `specs/handoff/ISSUE-5.md`.
 - Sửa: `.env.example`, `README.md`, `docs/ARCHITECTURE.md` §1, `docs/CI-CD.md` §1, `docs/DEVELOPMENT.md` §5, `docs/TESTING.md` (đầu trang, §3), `specs/REQUIREMENTS.md` (OVR-16), `specs/handoff/ISSUE-3.md` (Completion Summary).
+- Review PR #7: mới `.githooks/lib/steps.sh`, `tests/integration/test_git_hooks.py`; sửa `.githooks/pre-commit`, `.githooks/pre-push`, `.gitattributes` (`.githooks/**`), `docs/CI-CD.md` §1, `docs/DEVELOPMENT.md` §5, HANDOFF này.
 - Cục bộ, không commit: `.env` (mật khẩu ngẫu nhiên, gitignored), `.venv/`, volume Docker `manga-translation_mts_pgdata`, `git config core.hooksPath .githooks`.
 
 ## Commits
@@ -167,7 +169,10 @@ Lệch nhỏ so với plan (không ảnh hưởng phạm vi/AC): test hook bằn
 | `37a681b` | docs: document local setup and OVR-16; complete ISSUE-3 summary |
 | `b78fe4c` | fix: use 127.0.0.1 in example database URLs |
 | `14998b5` | fix: pass only POSTGRES_* variables to the database container |
-| (commit này) | docs: finalize ISSUE-5 handoff |
+| `ba3affa` | docs: finalize ISSUE-5 handoff |
+| `885eec7` | chore: show per-step results and timings in git hooks (review PR #7) |
+| `2500064` | test: add integration tests for git hooks (review PR #7) |
+| (commit này) | docs: document hook output; update ISSUE-5 handoff for PR #7 review |
 
 ## Tests & results
 
@@ -189,6 +194,32 @@ Chạy ngày 2026-12-16 trên Windows 11, Python 3.12.16 (uv), Docker 29.0.1, Po
 
 Không có `NOT RUN`.
 
+### Sau góp ý review PR #7 (chạy 2026-12-25, cùng môi trường)
+
+| TC | Lệnh | Kết quả |
+|---|---|---|
+| TC-07/08 (tự động) | `uv run pytest tests/integration/test_git_hooks.py -v` | **PASS** — 7 passed (commit trên `main`, nhánh sai, nhánh hợp lệ có SKIP/PASS + thời gian + bảng; push `main`, tên sai, thiếu HANDOFF, push rỗng) |
+| pre-commit thật, file `.py` sai format | `git commit` (test file chưa `ruff format`) | **PASS** — bảng `FAIL ruff format --check`, `FAIL ruff check` (dòng > 100), `PASS py_compile`, `PASS gitleaks`, `-> FAILED (2 of 4 steps)`, commit bị chặn |
+| pre-commit thật, hợp lệ | `git commit` cho `885eec7` (không `.py`), `2500064` (`.py`) | **PASS** — 3 SKIP + PASS gitleaks; 4 PASS, có thời gian từng bước |
+| pre-push, DB chạy | gọi `.githooks/pre-push` với stdin giả lập ref nhánh | **PASS** — 4 PASS, pytest `-v` liệt kê 28 test, "slowest 10 durations", bảng `PASS pytest 13.27 s 28 passed`, exit 0 |
+| pre-push, DB tắt | `docker compose stop postgres` → như trên → `docker compose start postgres` | **PASS** — chạy đủ 4 bước, `FAIL pytest 17.56 s 2 failed, 26 passed`, `-> FAILED (1 of 4 steps)`, exit 1 |
+| pre-push, timeout | `MTS_PREPUSH_TIMEOUT=1` | **PASS** — `TIMEOUT mypy`, `lint-imports`/`pytest` "not started: budget exhausted", exit 1 |
+| pre-push, push rỗng | stdin rỗng | **PASS** — `pre-push: nothing to push, checks skipped`, exit 0 |
+| TC-09 | `uv run ruff check`, `ruff format --check`, `mypy`, `lint-imports` | **PASS** — 0 lỗi; mypy 23 source files; 4 contracts kept |
+| Full | `uv run pytest` (trong pre-push) | **PASS** — 28 passed |
+| TC-10 | `gitleaks git --no-banner --redact --log-opts="origin/main..HEAD"` | **PASS** — 12 commits, no leaks found |
+| pre-push qua `git push` thật | push các commit review | Kết quả ghi ở PR #7 (chạy sau commit này) |
+
+Không có `NOT RUN`. `shellcheck` không có trên máy — không dùng làm tiêu chí; đã kiểm `sh -n` cho 3 script.
+
+## Review feedback (PR #7)
+
+- **Yêu cầu người dùng (2026-12-25):** khi chạy hook không thấy kết quả test; muốn terminal hiện rõ phần nào pass/fail và thời gian từng phần.
+- **Nguyên nhân:** commit/push từ VS Code UI → output chỉ ở Output → Git; pre-commit không chạy test (thiết kế); pre-push dừng ở bước lỗi đầu tiên, `pytest -q` chỉ in dấu chấm, thời gian theo giây nguyên, không có bảng tổng kết; push rỗng thoát im lặng.
+- **Quyết định của người dùng:** pre-commit vẫn **không** chạy test (chỉ in rõ từng bước + thời gian); làm trong PR #7 như góp ý review (trong phạm vi Issue #5: hook là AC-05 / Bước 7).
+- **Thay đổi:** `.githooks/lib/steps.sh` (PASS/FAIL/SKIP/TIMEOUT, thời gian ms, không dừng ở bước lỗi, bảng tổng kết ASCII); pre-push pytest `-v --durations=10 --durations-min=0`, dòng tổng kết pytest vào bảng; thông báo push rỗng; `.gitattributes` `.githooks/**`; test tự động `tests/integration/test_git_hooks.py`; tài liệu CI-CD.md §1, DEVELOPMENT.md §5.
+- **Lưu ý:** hook vẫn dừng ngay ở kiểm tra nhánh/ref (điều kiện tiên quyết). Thời gian từng bước có ~0,2 s chi phí khởi động `uv run`/`date` trên Windows.
+
 ## Self-review
 
 Review toàn diff `origin/main..HEAD` (đúng đắn, lỗi tiềm ẩn, bảo mật, hiệu năng, bảo trì, test, ranh giới module):
@@ -201,6 +232,9 @@ Review toàn diff `origin/main..HEAD` (đúng đắn, lỗi tiềm ẩn, bảo m
 | Low | App dùng role superuser của container | Ngoài phạm vi → Issue #6 (Backlog) |
 | Info | `alembic.ini` giữ phần lớn template mặc định | Giữ, dễ đối chiếu tài liệu Alembic |
 | Info | Git cảnh báo LF→CRLF (`core.autocrlf`) với file thường; hooks được ép LF qua `.gitattributes` (đã kiểm `i/lf w/lf`) | Không ảnh hưởng |
+
+| Low | Review PR #7: `timeout` dừng `uv run` nhưng tiến trình con (vd. mypy) trên Windows có thể chạy tiếp tới khi xong | Chấp nhận — như trước thay đổi; chỉ xảy ra khi hết ngân sách |
+| Info | Review PR #7: test hook lọc mọi biến `GIT_*` để không ghi nhầm vào repo thật khi pytest chạy trong hook | Đã làm |
 
 Không còn Critical/High.
 
@@ -229,9 +263,10 @@ Theo Issue #5. Mọi AC đạt; test đã chạy (bảng trên); self-review xon
 
 ## Completion Summary
 
-- **Pull Request:** mở ngay sau commit này (`chore: project scaffold … [Issue #5]`, `Closes #5`).
+- **Pull Request:** PR #7 (`Closes #5`), OPEN.
 - **Merge commit:** (điền ở Issue kế tiếp, theo OVR-13)
-- **Test results:** AC-01, TC-01…TC-10 PASS; không có `NOT RUN`.
+- **Test results:** AC-01, TC-01…TC-10 PASS; sau review PR #7: 28 test pass, hook kiểm thủ công PASS/FAIL/TIMEOUT/push rỗng; không có `NOT RUN`.
+- **Review PR #7:** hook in kết quả + thời gian từng bước và bảng tổng kết (`885eec7`, `2500064`, commit docs cuối).
 - **Acceptance Criteria:** AC-01…AC-07 đạt.
 - **Vấn đề còn tồn tại:** Issue #6 (least-privilege DB role); pre-commit kiểm working tree thay vì nội dung staged (Low).
 - **Trạng thái cuối cùng:** Completed — chờ người dùng merge.

@@ -235,7 +235,7 @@ git config core.hooksPath .githooks # bật hook (config cục bộ của repo, 
   uv run pytest -m "unit or contract or (integration and not slow)"
   ```
 
-- **Hooks** (`.githooks/`, chi tiết [CI-CD.md §1](CI-CD.md#1-git-hooks-githooks-git-config-corehookspath-githooks)): pre-commit chặn commit trên `main` và tên nhánh sai, chạy ruff/`py_compile` cho file `.py` staged và `gitleaks`; pre-push chặn push `main`, kiểm tra tên nhánh và HANDOFF, chạy ruff/mypy/lint-imports/pytest (cần DB đang chạy). Thời gian tối đa đặt bằng `MTS_PREPUSH_TIMEOUT` (giây, mặc định 300).
+- **Hooks** (`.githooks/`, chi tiết [CI-CD.md §1](CI-CD.md#1-git-hooks-githooks-git-config-corehookspath-githooks)): pre-commit chặn commit trên `main` và tên nhánh sai, chạy ruff/`py_compile` cho file `.py` staged và `gitleaks`; pre-push chặn push `main`, kiểm tra tên nhánh và HANDOFF, chạy ruff/mypy/lint-imports/pytest (cần DB đang chạy). Thời gian tối đa đặt bằng `MTS_PREPUSH_TIMEOUT` (giây, mặc định 300). Mỗi bước in `PASS`/`FAIL`/`SKIP`/`TIMEOUT` kèm thời gian và hook kết thúc bằng bảng tổng kết; pre-commit không chạy test. Chạy `git commit`/`git push` trong terminal để thấy output trực tiếp — commit/push từ VS Code Source Control thì xem ở **Output → Git**.
 - **Cấu trúc mã:** `src/manga_translation/<module>/` theo [ARCHITECTURE.md §2](ARCHITECTURE.md#2-tổng-quan--modular-monolith); ranh giới module được `import-linter` kiểm (`[tool.importlinter]` trong `pyproject.toml`). `config.py` (Settings) và `db.py` (engine) tạm ở gốc package; vị trí lâu dài quyết định ở Issue job engine.
 - **Migration:** `uv run alembic revision -m "..."`; không sửa migration đã merge vào `main`.
 - GitHub CLI: `C:\Program Files\GitHub CLI\gh.exe`.
