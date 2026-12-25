@@ -5,12 +5,12 @@
 #
 # Integration tests need PostgreSQL: docker compose up -d --wait
 # Total time budget (seconds): MTS_PREPUSH_TIMEOUT, default 300.
+# Every check runs and reports PASS/FAIL/TIMEOUT with its duration, then a summary table.
 
 set -u
 
 BRANCH_REGEX='^(feat|fix|refactor|test|docs|chore|spike)/issue-([1-9][0-9]*)-[a-z0-9]+(-[a-z0-9]+)*$'
 ZERO_SHA=0000000000000000000000000000000000000000
-TOTAL_TIMEOUT=${MTS_PREPUSH_TIMEOUT:-300}
 
 fail() {
     echo "pre-push: $*" >&2
@@ -45,41 +45,30 @@ while read -r local_ref local_sha remote_ref remote_sha; do
 done
 
 if [ "$refs_checked" -eq 0 ]; then
-    exit 0  # nothing to push
+    echo "pre-push: nothing to push, checks skipped"
+    exit 0
 fi
 
-# --- 2. Quality checks (timed, bounded) --------------------------------------
+# --- 2. Quality checks (timed, bounded, all reported) ---------------------------
 command -v uv >/dev/null 2>&1 || fail "uv not found in PATH (https://docs.astral.sh/uv/)."
 command -v timeout >/dev/null 2>&1 || fail "'timeout' not found (it ships with Git for Windows / coreutils)."
 
-start_all=$(date +%s)
+HOOK_DIR=$(cd "$(dirname "$0")" && pwd) || fail "cannot locate the hooks directory."
+STEPS_BUDGET=${MTS_PREPUSH_TIMEOUT:-300}
+# shellcheck source=lib/steps.sh
+. "$HOOK_DIR/lib/steps.sh"
 
-run_step() {
-    name=$1
-    shift
-    now=$(date +%s)
-    remaining=$((TOTAL_TIMEOUT - (now - start_all)))
-    if [ "$remaining" -le 0 ]; then
-        fail "total time budget of ${TOTAL_TIMEOUT}s exhausted before step '$name'."
-    fi
-    echo "pre-push: [$name] ..."
-    step_start=$now
-    timeout "$remaining" "$@"
-    status=$?
-    elapsed=$(($(date +%s) - step_start))
-    if [ "$status" -eq 124 ]; then
-        fail "step '$name' timed out (total budget ${TOTAL_TIMEOUT}s, MTS_PREPUSH_TIMEOUT)."
-    fi
-    if [ "$status" -ne 0 ]; then
-        fail "step '$name' FAILED (exit $status, ${elapsed}s)."
-    fi
-    echo "pre-push: [$name] ok (${elapsed}s)"
-}
+step_run "ruff check" uv run --quiet ruff check
+step_run "mypy" uv run --quiet mypy
+step_run "lint-imports" uv run --quiet lint-imports
+# -v: one line per test; --durations: the 10 slowest test phases; -ra (addopts): failure list.
+step_run --log "$STEPS_TMPDIR/pytest.log" "pytest" \
+    uv run --quiet pytest -v --durations=10 --durations-min=0 \
+    -m "unit or contract or (integration and not slow)"
 
-run_step "ruff check" uv run --quiet ruff check
-run_step "mypy" uv run --quiet mypy
-run_step "lint-imports" uv run --quiet lint-imports
-run_step "pytest" uv run --quiet pytest -q -m "unit or contract or (integration and not slow)"
-
-echo "pre-push: all checks passed in $(($(date +%s) - start_all))s"
-exit 0
+step_summary "pre-push"
+status=$?
+if [ "$status" -ne 0 ]; then
+    echo "pre-push: push blocked; fix the FAIL/TIMEOUT steps above." >&2
+fi
+exit "$status"
