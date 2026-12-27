@@ -18,7 +18,14 @@ class Settings(BaseSettings):
     )
 
     database_url: PostgresDsn
-    """Main database, e.g. ``postgresql+psycopg://user:pass@localhost:5432/manga_translation``."""
+    """Main database for the application, as the least-privilege role (DML only), e.g.
+    ``postgresql+psycopg://mts_runtime:pass@127.0.0.1:5432/manga_translation``."""
 
     test_database_url: PostgresDsn | None = None
-    """Database used by integration tests; never the main database."""
+    """Database used by integration tests (application role); never the main database."""
+
+    migration_database_url: PostgresDsn | None = None
+    """Main database as the owner role that runs Alembic. Required only for migrations."""
+
+    test_migration_database_url: PostgresDsn | None = None
+    """Test database as the owner role; integration tests migrate it with this URL."""

@@ -3,9 +3,12 @@
 The database URL is resolved in this order (never hardcoded in alembic.ini):
 
 1. ``config.attributes["db_url"]`` — set by code that runs Alembic programmatically
-   (e.g. integration tests targeting ``TEST_DATABASE_URL``);
+   (e.g. integration tests targeting ``TEST_MIGRATION_DATABASE_URL``);
 2. ``alembic -x db_url=...`` on the command line;
-3. ``DATABASE_URL`` from the environment / ``.env`` via ``Settings``.
+3. ``MIGRATION_DATABASE_URL`` from the environment / ``.env`` via ``Settings``.
+
+Migrations run as the database owner role. There is deliberately no fallback to
+``DATABASE_URL``: the application role has no DDL privileges (Issue #6).
 """
 
 from logging.config import fileConfig
@@ -32,7 +35,14 @@ def _database_url() -> str:
     from_cli = context.get_x_argument(as_dictionary=True).get("db_url")
     if from_cli:
         return from_cli
-    return str(Settings().database_url)  # filled from env
+    from_settings = Settings().migration_database_url  # filled from env / .env
+    if from_settings is not None:
+        return str(from_settings)
+    raise RuntimeError(
+        "No migration database URL: set MIGRATION_DATABASE_URL in .env (the database owner "
+        "role, see .env.example) or pass `alembic -x db_url=...`. DATABASE_URL is not used: "
+        "the application role cannot run DDL."
+    )
 
 
 def run_migrations_offline() -> None:
