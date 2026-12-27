@@ -214,17 +214,34 @@ Yêu cầu: Git (kèm Git Bash trên Windows), [`uv`](https://docs.astral.sh/uv/
 ```bash
 uv python install 3.12              # Python do uv quản lý; không dùng Python 3.14 của hệ thống
 uv sync                             # tạo .venv từ uv.lock (gồm nhóm dev)
-cp .env.example .env                # đổi POSTGRES_PASSWORD và mật khẩu trong DATABASE_URL/TEST_DATABASE_URL
+cp .env.example .env                # đổi mọi CHANGE_ME (mật khẩu 3 role) và mật khẩu tương ứng trong 4 URL
 docker compose up -d --wait         # PostgreSQL 18 (OVR-16), healthy trên 127.0.0.1:${POSTGRES_PORT}
-uv run alembic upgrade head         # migrate database chính
+uv run alembic upgrade head         # migrate database chính (role owner, MIGRATION_DATABASE_URL)
 git config core.hooksPath .githooks # bật hook (config cục bộ của repo, mỗi clone một lần)
 ```
 
-- **PostgreSQL** chạy trong container `postgres` (image `postgres:18`), dữ liệu trong named volume `mts_pgdata`. Lần khởi tạo volume đầu tiên tạo user `POSTGRES_USER`, database `manga_translation` và `manga_translation_test`.
+- **PostgreSQL** chạy trong container `postgres` (image `postgres:18`), dữ liệu trong named volume `mts_pgdata`. Lần khởi tạo volume đầu tiên tạo superuser `POSTGRES_USER`, database `manga_translation` và `manga_translation_test`, rồi chạy `docker/postgres/initdb/02-roles.sh` để tạo hai role quyền tối thiểu.
+  - **Ba role** (Issue #6; không role nào ngoài `POSTGRES_USER` có `SUPERUSER`/`CREATEDB`/`CREATEROLE`/`REPLICATION`/`BYPASSRLS`):
+
+    | Role | Biến `.env` | Quyền | Dùng cho |
+    |---|---|---|---|
+    | `POSTGRES_USER` (mặc định `postgres`) | `POSTGRES_PASSWORD` | superuser | chỉ quản trị (`psql`, cấp role). Ứng dụng **không** dùng. |
+    | `mts_owner` | `MTS_DB_OWNER_*`, `MIGRATION_DATABASE_URL`, `TEST_MIGRATION_DATABASE_URL` | sở hữu 2 database → DDL trong schema `public` | Alembic, integration test khi migrate |
+    | `mts_runtime` | `MTS_DB_APP_*`, `DATABASE_URL`, `TEST_DATABASE_URL` | `CONNECT`, `USAGE` schema, `SELECT/INSERT/UPDATE/DELETE` trên bảng, `USAGE/SELECT` trên sequence | ứng dụng |
+
+    Bảng/sequence do `mts_owner` tạo về sau tự cấp quyền DML cho `mts_runtime` (`ALTER DEFAULT PRIVILEGES`). Migration luôn chạy bằng `mts_owner`; `migrations/env.py` không dùng `DATABASE_URL`.
+  - **Volume tạo trước Issue #6** (superuser là `mts_app`; PostgreSQL không cho gỡ `SUPERUSER` khỏi role bootstrap): giữ `POSTGRES_USER=mts_app` trong `.env`, thêm 4 biến `MTS_DB_*` và 4 URL theo `.env.example`, rồi nâng cấp tại chỗ (không xóa dữ liệu):
+
+    ```bash
+    docker compose up -d --wait   # tạo lại container để nhận biến MTS_DB_*; volume giữ nguyên
+    docker compose exec postgres bash /docker-entrypoint-initdb.d/02-roles.sh
+    ```
+
+    Script idempotent: tạo role nếu chưa có, đồng bộ mật khẩu và thuộc tính, chuyển owner database và `alembic_version` sang `mts_owner`, cấp quyền. `mts_app` từ đó chỉ dùng để quản trị.
+  - **Đổi mật khẩu** `mts_owner`/`mts_runtime`: sửa `MTS_DB_*_PASSWORD` và URL tương ứng trong `.env` → hai lệnh trên. Đổi `POSTGRES_PASSWORD` sau khi volume đã tạo **không** đổi mật khẩu trong DB; dùng `ALTER ROLE` qua `psql`.
   - Dừng: `docker compose stop` (giữ dữ liệu). `docker compose down` cũng giữ volume.
-  - `psql`: `docker compose exec postgres psql -U mts_app -d manga_translation`.
-  - Trùng cổng 5432 → đổi `POSTGRES_PORT` (vd. 5433) và cổng trong hai URL ở `.env`.
-  - Đổi `POSTGRES_PASSWORD` sau khi volume đã tạo **không** đổi mật khẩu trong DB; dùng `ALTER ROLE` qua `psql`.
+  - `psql` quản trị: `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d manga_translation'`.
+  - Trùng cổng 5432 → đổi `POSTGRES_PORT` (vd. 5433) và cổng trong bốn URL ở `.env`.
 - **Kiểm tra chất lượng** (giống pre-push):
 
   ```bash
