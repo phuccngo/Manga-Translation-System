@@ -4,8 +4,8 @@
 
 - **Issue:** Issue #6 `[CHORE] PostgreSQL: use a least-privilege role for the application instead of the superuser` — https://github.com/phuccngo/Manga-Translation-System/issues/6
 - **Branch:** `chore/issue-6-least-privilege-db-role` (tạo từ `main` @ `817cf74`)
-- **Labels:** chore, priority:medium, size:small, status:in-progress
-- **Trạng thái:** **In Progress — plan đã duyệt (2026-12-25), chờ `START IMPLEMENTATION`**
+- **Labels:** chore, priority:medium, size:small, status:in-progress (→ `status:in-review` khi mở PR)
+- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13)
 - **Bắt đầu:** 2026-12-25 (người dùng yêu cầu "giải quyết issue 6")
 
 ## Objective
@@ -19,9 +19,9 @@
 
 ## Acceptance Criteria
 
-- [ ] AC-01: App kết nối bằng role không phải superuser, không `CREATEDB`/`CREATEROLE`.
-- [ ] AC-02: Alembic vẫn migrate bằng role phù hợp.
-- [ ] AC-03: Integration test pass và FAIL rõ khi cấu hình sai.
+- [x] AC-01: App kết nối bằng role không phải superuser, không `CREATEDB`/`CREATEROLE`.
+- [x] AC-02: Alembic vẫn migrate bằng role phù hợp.
+- [x] AC-03: Integration test pass và FAIL rõ khi cấu hình sai.
 
 ## Bối cảnh & ràng buộc đã kiểm chứng
 
@@ -103,6 +103,11 @@ Cập nhật `.env` local: thêm `MTS_DB_*` (mật khẩu ngẫu nhiên, không 
 | `POSTGRES_USER` mặc định mới `postgres`; volume cũ giữ `mts_app` (không gỡ được SUPERUSER) | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-25) | Plan |
 | Không fallback Alembic sang `DATABASE_URL` | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-25) | Plan |
 | Không ADR mới (ADR-0002 đã yêu cầu user quyền tối thiểu) | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-25) | Plan |
+| `migrations/env.py` đọc `MIGRATION_DATABASE_URL` qua `Settings` (env + `.env`, có validate) | Claude, khi triển khai | `migrations/env.py` |
+| `02-roles.sh` chạy thân script trong subshell: entrypoint *source* file `.sh` không có quyền thực thi, `exit`/`set` không được rò vào entrypoint; file commit với mode `100755` | Claude, khi triển khai | `docker/postgres/initdb/02-roles.sh` |
+| Mật khẩu đọc bằng `\getenv` trong psql (không đưa lên command line); giá trị vào SQL chỉ qua biến psql `:'x'`/`:"x"` | Claude, theo plan | `02-roles.sh` |
+| Ghi chú mật khẩu chỉ dùng chữ + số (hoặc percent-encode) vì nằm trong URL | Claude, self-review (Low) | `.env.example`, `d01e9b6` |
+| Bảng probe trong integration test dùng tên ngẫu nhiên `mts_test_app_*_{uuid}`; luôn rollback/drop | Claude, khi triển khai | `tests/integration/test_db_smoke.py` |
 
 ## Progress
 
@@ -110,54 +115,100 @@ Cập nhật `.env` local: thêm `MTS_DB_*` (mật khẩu ngẫu nhiên, không 
 - [x] Chuyển Issue #6 sang In Progress (2026-12-25), tạo nhánh từ `main` @ `817cf74`.
 - [x] Tạo HANDOFF này; commit, push, chép plan vào body Issue #6.
 - [x] `APPROVE PLAN` (người dùng, 2026-12-25).
-- [ ] `START IMPLEMENTATION`.
-- [ ] Bước 1–5.
-- [ ] Self-review toàn diff; finalize HANDOFF; mở PR.
+- [x] `START IMPLEMENTATION` (người dùng, 2026-12-27).
+- [x] Bước 1–2: `02-roles.sh`, compose, `.env.example`; `.env` local cập nhật; nâng cấp volume hiện có tại chỗ (chạy script 2 lần).
+- [x] Bước 3: `Settings` + `migrations/env.py` + unit test.
+- [x] Bước 4: integration test quyền role.
+- [x] Bước 5: tài liệu (DEVELOPMENT.md §5, TESTING.md §3, ARCHITECTURE.md, README).
+- [x] Kiểm tra volume mới bằng compose project tạm `mts-issue6-check`.
+- [x] Self-review toàn diff; sửa 1 vấn đề Low (`d01e9b6`); finalize HANDOFF → mở PR.
 
 ## Files changed
 
-- Mới: `specs/handoff/ISSUE-6.md`.
-- Sửa: `specs/handoff/ISSUE-5.md` (Completion Summary, OVR-13).
+- Mới: `docker/postgres/initdb/02-roles.sh` (mode 100755, LF), `specs/handoff/ISSUE-6.md`.
+- Sửa: `compose.yaml`, `.env.example`, `docker/postgres/initdb/01-create-test-db.sql` (comment), `src/manga_translation/config.py`, `migrations/env.py`, `migrations/README`, `alembic.ini` (comment), `tests/unit/test_config.py`, `tests/integration/test_db_smoke.py`, `docs/DEVELOPMENT.md` §5, `docs/TESTING.md` §3, `docs/ARCHITECTURE.md`, `README.md`, `specs/handoff/ISSUE-5.md` (Completion Summary, OVR-13).
+- Cục bộ, không commit: `.env` (thêm `MTS_DB_*` với mật khẩu ngẫu nhiên + 4 URL; giữ `POSTGRES_USER=mts_app`); volume `manga-translation_mts_pgdata` đã nâng cấp tại chỗ (role `mts_owner`/`mts_runtime`, owner database + `alembic_version` → `mts_owner`); volume tạm `mts-issue6-check_mts_pgdata` (container đã gỡ, volume chờ người dùng quyết định xóa).
 
 ## Commits
 
 | Commit | Nội dung |
 |---|---|
 | `51ae6a5` | docs: add ISSUE-6 handoff with implementation plan |
-| (commit này) | docs: record plan approval in ISSUE-6 handoff |
+| `725059f` | docs: record plan approval in ISSUE-6 handoff |
+| `3f505a4` | chore: provision least-privilege database roles |
+| `015b354` | feat: separate migration and application database URLs |
+| `0c0876d` | test: verify database role privileges |
+| `64748e2` | docs: document database roles |
+| `d01e9b6` | docs: note URL-safe database passwords in .env.example |
+| (commit này) | docs: finalize ISSUE-6 handoff |
 
 ## Tests & results
 
-Chưa chạy (chưa có `START IMPLEMENTATION`).
+Chạy ngày 2026-12-27 trên Windows 11, Python 3.12.16 (uv), Docker 29.0.1, PostgreSQL 18.7 (container), gitleaks 8.30.1.
+
+| TC | Lệnh | Kết quả |
+|---|---|---|
+| TC-01 | `uv run pytest -m unit` | **PASS** — 21 passed (gồm 2 test mới cho URL migration) |
+| TC-02 | `uv run ruff format --check`, `ruff check`, `mypy`, `lint-imports` | **PASS** — 0 lỗi; mypy 23 source files; 4 contracts kept |
+| TC-03 | `docker compose up -d --wait` → `docker compose exec postgres bash /docker-entrypoint-initdb.d/02-roles.sh` ×2 | **PASS** — exit 0 cả hai lần; `pg_roles`: `mts_owner`, `mts_runtime` đều `f` ở 5 thuộc tính, có LOGIN; 2 database và `alembic_version` thuộc `mts_owner`; default privileges `mts_runtime=arwd` (table), `rU` (sequence) |
+| TC-04 | `uv run alembic current` / `upgrade head` (DB chính, `MIGRATION_DATABASE_URL`) | **PASS** — `0001_baseline (head)` |
+| TC-04 | thiếu `MIGRATION_DATABASE_URL` (chạy từ thư mục không có `.env`) → `alembic current` | **PASS** — `RuntimeError: No migration database URL: set MIGRATION_DATABASE_URL …` |
+| TC-04/05 | `uv run pytest -m integration -v` | **PASS** — 13 passed (6 DB + 7 git hooks) |
+| TC-06 | `TEST_DATABASE_URL` = superuser `mts_app` (env tạm) | **PASS** — 2 FAILED như kỳ vọng: "role 'mts_app' is not least privilege: rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls", "CREATE TABLE as the application role succeeded …", kèm hướng dẫn `02-roles.sh`; 4 passed |
+| TC-06 | thiếu `TEST_MIGRATION_DATABASE_URL` | **PASS** — 6 FAILED, "TEST_MIGRATION_DATABASE_URL is not set …" |
+| TC-06 | `TEST_MIGRATION_DATABASE_URL` cùng role với `TEST_DATABASE_URL` | **PASS** — 6 FAILED, "both use role 'mts_runtime' …" |
+| TC-06 | DB tắt (`docker compose stop postgres`) | **PASS** — 6 FAILED, "Cannot connect … `docker compose up -d --wait`", mật khẩu hiện `***`; start lại → 6 passed |
+| TC-07 | compose project tạm `-p mts-issue6-check` (cổng 55432, `.env` sinh từ `.env.example`, `POSTGRES_USER=postgres`) | **PASS** — entrypoint chạy `01-create-test-db.sql` rồi `02-roles.sh`; `postgres` superuser, `mts_owner`/`mts_runtime` không; `alembic upgrade head` → `0001_baseline` (`alembic_version` thuộc `mts_owner`); `pytest tests/integration/test_db_smoke.py` → 6 passed |
+| Full | `uv run pytest` | **PASS** — 34 passed |
+| TC-08 | `gitleaks git --no-banner --redact --log-opts="origin/main..HEAD"` | **PASS** — no leaks found |
+| Script | `sh -n docker/postgres/initdb/02-roles.sh`; `git ls-files --eol` | **PASS** — cú pháp ok; `i/lf w/lf` |
+
+Không có `NOT RUN`. `shellcheck` không có trên máy — không phải tiêu chí của Issue; đã kiểm `sh -n` và chạy thật script trên cả volume cũ và mới.
 
 ## Self-review
 
-Chưa thực hiện.
+Review toàn diff `origin/main..HEAD` (đúng đắn, lỗi tiềm ẩn, bảo mật, hiệu năng, bảo trì, test, ranh giới module):
+
+| Mức | Phát hiện | Xử lý |
+|---|---|---|
+| Low | Mật khẩu role nằm trong URL; ký tự `@ : / %` làm hỏng URL | Sửa — ghi chú trong `.env.example` (`d01e9b6`) |
+| Low | Default privileges cho `mts_runtime` DML trên mọi bảng của owner, gồm `alembic_version` | Chấp nhận (theo plan); có thể siết khi có bảng nghiệp vụ |
+| Low | `ALTER ROLE … PASSWORD` gửi mật khẩu dạng rõ tới server; nếu câu lệnh lỗi, server có thể ghi nó vào log container | Chấp nhận — chỉ socket nội bộ container, `log_statement` mặc định `none`; không in mật khẩu ra stdout |
+| Low | Volume cũ: `mts_app` vẫn superuser (PostgreSQL không gỡ được thuộc tính khỏi role bootstrap) | Chấp nhận — chỉ dùng quản trị; tài liệu DEVELOPMENT.md §5 |
+| Info | Tên database test `manga_translation_test` cố định trong `01`/`02` | Giữ — khớp `01-create-test-db.sql` |
+| Info | `migrations/env.py` cần `DATABASE_URL` hợp lệ (vì `Settings` bắt buộc field này) ngay cả khi chỉ migrate | Chấp nhận — `.env` luôn có cả hai; lỗi pydantic rõ |
+| Info | Ranh giới module không đổi (`lint-imports` 4 kept); không log secret | — |
+
+Không có Critical/High.
 
 ## Open issues
 
 - PR #7 (Issue #5) được merge bằng merge commit thay vì squash (OVR-12) — Info, không sửa lịch sử; đã ghi vào Completion Summary ISSUE-5.
 - Nhánh `chore/issue-5-project-scaffold` (và các nhánh docs cũ) còn trên remote — người dùng tự quyết.
+- Volume tạm `mts-issue6-check_mts_pgdata` (chỉ dữ liệu kiểm thử TC-07) — chờ người dùng cho phép xóa (`docker volume rm mts-issue6-check_mts_pgdata`).
 
 ## Blockers & risks
 
 - Không có blocker.
-- Default privileges cho `mts_runtime` cũng có DML trên `alembic_version` (Low) — chấp nhận, ghi Self-review; có thể siết sau.
-- Volume cũ: `mts_app` vẫn là superuser — chỉ dùng quản trị, ghi tài liệu.
-- pre-push chạy integration test → cần `.env` mới; người dùng/clone khác phải làm bước nâng cấp volume.
+- Clone/máy khác có volume cũ: phải cập nhật `.env` theo `.env.example` và chạy `02-roles.sh` (DEVELOPMENT.md §5) trước khi pre-push (integration test) pass.
 
 ## Remaining work
 
-Toàn bộ Bước 1–5, test, self-review, finalize HANDOFF, PR.
+Không còn (trong phạm vi Issue #6). Người dùng review và merge PR.
 
 ## Next step
 
-Chờ người dùng gửi `START IMPLEMENTATION`.
+Người dùng review PR, merge bằng **squash** (OVR-12). Sau merge: ghi PR/merge commit vào Completion Summary ở Issue kế tiếp (OVR-13), chọn Issue Ready tiếp theo.
 
 ## Definition of Done
 
-Theo Issue #6: mọi AC đạt; test đã chạy (không còn `NOT RUN` chưa được người dùng chấp nhận); self-review xong; tài liệu + HANDOFF cập nhật; PR `Closes #6`. Merge do người dùng.
+Theo Issue #6. Mọi AC đạt; test đã chạy (bảng trên, không `NOT RUN`); self-review xong; tài liệu + HANDOFF cập nhật. CI chưa tồn tại → N/A. Merge do người dùng.
 
 ## Completion Summary
 
-(điền khi hoàn tất)
+- **Pull Request:** (mở sau commit này, `Closes #6`).
+- **Merge commit:** (điền ở Issue kế tiếp, theo OVR-13)
+- **Test results:** TC-01…TC-08 PASS; 34 test pass; cấu hình sai FAIL rõ (superuser, thiếu URL, trùng role, DB tắt); không có `NOT RUN`.
+- **Acceptance Criteria:** AC-01 (role `mts_runtime` không superuser/CREATEDB/CREATEROLE/REPLICATION/BYPASSRLS), AC-02 (Alembic chạy bằng `mts_owner`), AC-03 đạt.
+- **Vấn đề còn tồn tại:** `mts_runtime` có DML trên `alembic_version` (Low); `mts_app` superuser trên volume cũ (chỉ quản trị).
+- **Trạng thái cuối cùng:** Completed — chờ người dùng merge.
