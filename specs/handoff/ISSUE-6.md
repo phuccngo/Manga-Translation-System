@@ -127,7 +127,7 @@ Cập nhật `.env` local: thêm `MTS_DB_*` (mật khẩu ngẫu nhiên, không 
 
 - Mới: `docker/postgres/initdb/02-roles.sh` (mode 100755, LF), `specs/handoff/ISSUE-6.md`.
 - Sửa: `compose.yaml`, `.env.example`, `docker/postgres/initdb/01-create-test-db.sql` (comment), `src/manga_translation/config.py`, `migrations/env.py`, `migrations/README`, `alembic.ini` (comment), `tests/unit/test_config.py`, `tests/integration/test_db_smoke.py`, `docs/DEVELOPMENT.md` §5, `docs/TESTING.md` §3, `docs/ARCHITECTURE.md`, `README.md`, `specs/handoff/ISSUE-5.md` (Completion Summary, OVR-13).
-- Cục bộ, không commit: `.env` (thêm `MTS_DB_*` với mật khẩu ngẫu nhiên + 4 URL; giữ `POSTGRES_USER=mts_app`); volume `manga-translation_mts_pgdata` đã nâng cấp tại chỗ (role `mts_owner`/`mts_runtime`, owner database + `alembic_version` → `mts_owner`); volume tạm `mts-issue6-check_mts_pgdata` (container đã gỡ, volume chờ người dùng quyết định xóa).
+- Cục bộ, không commit: `.env` (thêm `MTS_DB_*` với mật khẩu ngẫu nhiên + 4 URL; giữ `POSTGRES_USER=mts_app`); volume `manga-translation_mts_pgdata` đã nâng cấp tại chỗ (role `mts_owner`/`mts_runtime`, owner database + `alembic_version` → `mts_owner`); volume tạm `mts-issue6-check_mts_pgdata` của TC-07 đã xóa (người dùng cho phép, 2026-12-27), cùng 2 file tạm chứa mật khẩu trong scratchpad.
 
 ## Commits
 
@@ -140,7 +140,8 @@ Cập nhật `.env` local: thêm `MTS_DB_*` (mật khẩu ngẫu nhiên, không 
 | `0c0876d` | test: verify database role privileges |
 | `64748e2` | docs: document database roles |
 | `d01e9b6` | docs: note URL-safe database passwords in .env.example |
-| (commit này) | docs: finalize ISSUE-6 handoff |
+| `d6dd440` | docs: finalize ISSUE-6 handoff |
+| (commit này) | docs: record temporary volume cleanup in ISSUE-6 handoff (yêu cầu của người dùng trên PR #8) |
 
 ## Tests & results
 
@@ -185,7 +186,7 @@ Không có Critical/High.
 
 - PR #7 (Issue #5) được merge bằng merge commit thay vì squash (OVR-12) — Info, không sửa lịch sử; đã ghi vào Completion Summary ISSUE-5.
 - Nhánh `chore/issue-5-project-scaffold` (và các nhánh docs cũ) còn trên remote — người dùng tự quyết.
-- Volume tạm `mts-issue6-check_mts_pgdata` (chỉ dữ liệu kiểm thử TC-07) — chờ người dùng cho phép xóa (`docker volume rm mts-issue6-check_mts_pgdata`).
+- ~~Volume tạm `mts-issue6-check_mts_pgdata` (TC-07)~~ — đã xóa bằng `docker volume rm` (người dùng cho phép, 2026-12-27).
 
 ## Blockers & risks
 
