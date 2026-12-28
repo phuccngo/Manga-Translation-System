@@ -8,10 +8,12 @@
 #   step_skip NAME REASON              record a step that did not need to run.
 #   step_fail NAME REASON              record a step that could not run (missing tool).
 #   step_summary HOOK                  print the summary table; returns 1 if a step failed.
+#                                      In GitHub Actions ($GITHUB_STEP_SUMMARY set) the same
+#                                      table is also appended to the job summary as Markdown.
 #
 # STEPS_BUDGET (seconds, optional): total time budget shared by all step_run calls.
 # STEPS_TMPDIR: private temporary directory, removed when the hook exits.
-# Output is ASCII only so that it renders on any Windows console.
+# Terminal output is ASCII only so that it renders on any Windows console.
 
 STEPS_BUDGET=${STEPS_BUDGET:-}
 STEPS_TMPDIR=$(mktemp -d) || {
@@ -113,8 +115,39 @@ step_run() {
     return 0
 }
 
+# _steps_markdown TITLE TOTAL_MS: append the records as a Markdown table to $GITHUB_STEP_SUMMARY.
+_steps_markdown() {
+    if [ "$_steps_bad" -eq 0 ]; then
+        _verdict="PASSED ($_steps_total steps)"
+    else
+        _verdict="FAILED ($_steps_bad of $_steps_total steps)"
+    fi
+    {
+        printf '### %s: %s\n\n' "$1" "$_verdict"
+        printf '| Result | Step | Time | Note |\n|---|---|---:|---|\n'
+        printf '%s' "$_steps_records" | while IFS='|' read -r _st _nm _ms _nt; do
+            if [ -n "$_ms" ]; then
+                _t="$(_steps_fmt_ms "$_ms") s"
+            else
+                _t="-"
+            fi
+            case "$_st" in
+                PASS) _icon="✅ PASS" ;;
+                SKIP) _icon="⏭️ SKIP" ;;
+                *) _icon="❌ $_st" ;;
+            esac
+            # A literal | would break the Markdown table.
+            printf '| %s | `%s` | %s | %s |\n' "$_icon" "$_nm" "$_t" "$(printf '%s' "$_nt" | sed 's/|/\\|/g')"
+        done
+        printf '| | **total** | %s s | |\n\n' "$(_steps_fmt_ms "$2")"
+    } >>"$GITHUB_STEP_SUMMARY"
+}
+
 step_summary() {
     _total_ms=$(($(_steps_now_ms) - _steps_t0))
+    if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+        _steps_markdown "$1" "$_total_ms"
+    fi
     _line="--------------------------------------------------"
     echo ""
     printf -- '---------------- %s summary ----------------\n' "$1"
