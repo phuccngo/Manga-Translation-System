@@ -101,9 +101,9 @@ def test_reports_every_violation() -> None:
     assert len(errors) == 3
 
 
-def _event(tmp_path: Path, branch: str, body: str | None) -> Path:
+def _event(tmp_path: Path, branch: str, body: str | None, author: str = "someone") -> Path:
     path = tmp_path / "event.json"
-    payload = {"pull_request": {"head": {"ref": branch}, "body": body}}
+    payload = {"pull_request": {"head": {"ref": branch}, "body": body, "user": {"login": author}}}
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
 
@@ -148,3 +148,45 @@ def test_cli_rejects_non_pull_request_event(
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
 
     assert branch_policy.main(["--event", str(event), "--issue-state", "OPEN"]) == 2
+
+
+@pytest.mark.parametrize(
+    ("author", "branch", "exempt"),
+    [
+        ("dependabot[bot]", "dependabot/uv/python-dependencies-1a2b", True),
+        ("dependabot[bot]", "chore/issue-9-ci-quality-gates", False),  # branch not Dependabot's
+        ("someone", "dependabot/uv/python-dependencies-1a2b", False),  # author not Dependabot
+        ("dependabot", "dependabot/uv/x", False),  # not the bot account
+    ],
+)
+def test_dependabot_exemption_needs_author_and_branch(
+    author: str, branch: str, exempt: bool
+) -> None:
+    assert branch_policy.is_dependabot(author, branch) is exempt
+
+
+def test_cli_exempts_dependabot_pull_request(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    summary = tmp_path / "summary.md"
+    event = _event(
+        tmp_path, "dependabot/uv/python-dependencies-1a2b", "Bumps x.", "dependabot[bot]"
+    )
+    monkeypatch.chdir(tmp_path)  # no HANDOFF, no Closes: would fail without the exemption
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+
+    code = branch_policy.main(["--event", str(event), "--issue-state", "CLOSED"])
+
+    assert code == 0
+    assert "::notice::" in capsys.readouterr().out
+    assert summary.read_text(encoding="utf-8").startswith("### branch-policy: EXEMPT (Dependabot)")
+
+
+def test_cli_does_not_exempt_dependabot_branch_from_another_author(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    event = _event(tmp_path, "dependabot/uv/x", "", "someone")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+
+    assert branch_policy.main(["--event", str(event), "--issue-state", "OPEN"]) == 1

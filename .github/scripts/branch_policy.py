@@ -8,6 +8,10 @@ A pull request passes when:
 3. its body says ``Closes #{id}`` for the branch's Issue, and closes no other number;
 4. Issue ``{id}`` is still open.
 
+Exemption (user decision, Issue #9): Dependabot pull requests (author ``dependabot[bot]``
+*and* a ``dependabot/`` branch) have no Issue or HANDOFF, so the rules above are not
+applied to them; the job summary says so. All other gates still apply to them.
+
 Run by ``.github/workflows/ci.yml`` on ``pull_request`` events::
 
     python .github/scripts/branch_policy.py            # reads $GITHUB_EVENT_PATH
@@ -35,6 +39,13 @@ BRANCH_RE = re.compile(
 MAX_DESCRIPTION = 40
 CLOSES_RE = re.compile(r"\bcloses\s+#(\d+)\b", re.IGNORECASE)
 HANDOFF_PATH = "specs/handoff/ISSUE-{id}.md"
+DEPENDABOT_LOGIN = "dependabot[bot]"
+DEPENDABOT_BRANCH_PREFIX = "dependabot/"
+
+
+def is_dependabot(author: str, branch: str) -> bool:
+    """Both the author and the branch must be Dependabot's for the exemption."""
+    return author == DEPENDABOT_LOGIN and branch.startswith(DEPENDABOT_BRANCH_PREFIX)
 
 
 def check(
@@ -92,17 +103,19 @@ def _gh_issue_state(issue: int) -> str:
     return result.stdout.strip()
 
 
-def _write_summary(branch: str, errors: list[str]) -> None:
+def _write_summary(branch: str, errors: list[str], *, exempt: bool = False) -> None:
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
-    lines = [
-        f"### branch-policy: {'FAILED' if errors else 'PASSED'}",
-        "",
-        f"Branch: `{branch}`",
-        "",
-    ]
-    lines += [f"- ❌ {error}" for error in errors] or ["- ✅ all rules pass"]
+    verdict = "EXEMPT (Dependabot)" if exempt else ("FAILED" if errors else "PASSED")
+    lines = [f"### branch-policy: {verdict}", "", f"Branch: `{branch}`", ""]
+    if exempt:
+        lines.append(
+            "- ⏭️ Dependabot pull request: branch, HANDOFF and `Closes #id` rules not applied "
+            "(docs/CI-CD.md section 2); all other gates still apply."
+        )
+    else:
+        lines += [f"- ❌ {error}" for error in errors] or ["- ✅ all rules pass"]
     with open(path, "a", encoding="utf-8") as summary:
         summary.write("\n".join(lines) + "\n\n")
 
@@ -129,6 +142,12 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     branch = str(pull_request["head"]["ref"])
     body = str(pull_request.get("body") or "")
+    author = str((pull_request.get("user") or {}).get("login") or "")
+
+    if is_dependabot(author, branch):
+        print(f"::notice::branch-policy: {branch} is a Dependabot pull request; rules not applied")
+        _write_summary(branch, [], exempt=True)
+        return 0
 
     def state(issue: int) -> str:
         return str(args.issue_state) if args.issue_state else _gh_issue_state(issue)
