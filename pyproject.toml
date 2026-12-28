@@ -15,10 +15,17 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "diff-cover>=12.0.0",
     "import-linter>=2.1",
     "mypy>=1.11",
     "pytest>=8.3",
+    "pytest-cov>=7.1.0",
     "ruff>=0.6",
+]
+security = [
+    "bandit[sarif]>=1.9.4",
+    "pip-audit>=2.10.1",
+    "pip-licenses>=6.0.2",
 ]
 
 [build-system]
@@ -75,6 +82,17 @@ markers = [
     "perf: performance benchmarks",
     "slow: tests that take more than 5 seconds",
 ]
+
+# --------------------------------------------------------------------------- coverage
+# Hard gate (docs/CI-CD.md §3): total >= 70 %; CI also runs diff-cover >= 80 % on PRs.
+[tool.coverage.run]
+source = ["manga_translation"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true
+skip_empty = true
 
 # --------------------------------------------------------------------------- import-linter
 # Module boundaries: CLAUDE.md §3.1, docs/ARCHITECTURE.md §2.
