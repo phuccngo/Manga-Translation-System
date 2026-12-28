@@ -1,7 +1,12 @@
 Alembic migrations for the Manga Translation System (PostgreSQL 18).
 
-  uv run alembic upgrade head                 # uses DATABASE_URL from .env
-  uv run alembic -x db_url=... upgrade head   # explicit target
+  uv run alembic upgrade head                 # uses MIGRATION_DATABASE_URL from .env
+  uv run alembic -x db_url=... upgrade head   # explicit target (owner role)
   uv run alembic revision -m "describe change"
+
+Migrations run as the database owner role (MTS_DB_OWNER_USER); tables it creates get
+SELECT/INSERT/UPDATE/DELETE for the application role through default privileges
+(docker/postgres/initdb/02-roles.sh). DATABASE_URL is never used here: the application
+role cannot run DDL.
 
 Never edit a migration that has been merged to main; add a new revision.

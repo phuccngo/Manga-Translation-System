@@ -117,7 +117,7 @@ Mỗi stage:
 
 ### 6.1 Lưu trữ
 
-- **PostgreSQL**: toàn bộ metadata (database `manga_translation`, user riêng, quyền tối thiểu; schema bằng Alembic). Ảnh không lưu trong DB.
+- **PostgreSQL**: toàn bộ metadata (database `manga_translation`; ứng dụng dùng role `mts_runtime` chỉ có DML, Alembic dùng role owner `mts_owner`, không role nào là superuser — DEVELOPMENT.md §5; schema bằng Alembic). Ảnh không lưu trong DB.
 - **`data/`** (vĩnh viễn): `blobs/sha256/ab/cd/<sha>.<ext>` cho ảnh output; `exports/`.
 - **`cache/`** (tạm): `jobs/<job_id>/source|masks|intermediate/`. Có TTL + giới hạn dung lượng (`MTS_CACHE_MAX_GB`). Tùy chọn `MTS_KEEP_SOURCE_IMAGES` cho debug.
 

@@ -32,9 +32,9 @@ Python 3.12 (`uv`) · FastAPI + Jinja/HTMX · PostgreSQL 18 · comic-text-detect
 ```bash
 uv python install 3.12
 uv sync
-cp .env.example .env                 # đặt mật khẩu PostgreSQL thật trong .env
+cp .env.example .env                 # đặt mật khẩu thật cho 3 role PostgreSQL và trong 4 URL (docs/DEVELOPMENT.md §5)
 docker compose up -d --wait          # PostgreSQL 18, chỉ lắng nghe trên 127.0.0.1
-uv run alembic upgrade head
+uv run alembic upgrade head          # chạy bằng role owner (MIGRATION_DATABASE_URL)
 git config core.hooksPath .githooks  # bật git hooks của dự án
 uv run pytest                        # unit + integration (cần DB đang chạy)
 ```

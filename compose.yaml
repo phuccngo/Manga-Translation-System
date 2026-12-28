@@ -13,6 +13,11 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:-manga_translation}
+      # Least-privilege roles created by docker/postgres/initdb/02-roles.sh (Issue #6).
+      MTS_DB_OWNER_USER: ${MTS_DB_OWNER_USER:?set MTS_DB_OWNER_USER in .env}
+      MTS_DB_OWNER_PASSWORD: ${MTS_DB_OWNER_PASSWORD:?set MTS_DB_OWNER_PASSWORD in .env}
+      MTS_DB_APP_USER: ${MTS_DB_APP_USER:?set MTS_DB_APP_USER in .env}
+      MTS_DB_APP_PASSWORD: ${MTS_DB_APP_PASSWORD:?set MTS_DB_APP_PASSWORD in .env}
     ports:
       # Bind to localhost only; never expose the database on the network.
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"

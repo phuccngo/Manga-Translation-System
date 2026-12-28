@@ -5,7 +5,7 @@
 - **Issue:** Issue #5 `[CHORE] Project scaffold: uv, Python 3.12, src layout, ruff/mypy/pytest, githooks, PostgreSQL + Alembic baseline, import-linter` — https://github.com/phuccngo/Manga-Translation-System/issues/5
 - **Branch:** `chore/issue-5-project-scaffold` (tạo từ `main` @ `defe564`)
 - **Labels:** chore, priority:high, size:medium, status:in-progress (→ `status:in-review` khi mở PR)
-- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13; cập nhật lại sau góp ý review PR #7, 2026-12-25)
+- **Trạng thái:** **Done** — PR #7 merged @ `817cf74` (2026-12-25; Completion Summary ghi trong Issue #6 theo OVR-13)
 - **Bắt đầu:** 2026-12-15 (người dùng yêu cầu "bắt đầu tiến hành")
 
 ## Objective
@@ -263,10 +263,10 @@ Theo Issue #5. Mọi AC đạt; test đã chạy (bảng trên); self-review xon
 
 ## Completion Summary
 
-- **Pull Request:** PR #7 (`Closes #5`), OPEN.
-- **Merge commit:** (điền ở Issue kế tiếp, theo OVR-13)
+- **Pull Request:** PR #7 (`Closes #5`), merged 2026-12-25.
+- **Merge commit:** `817cf74` trên `main`. Ghi chú (Info): PR #7 được merge bằng *merge commit* thay vì *squash* như OVR-12 quy định; không viết lại lịch sử. Ghi bổ sung trong Issue #6 (theo OVR-13, không commit vào nhánh đã merge).
 - **Test results:** AC-01, TC-01…TC-10 PASS; sau review PR #7: 28 test pass, hook kiểm thủ công PASS/FAIL/TIMEOUT/push rỗng; không có `NOT RUN`.
-- **Review PR #7:** hook in kết quả + thời gian từng bước và bảng tổng kết (`885eec7`, `2500064`, commit docs cuối).
+- **Review PR #7:** hook in kết quả + thời gian từng bước và bảng tổng kết (`885eec7`, `2500064`, `bd5e634`).
 - **Acceptance Criteria:** AC-01…AC-07 đạt.
-- **Vấn đề còn tồn tại:** Issue #6 (least-privilege DB role); pre-commit kiểm working tree thay vì nội dung staged (Low).
-- **Trạng thái cuối cùng:** Completed — chờ người dùng merge.
+- **Vấn đề còn tồn tại:** Issue #6 (least-privilege DB role, đang xử lý); pre-commit kiểm working tree thay vì nội dung staged (Low).
+- **Trạng thái cuối cùng:** Done — PR #7 đã merge (`817cf74`).

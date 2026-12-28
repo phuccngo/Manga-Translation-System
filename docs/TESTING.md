@@ -39,7 +39,8 @@ Marker `slow` cho test > 5 s; không chạy trong pre-commit.
   uv run pytest -m integration
   ```
 
-- Test đọc `TEST_DATABASE_URL` từ `.env`; phải khác database của `DATABASE_URL`. DB không chạy → test **FAIL** kèm hướng dẫn, không skip (OVR-15).
+- Test đọc `TEST_DATABASE_URL` (role ứng dụng `mts_runtime`) và `TEST_MIGRATION_DATABASE_URL` (role owner `mts_owner`, chạy `alembic upgrade head`) từ `.env`; cả hai trỏ tới `manga_translation_test`, khác database của `DATABASE_URL`, và dùng hai role khác nhau. Test kiểm role ứng dụng quyền tối thiểu (không superuser/`CREATEDB`/`CREATEROLE`, không `CREATE TABLE`, có DML trên bảng do owner tạo) — xem [DEVELOPMENT.md §5](DEVELOPMENT.md#5-môi-trường-local).
+- DB không chạy, thiếu URL hoặc role sai quyền → test **FAIL** kèm hướng dẫn (chạy `02-roles.sh`), không skip (OVR-15).
 - Chạy `alembic upgrade head` trước suite; mỗi test trong transaction và rollback.
 
 ## 4. Yêu cầu đặc thù
