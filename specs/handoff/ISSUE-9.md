@@ -5,7 +5,7 @@
 - **Issue:** Issue #9 `[CHORE] CI quality gates: GitHub Actions ci.yml + security.yml with Job Summary` — https://github.com/phuccngo/Manga-Translation-System/issues/9
 - **Branch:** `chore/issue-9-ci-quality-gates` (tạo từ `main` @ `55b3e09`)
 - **Labels:** chore, priority:high, size:medium, status:in-progress (→ `status:in-review` khi mở PR)
-- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13)
+- **Trạng thái:** **Done** — PR #10 merged (squash) @ `64d11e2` (2026-12-28; Completion Summary ghi trong Issue #12 theo OVR-13)
 - **Bắt đầu:** 2026-12-28 (người dùng đồng ý plan "Đóng Issue #6 và bắt đầu Issue kế tiếp (CI quality gates)")
 
 ## Objective
@@ -236,9 +236,9 @@ Theo Issue #9: mọi AC đạt; test đã chạy (bảng trên, không `NOT RUN`
 
 ## Completion Summary
 
-- **Pull Request:** (mở sau commit này, `Closes #9`).
-- **Merge commit:** (điền ở Issue kế tiếp, theo OVR-13)
+- **Pull Request:** PR #10 (`Closes #9`), mọi check xanh.
+- **Merge commit:** `64d11e2` (squash, 2026-12-28) — ghi trong Issue #12 theo OVR-13.
 - **Test results:** TC-01…TC-09 PASS; 78 test, coverage 100 %; CI/Security xanh trên GitHub, đường FAIL đã kiểm (format, pytest, bandit); không có `NOT RUN`.
 - **Acceptance Criteria:** AC-01…AC-05 đạt.
 - **Vấn đề còn tồn tại:** cảnh báo exception quá hạn, perf/e2e, gate "coverage không giảm" (ngoài phạm vi); ruleset do người dùng cấu hình.
-- **Trạng thái cuối cùng:** Completed — chờ người dùng merge.
+- **Trạng thái cuối cùng:** Done. Ruleset `main-protection` đã có trên repo (người dùng cấu hình). Dependabot PR #11 (nâng công cụ dev) merged @ `30a1df7`, branch-policy miễn trừ hoạt động đúng.
