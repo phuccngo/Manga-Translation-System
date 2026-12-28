@@ -41,10 +41,6 @@ target-version = "py312"
 line-length = 100
 src = ["src", "tests", ".github/scripts"]
 
-# TEMPORARY CI failure probe (Issue #9 TC-08), reverted: makes `ruff format --check` fail.
-[tool.ruff.format]
-quote-style = "single"
-
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 
