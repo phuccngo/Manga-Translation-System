@@ -5,7 +5,7 @@
 - **Issue:** Issue #9 `[CHORE] CI quality gates: GitHub Actions ci.yml + security.yml with Job Summary` — https://github.com/phuccngo/Manga-Translation-System/issues/9
 - **Branch:** `chore/issue-9-ci-quality-gates` (tạo từ `main` @ `55b3e09`)
 - **Labels:** chore, priority:high, size:medium, status:in-progress
-- **Trạng thái:** **In Progress — chờ `APPROVE PLAN`**
+- **Trạng thái:** **In Progress — plan đã duyệt (2026-12-28), chờ `START IMPLEMENTATION`**
 - **Bắt đầu:** 2026-12-28 (người dùng đồng ý plan "Đóng Issue #6 và bắt đầu Issue kế tiếp (CI quality gates)")
 
 ## Objective
@@ -31,7 +31,7 @@ Mọi PR và mọi push lên `main` chạy các Hard Quality Gate trên GitHub A
 - Repo **public** → GitHub Code Scanning (SARIF) dùng được miễn phí.
 - Máy local không có `act`/`actionlint`; có Docker, gitleaks 8.30.1, uv.
 
-## Technical design (Implementation Plan)
+## Technical design (Implementation Plan — đã duyệt 2026-12-28)
 
 ### Bước 1 — Dependency & cấu hình
 - Dev group thêm `pytest-cov`, `diff-cover` (cần cho local và CI).
@@ -98,7 +98,7 @@ Mọi PR và mọi push lên `main` chạy các Hard Quality Gate trên GitHub A
 | TC-08 | CI thật, đường FAIL (AC-02, AC-04) | commit lỗi cố ý (format/test/secret giả) rồi `git revert` — xem quyết định |
 | TC-09 | Secret | `gitleaks git --log-opts="origin/main..HEAD"` |
 
-## Cần người dùng quyết định (trước `APPROVE PLAN`)
+## Quyết định của người dùng (đã duyệt cùng `APPROVE PLAN`, 2026-12-28 — chấp nhận cả 4 đề xuất)
 
 1. **Chạy thử workflow trước khi mở PR.** Workflow `pull_request` chỉ chạy khi có PR, còn OVR-13 cấm mở PR khi chưa xong. `workflow_dispatch` cũng không dùng được vì workflow chưa nằm trên `main`. Đề xuất: trong lúc làm, thêm tạm trigger `push` cho `chore/issue-9-*` (branch-policy kiểm bằng payload giả lập), rồi gỡ trigger này ở commit trước khi finalize. Trên PR, CI sẽ chạy thật lần cuối.
 2. **Kiểm đường FAIL trên GitHub (TC-08).** Đề xuất: push commit lỗi cố ý (sai format, test fail, secret giả dạng test fixture), xem CI fail, rồi `git revert`. Các commit này sẽ nằm trong lịch sử nhánh; nếu PR merge bằng squash thì không còn trên `main`.
@@ -110,18 +110,22 @@ Mọi PR và mọi push lên `main` chạy các Hard Quality Gate trên GitHub A
 | Quyết định | Nguồn | Ghi tại |
 |---|---|---|
 | Issue kế tiếp là CI quality gates, phạm vi như Issue #9 | **Người dùng (2026-12-28)** | Issue #9 |
-| CI dựng PostgreSQL bằng `docker compose` (không `services:`) để dùng đúng init + role Issue #6 | Claude đề xuất (chờ `APPROVE PLAN`) | Plan |
-| Job Summary dùng chung `.githooks/lib/steps.sh` | Claude đề xuất (chờ `APPROVE PLAN`) | Plan |
-| Action pin theo commit SHA; semgrep chạy bằng image pin digest | Claude đề xuất (chờ `APPROVE PLAN`) | Plan |
-| pip-audit: mọi lỗ hổng là fail (không có severity); ngoại lệ qua `quality/exceptions.yml` | Claude đề xuất (chờ `APPROVE PLAN`) | Plan |
-| Không ADR mới | Claude đề xuất (chờ `APPROVE PLAN`) | Plan |
+| CI dựng PostgreSQL bằng `docker compose` (không `services:`) để dùng đúng init + role Issue #6 | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-28) | Plan |
+| Job Summary dùng chung `.githooks/lib/steps.sh` | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-28) | Plan |
+| Action pin theo commit SHA; semgrep chạy bằng image pin digest | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-28) | Plan |
+| pip-audit: mọi lỗ hổng là fail (không có severity); ngoại lệ qua `quality/exceptions.yml` | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-28) | Plan |
+| Không ADR mới | Claude đề xuất, người dùng duyệt qua `APPROVE PLAN` (2026-12-28) | Plan |
+| Trigger `push` tạm cho `chore/issue-9-*`, gỡ trước khi finalize | **Người dùng (2026-12-28)** | Quyết định 1 |
+| Commit lỗi cố ý trên nhánh để kiểm đường FAIL, sau đó `git revert` | **Người dùng (2026-12-28)** | Quyết định 2 |
+| Coverage tổng ≥ 70% + diff-cover ≥ 80% là Hard ngay; dưới ngưỡng → dừng hỏi | **Người dùng (2026-12-28)** | Quyết định 3 |
+| Pull image `rhysd/actionlint`, `semgrep/semgrep` cho kiểm tra local | **Người dùng cho phép (2026-12-28)** | Quyết định 4 |
 
 ## Progress
 
 - [x] Gỡ `status:in-review` khỏi Issue #6 (đã đóng); ghi Completion Summary Issue #6 (PR #8, `55b3e09`).
 - [x] Tạo Issue #9 (người dùng đồng ý phạm vi, 2026-12-28); chuyển sang In Progress; tạo nhánh từ `main` @ `55b3e09`.
 - [x] Tạo HANDOFF này; commit, push, chép plan vào body Issue #9.
-- [ ] `APPROVE PLAN` (kèm 4 quyết định ở trên).
+- [x] `APPROVE PLAN` (người dùng, 2026-12-28; chấp nhận 4 quyết định).
 - [ ] `START IMPLEMENTATION`.
 - [ ] Bước 1–7.
 - [ ] Self-review toàn diff; finalize HANDOFF; mở PR.
@@ -135,7 +139,8 @@ Mọi PR và mọi push lên `main` chạy các Hard Quality Gate trên GitHub A
 
 | Commit | Nội dung |
 |---|---|
-| (commit này) | docs: add ISSUE-9 handoff with implementation plan; record Issue #6 merge |
+| `bfc2b5f` | docs: add ISSUE-9 handoff with implementation plan (+ Completion Summary Issue #6) |
+| (commit này) | docs: record plan approval in ISSUE-9 handoff |
 
 ## Tests & results
 
@@ -163,7 +168,7 @@ Toàn bộ Bước 1–7, test, self-review, finalize HANDOFF, PR.
 
 ## Next step
 
-Người dùng review plan + 4 quyết định → `APPROVE PLAN` → `START IMPLEMENTATION`.
+Chờ người dùng gửi `START IMPLEMENTATION`.
 
 ## Definition of Done
 
