@@ -1,4 +1,4 @@
-# Hard quality gates (docs/CI-CD.md §2-§4). A failing gate fails its job: no
+# Hard quality gates (docs/CI-CD.md §2-§4); the branch policy is in pr-policy.yml. A failing gate fails its job: no
 # continue-on-error, no `|| true`, no skipped tests (OVR-15). `if: always()` is used only
 # for reports and artifacts, never for a gate.
 name: CI
@@ -21,23 +21,6 @@ env:
   # No FORCE_COLOR: the step runner reads pytest's plain last line into the job summary.
 
 jobs:
-  branch-policy:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      issues: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Branch name, HANDOFF, Closes #id, Issue open
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: python3 .github/scripts/branch_policy.py
-
   quality:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

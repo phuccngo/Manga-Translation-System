@@ -38,11 +38,12 @@
 
 | Workflow | Trigger | Jobs |
 |---|---|---|
-| `ci.yml` | pull_request → `main`, push `main` | `branch-policy` (PR), `quality`, `tests` (pytest + coverage + diff-cover) |
+| `pr-policy.yml` | pull_request → `main` (opened, edited, synchronize, reopened) | `branch-policy` |
+| `ci.yml` | pull_request → `main`, push `main` | `quality`, `tests` (pytest + coverage + diff-cover) |
 | `security.yml` | pull_request → `main`, thứ Hai 03:17 UTC, thủ công | `gitleaks`, `sast` (bandit, semgrep → SARIF), `dependencies` (pip-audit, pip-licenses) |
 | `perf.yml` | workflow_dispatch, schedule nightly | pytest-benchmark, so với baseline — **chưa có** (Issue sau) |
 
-- **`branch-policy`** — `.github/scripts/branch_policy.py` (stdlib, unit test `tests/unit/test_branch_policy.py`): tên nhánh khớp regex của hook và mô tả ≤ 40 ký tự; `specs/handoff/ISSUE-{id}.md` tồn tại; body PR có `Closes #<id>` đúng id của nhánh và không đóng Issue khác; Issue còn open (`gh issue view`, quyền `issues: read`). **Miễn trừ** (người dùng quyết định, Issue #9): PR của Dependabot — tác giả `dependabot[bot]` **và** nhánh `dependabot/…` — không có Issue/HANDOFF nên không áp các luật này; Job Summary ghi `EXEMPT (Dependabot)`, mọi gate khác vẫn bắt buộc. Lỗi in thành annotation `::error::` và Job Summary. Chạy local: `python .github/scripts/branch_policy.py --event event.json --issue-state OPEN`.
+- **`branch-policy`** (workflow riêng để sửa body PR chỉ chạy lại check này) — `.github/scripts/branch_policy.py` (stdlib, unit test `tests/unit/test_branch_policy.py`): tên nhánh khớp regex của hook và mô tả ≤ 40 ký tự; `specs/handoff/ISSUE-{id}.md` tồn tại; body PR có `Closes #<id>` đúng id của nhánh và không đóng Issue khác; Issue còn open (`gh issue view`, quyền `issues: read`). **Miễn trừ** (người dùng quyết định, Issue #9): PR của Dependabot — tác giả `dependabot[bot]` **và** nhánh `dependabot/…` — không có Issue/HANDOFF nên không áp các luật này; Job Summary ghi `EXEMPT (Dependabot)`, mọi gate khác vẫn bắt buộc. Lỗi in thành annotation `::error::` và Job Summary. Chạy local: `python .github/scripts/branch_policy.py --event event.json --issue-state OPEN`.
 - **`quality`** — `ruff format --check`, `ruff check --output-format=github`, `mypy`, `lint-imports`, qua `.githooks/lib/steps.sh` (chạy hết rồi mới fail).
 - **`tests`** — `.github/scripts/make_ci_env.py` sinh `.env` từ `.env.example` (mật khẩu ngẫu nhiên, đã `::add-mask::`), `docker compose up -d --wait` dựng PostgreSQL 18 **bằng chính `compose.yaml` + init script** (role `postgres`/`mts_owner`/`mts_runtime` của Issue #6) thay cho `services:`. Cài gitleaks (cho test hook). `pytest -m "not perf and not e2e" -v --cov` (fail < 70 %), PR thêm `diff-cover --compare-branch=origin/main --fail-under=80`. Artifact `test-reports`: JUnit XML, coverage XML/HTML, diff-cover, log pytest (14 ngày).
 - **`gitleaks`** — toàn lịch sử, `--redact`.
@@ -105,4 +106,4 @@ File `quality/exceptions.yml`: mỗi mục có `id`, `tool`, `rule`, `path`, `re
 
 Ruleset cho `main`: bắt buộc qua PR, bắt buộc các Hard Gate pass, chặn force push, chặn xóa nhánh. Bật squash merge và tự xóa nhánh sau merge.
 
-Status check cần đặt là bắt buộc (tên job): `branch-policy`, `quality`, `tests` (CI) và `gitleaks`, `sast`, `dependencies` (Security). Để PR luôn dùng squash, tắt *Allow merge commits* và *Allow rebase merging*.
+Status check cần đặt là bắt buộc (tên job): `branch-policy` (PR policy), `quality`, `tests` (CI) và `gitleaks`, `sast`, `dependencies` (Security). Để PR luôn dùng squash, tắt *Allow merge commits* và *Allow rebase merging*.
