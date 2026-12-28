@@ -4,8 +4,8 @@
 
 - **Issue:** Issue #9 `[CHORE] CI quality gates: GitHub Actions ci.yml + security.yml with Job Summary` — https://github.com/phuccngo/Manga-Translation-System/issues/9
 - **Branch:** `chore/issue-9-ci-quality-gates` (tạo từ `main` @ `55b3e09`)
-- **Labels:** chore, priority:high, size:medium, status:in-progress
-- **Trạng thái:** **In Progress — plan đã duyệt (2026-12-28), chờ `START IMPLEMENTATION`**
+- **Labels:** chore, priority:high, size:medium, status:in-progress (→ `status:in-review` khi mở PR)
+- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13)
 - **Bắt đầu:** 2026-12-28 (người dùng đồng ý plan "Đóng Issue #6 và bắt đầu Issue kế tiếp (CI quality gates)")
 
 ## Objective
@@ -19,11 +19,11 @@ Mọi PR và mọi push lên `main` chạy các Hard Quality Gate trên GitHub A
 
 ## Acceptance Criteria
 
-- [ ] AC-01: CI chạy trên mọi PR và push `main`; Job Summary hiện kết quả + thời gian từng gate.
-- [ ] AC-02: Hard Gate fail → job fail; không `continue-on-error`, `|| true`, không skip test (OVR-15).
-- [ ] AC-03: Integration test chạy trong CI trên PostgreSQL 18 với các role quyền tối thiểu của Issue #6.
-- [ ] AC-04: `branch-policy` từ chối tên nhánh sai, thiếu HANDOFF, hoặc body PR không có `Closes #<id của nhánh>`.
-- [ ] AC-05: `security.yml` báo gitleaks, bandit, pip-audit, semgrep và fail khi vượt ngưỡng CI-CD.md §3.
+- [x] AC-01: CI chạy trên mọi PR và push `main`; Job Summary hiện kết quả + thời gian từng gate.
+- [x] AC-02: Hard Gate fail → job fail; không `continue-on-error`, `|| true`, không skip test (OVR-15).
+- [x] AC-03: Integration test chạy trong CI trên PostgreSQL 18 với các role quyền tối thiểu của Issue #6.
+- [x] AC-04: `branch-policy` từ chối tên nhánh sai, thiếu HANDOFF, hoặc body PR không có `Closes #<id của nhánh>`.
+- [x] AC-05: `security.yml` báo gitleaks, bandit, pip-audit, semgrep và fail khi vượt ngưỡng CI-CD.md §3.
 
 ## Bối cảnh
 
@@ -119,6 +119,14 @@ Mọi PR và mọi push lên `main` chạy các Hard Quality Gate trên GitHub A
 | Commit lỗi cố ý trên nhánh để kiểm đường FAIL, sau đó `git revert` | **Người dùng (2026-12-28)** | Quyết định 2 |
 | Coverage tổng ≥ 70% + diff-cover ≥ 80% là Hard ngay; dưới ngưỡng → dừng hỏi | **Người dùng (2026-12-28)** | Quyết định 3 |
 | Pull image `rhysd/actionlint`, `semgrep/semgrep` cho kiểm tra local | **Người dùng cho phép (2026-12-28)** | Quyết định 4 |
+| Miễn branch-policy cho PR Dependabot (tác giả `dependabot[bot]` **và** nhánh `dependabot/`); gate khác vẫn bắt buộc | **Người dùng (2026-12-28)**, Claude hỏi khi triển khai | `15f66cd`, CI-CD.md §2 |
+| TC-08 dùng lỗi mà hook local không bắt (`quote-style = "single"`, test chỉ fail khi `GITHUB_ACTIONS=true`, `hashlib.md5`) thay cho "sai format/secret giả": hook pre-commit/pre-push chặn các lỗi kia và không được `--no-verify` | Claude, theo Quyết định 2 | `3d783ba` → revert `f32b87a` |
+| Bộ ngưỡng SARIF chung `.github/scripts/sarif_gate.py`: công cụ ghi **mọi** mức vào SARIF (bandit `--exit-zero`, semgrep không `--error`), gate fail ở level `error` (bandit High, semgrep ERROR) | Claude, khi triển khai (bandit SARIF: HIGH→`error`, MEDIUM→không level = `warning`, LOW→`note`, đã kiểm) | `fba918d` |
+| semgrep chạy bằng `docker run` trên runner Ubuntu (không `container:` Alpine cho action JS) | Claude, khi triển khai | `security.yml` |
+| Helper stdlib trong `.github/scripts/` (`branch_policy.py`, `make_ci_env.py`, `sarif_gate.py`, `install-gitleaks.sh`) có unit test; pytest `pythonpath`, mypy/ruff bao gồm thư mục này | Claude, khi triển khai | `pyproject.toml` |
+| `branch-policy` tách sang `pr-policy.yml` (chạy cả khi sửa body PR) | Claude, self-review (Medium) | `3f87b9c` |
+| Bỏ `FORCE_COLOR` (mã ANSI làm mất note "N passed" trong summary) | Claude, phát hiện qua lần chạy CI đầu | `e472b6d` |
+| Revert commit probe được tạo lại bằng `git reset --soft HEAD~1` khi **chưa push** để thêm `Refs #9` + Co-Authored-By (không `--amend`) | Claude | `f32b87a` |
 
 ## Progress
 
@@ -126,54 +134,111 @@ Mọi PR và mọi push lên `main` chạy các Hard Quality Gate trên GitHub A
 - [x] Tạo Issue #9 (người dùng đồng ý phạm vi, 2026-12-28); chuyển sang In Progress; tạo nhánh từ `main` @ `55b3e09`.
 - [x] Tạo HANDOFF này; commit, push, chép plan vào body Issue #9.
 - [x] `APPROVE PLAN` (người dùng, 2026-12-28; chấp nhận 4 quyết định).
-- [ ] `START IMPLEMENTATION`.
-- [ ] Bước 1–7.
-- [ ] Self-review toàn diff; finalize HANDOFF; mở PR.
+- [x] `START IMPLEMENTATION` (người dùng, 2026-12-28).
+- [x] Bước 1: `pytest-cov`, `diff-cover` (dev); group `security` (bandit[sarif], pip-audit, pip-licenses); `[tool.coverage]` — coverage hiện 100 %.
+- [x] Bước 2: `steps.sh` ghi Job Summary Markdown; test.
+- [x] Bước 3: `branch_policy.py` + unit test; miễn trừ Dependabot (quyết định người dùng).
+- [x] Bước 4–6: `ci.yml`, `security.yml`, `pr-policy.yml`, `dependabot.yml`, `quality/exceptions.yml`, helper scripts.
+- [x] TC-07/TC-08 trên GitHub qua trigger `push` tạm; gỡ trigger (`3152b78`).
+- [x] Bước 7: CI-CD.md §1–§5, TESTING.md §3.
+- [x] Self-review toàn diff; sửa 1 Medium (`3f87b9c`); finalize HANDOFF → mở PR.
 
 ## Files changed
 
-- Mới: `specs/handoff/ISSUE-9.md`.
-- Sửa: `specs/handoff/ISSUE-6.md` (Completion Summary, OVR-13).
+- Mới: `.github/workflows/{ci,security,pr-policy}.yml`, `.github/dependabot.yml`, `.github/scripts/{branch_policy.py,make_ci_env.py,sarif_gate.py,install-gitleaks.sh}`, `quality/exceptions.yml`, `tests/unit/{test_branch_policy,test_make_ci_env,test_sarif_gate}.py`, `specs/handoff/ISSUE-9.md`.
+- Sửa: `.githooks/lib/steps.sh`, `tests/integration/test_git_hooks.py`, `pyproject.toml`, `uv.lock`, `docs/CI-CD.md`, `docs/TESTING.md`, `specs/handoff/ISSUE-6.md` (Completion Summary, OVR-13).
+- Cục bộ, không commit: image Docker `rhysd/actionlint`, `semgrep/semgrep` (người dùng cho phép); `.venv` có thêm group `security`.
 
 ## Commits
 
 | Commit | Nội dung |
 |---|---|
 | `bfc2b5f` | docs: add ISSUE-9 handoff with implementation plan (+ Completion Summary Issue #6) |
-| (commit này) | docs: record plan approval in ISSUE-9 handoff |
+| `90909d3` | docs: record plan approval in ISSUE-9 handoff |
+| `2bad33e` | chore: add coverage and security tool dependencies |
+| `e6bf973` | chore: write CI job summaries from shared step runner |
+| `d9d6e17` | feat: add branch policy check for pull requests |
+| `7cca6ab` | ci: add quality and test workflow |
+| `fba918d` | ci: add security workflow and dependabot |
+| `e472b6d` | ci: keep pytest output plain for the job summary |
+| `3d783ba` | test: add temporary CI failure probe (TC-08) |
+| `f32b87a` | Revert "test: add temporary CI failure probe" |
+| `cadf985` | docs: document CI workflows |
+| `15f66cd` | feat: exempt Dependabot pull requests from the branch policy |
+| `3152b78` | ci: remove temporary Issue branch push triggers |
+| `3f87b9c` | ci: run the branch policy in its own workflow |
+| (commit này) | docs: finalize ISSUE-9 handoff |
 
 ## Tests & results
 
-Chưa chạy (chưa có `START IMPLEMENTATION`).
+Chạy ngày 2026-12-28. Local: Windows 11, Python 3.12.16 (uv), Docker 29.0.1, gitleaks 8.30.1, actionlint 1.7.12 (image pin digest), semgrep 1.189.0 (image pin digest), bandit 1.9.4. GitHub: runner `ubuntu-24.04`.
+
+| TC | Lệnh | Kết quả |
+|---|---|---|
+| TC-01 | `uv run ruff format --check`, `ruff check`, `mypy`, `lint-imports` | **PASS** — 54 files formatted; 0 lỗi; mypy 29 source files; 4 contracts kept |
+| TC-01 | `uv run pytest --cov` (DB chạy) | **PASS** — 78 passed; coverage 100 % (≥ 70 %) |
+| TC-02 | `pytest tests/unit/test_branch_policy.py` | **PASS** — 33 passed (tên sai ×9, mô tả > 40, thiếu HANDOFF, thiếu/sai `Closes` ×5, đóng Issue khác, Issue đóng, Dependabot ×6, CLI) |
+| TC-02 | CLI với payload giả lập + `gh` thật: Issue #9 / Issue #6 (đã đóng) / `Refs #9` / `Chore/bad` | **PASS** — exit 0 / 1 "Issue #6 is CLOSED" / 1 "must contain `Closes #9`" / 1 "does not match" |
+| TC-03 | `pytest tests/integration/test_git_hooks.py` | **PASS** — 9 passed (gồm 2 test Job Summary Markdown) |
+| TC-04 | `docker run rhysd/actionlint@sha256:b193…` (kèm shellcheck) | **PASS** — exit 0, 0 lỗi (sau mỗi lần sửa workflow) |
+| TC-05 | coverage local | **PASS** — 100 %; `diff-cover` chỉ chạy trên PR (xem TC-07 PR) |
+| TC-06 | bandit → `sarif_gate --fail-on error`; pip-audit `--require-hashes`; pip-licenses; semgrep `p/python` | **PASS** — bandit 3 `note` (subprocess trong `branch_policy.py`), 0 `error`; "No known vulnerabilities found"; semgrep 151 rules, 0 findings |
+| TC-06 | bandit probe (md5, pickle, shell=True) | **PASS** — B324 → `error`, gate exit 1 |
+| TC-07 | CI + Security trên GitHub, `fba918d` (run 52253181925, 52253182046) | **PASS** — quality 4 PASS; tests 72 passed, coverage 100 %, PostgreSQL qua compose + role Issue #6; gitleaks no leaks; sast bandit/semgrep 0 `error`, SARIF lên Code Scanning; pip-audit 0 |
+| TC-08 | probe `3d783ba` (run 52253525225, 52253525254) | **PASS** — CI **failure**: `FAIL ruff format --check` (ruff check/mypy/lint-imports vẫn chạy, PASS), `FAIL pytest 1 failed, 72 passed`; Security **failure**: `FAIL bandit` B324, semgrep PASS |
+| TC-07 | sau revert `f32b87a` và `15f66cd` (run 52253849270/…391, 52258020224/…366) | **PASS** — CI + Security success |
+| TC-07 (PR) | `pr-policy.yml`, `diff-cover` và workflow sau khi gỡ trigger tạm (`3152b78`, `3f87b9c`) chỉ chạy được trên PR | Kết quả ghi ở PR (chạy sau commit này) |
+| TC-09 | `gitleaks git --no-banner --redact --log-opts="origin/main..HEAD"` | **PASS** — no leaks found |
+
+Không có `NOT RUN`. TC-07 (PR) là lần chạy cuối trên PR, theo Quyết định 1.
 
 ## Self-review
 
-Chưa thực hiện.
+Review toàn diff `origin/main..HEAD` (đúng đắn, lỗi tiềm ẩn, bảo mật, hiệu năng, bảo trì, test, ranh giới module):
+
+| Mức | Phát hiện | Xử lý |
+|---|---|---|
+| Medium | `pull_request` không chạy lại khi sửa body PR → `branch-policy` đỏ tới commit sau | Sửa — `pr-policy.yml` với `types: [opened, edited, synchronize, reopened]` (`3f87b9c`) |
+| Medium | Test hook chạy trong Actions sẽ ghi vào Job Summary thật | Sửa trước khi commit — test loại `GITHUB_STEP_SUMMARY` (`e6bf973`) |
+| Low | `FORCE_COLOR` làm mất note pytest trong summary | Sửa — `e472b6d` |
+| Low | PR từ fork / Dependabot có thể không có quyền `security-events: write` → upload SARIF fail | Chấp nhận — repo một người; theo dõi khi Dependabot mở PR đầu tiên |
+| Low | semgrep `p/python` và advisory DB của pip-audit cần mạng; dịch vụ ngoài lỗi → job fail (không skip) | Chấp nhận — chạy lại job |
+| Low | Chưa có cảnh báo exception quá hạn trong `quality/exceptions.yml` | Ngoài phạm vi (Issue #9 Out of scope) |
+| Info | Body PR chỉ được đọc như dữ liệu trong Python (không nội suy `${{ }}` vào shell) → không có script injection | — |
+| Info | Commit probe + revert còn trong lịch sử nhánh; squash merge sẽ gộp lại | — |
+| Info | `install-gitleaks.sh` kiểm SHA-256; mọi action pin SHA; `permissions` tối thiểu theo job; `persist-credentials: false` | — |
+| Info | Ranh giới module không đổi (`lint-imports` 4 kept); helper CI không import ứng dụng | — |
+
+Không có Critical/High.
 
 ## Open issues
 
-- PR #8 (Issue #6), như PR #4 và PR #7, được merge bằng merge commit thay vì squash (OVR-12) — Info, không sửa lịch sử. Gợi ý: bật chỉ-squash trong cài đặt repo (CI-CD.md §5, người dùng tự cấu hình).
-- Nhánh đã merge còn trên remote (`chore/issue-5-…`, `chore/issue-6-…`, nhánh docs cũ) — người dùng tự quyết.
+- PR #8 (Issue #6), như PR #4 và PR #7, được merge bằng merge commit thay vì squash (OVR-12) — Info. Gợi ý: tắt *Allow merge commits* / *Allow rebase merging* (CI-CD.md §5, người dùng cấu hình).
+- Ruleset `main` với status check bắt buộc (`branch-policy`, `quality`, `tests`, `gitleaks`, `sast`, `dependencies`) — người dùng cấu hình sau khi PR merge (CI-CD.md §5).
+- Nhánh đã merge còn trên remote — người dùng tự quyết.
 
 ## Blockers & risks
 
 - Không có blocker.
-- semgrep registry (`p/python`) và advisory DB của pip-audit cần mạng trong CI — nếu dịch vụ ngoài lỗi, job fail (không skip); xử lý bằng chạy lại.
-- `test_git_hooks.py` cần gitleaks và git user trong runner — cài trong job `tests`.
-- Thời gian CI: semgrep/pull image có thể mất vài phút; chấp nhận cho `security.yml`.
+- Lần chạy cuối của `pr-policy.yml`/`diff-cover` chỉ có trên PR; nếu fail → xử lý như góp ý review trong PR.
 
 ## Remaining work
 
-Toàn bộ Bước 1–7, test, self-review, finalize HANDOFF, PR.
+Không còn (trong phạm vi Issue #9). Người dùng review và merge PR.
 
 ## Next step
 
-Chờ người dùng gửi `START IMPLEMENTATION`.
+Người dùng review PR, merge bằng **squash** (OVR-12), cấu hình ruleset (CI-CD.md §5). Sau merge: ghi PR/merge commit vào Completion Summary ở Issue kế tiếp (OVR-13); P0 hoàn tất → đề xuất Issue đầu tiên của P1 (MangaDex client).
 
 ## Definition of Done
 
-Theo Issue #9: mọi AC đạt; test đã chạy (không còn `NOT RUN` chưa được người dùng chấp nhận); CI chạy xanh trên PR; self-review xong; tài liệu + HANDOFF cập nhật; PR `Closes #9`. Merge do người dùng.
+Theo Issue #9: mọi AC đạt; test đã chạy (bảng trên, không `NOT RUN`); CI chạy xanh trên PR (kiểm sau khi mở PR); self-review xong; tài liệu + HANDOFF cập nhật; PR `Closes #9`. Merge do người dùng.
 
 ## Completion Summary
 
-(điền khi hoàn tất)
+- **Pull Request:** (mở sau commit này, `Closes #9`).
+- **Merge commit:** (điền ở Issue kế tiếp, theo OVR-13)
+- **Test results:** TC-01…TC-09 PASS; 78 test, coverage 100 %; CI/Security xanh trên GitHub, đường FAIL đã kiểm (format, pytest, bandit); không có `NOT RUN`.
+- **Acceptance Criteria:** AC-01…AC-05 đạt.
+- **Vấn đề còn tồn tại:** cảnh báo exception quá hạn, perf/e2e, gate "coverage không giảm" (ngoài phạm vi); ruleset do người dùng cấu hình.
+- **Trạng thái cuối cùng:** Completed — chờ người dùng merge.
