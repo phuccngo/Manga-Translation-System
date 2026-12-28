@@ -39,7 +39,7 @@ packages = ["src/manga_translation"]
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-src = ["src", "tests"]
+src = ["src", "tests", ".github/scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
@@ -50,9 +50,9 @@ known-first-party = ["manga_translation"]
 # --------------------------------------------------------------------------- mypy
 [tool.mypy]
 python_version = "3.12"
-files = ["src", "tests", "migrations"]
+files = ["src", "tests", "migrations", ".github/scripts"]
 plugins = ["pydantic.mypy"]
-mypy_path = "src"
+mypy_path = "src,.github/scripts"
 explicit_package_bases = true
 check_untyped_defs = true
 warn_unused_ignores = true
@@ -72,6 +72,8 @@ warn_required_dynamic_aliases = true
 # --------------------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# CI helper scripts (.github/scripts) are imported by their unit tests.
+pythonpath = [".github/scripts"]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
 markers = [
     "unit: pure logic, no external I/O, no database",
