@@ -1,0 +1,13 @@
+# Approved exceptions to Hard quality gates (docs/CI-CD.md §3 "Exceptions").
+# An exception is valid only when listed here AND applied where the tool runs
+# (e.g. `--ignore-vuln <id>` in .github/workflows/security.yml, `# nosec <rule>` for bandit,
+# `# nosemgrep: <rule>` for semgrep). Remove it once `review_by` has passed or it is fixed.
+#
+# - id: EXC-0001
+#   tool: pip-audit
+#   rule: GHSA-xxxx-xxxx-xxxx
+#   path: uv.lock
+#   reason: no fixed release yet; the vulnerable code path is not used
+#   approved_by: <user>
+#   review_by: 2027-03-31
+exceptions: []

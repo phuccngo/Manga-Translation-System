@@ -1,0 +1,19 @@
+# Dependency update PRs (docs/CI-CD.md §2). Each ecosystem is grouped into one weekly PR.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [chore]
+    groups:
+      python-dependencies:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [chore]
+    groups:
+      github-actions:
+        patterns: ["*"]
