@@ -7,11 +7,6 @@ name: Security
 on:
   pull_request:
     branches: [main]
-  push:
-    branches:
-      # TEMPORARY (Issue #9, decision 1): run on the Issue branch before its PR exists.
-      # Removed before the HANDOFF is finalized.
-      - "chore/issue-9-*"
   schedule:
     - cron: "17 3 * * 1" # Mondays 03:17 UTC: new advisories for unchanged code
   workflow_dispatch:

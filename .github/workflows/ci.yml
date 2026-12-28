@@ -7,11 +7,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches:
-      - main
-      # TEMPORARY (Issue #9, decision 1): run on the Issue branch before its PR exists.
-      # Removed before the HANDOFF is finalized.
-      - "chore/issue-9-*"
+    branches: [main]
 
 permissions:
   contents: read
