@@ -1,0 +1,125 @@
+# Hard quality gates (docs/CI-CD.md §2-§4). A failing gate fails its job: no
+# continue-on-error, no `|| true`, no skipped tests (OVR-15). `if: always()` is used only
+# for reports and artifacts, never for a gate.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - main
+      # TEMPORARY (Issue #9, decision 1): run on the Issue branch before its PR exists.
+      # Removed before the HANDOFF is finalized.
+      - "chore/issue-9-*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_LOCKED: "1" # every uv command checks that uv.lock matches pyproject.toml
+  FORCE_COLOR: "1"
+
+jobs:
+  branch-policy:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Branch name, HANDOFF, Closes #id, Issue open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 .github/scripts/branch_policy.py
+
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - name: Install (uv sync --locked)
+        run: uv sync
+      - name: ruff, mypy, lint-imports
+        # No -e: the step runner runs every gate, prints the table, then fails if any failed.
+        shell: sh {0}
+        run: |
+          . .githooks/lib/steps.sh
+          step_run "ruff format --check" uv run ruff format --check
+          step_run "ruff check" uv run ruff check --output-format=github
+          step_run mypy uv run mypy
+          step_run lint-imports uv run lint-imports
+          step_summary quality
+
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # diff-cover compares with origin/main
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - name: Install (uv sync --locked)
+        run: uv sync
+      - name: Install gitleaks (git hook tests)
+        run: sh .github/scripts/install-gitleaks.sh
+      - name: Write .env with random passwords
+        run: python3 .github/scripts/make_ci_env.py
+      - name: Start PostgreSQL 18 (compose.yaml, roles from Issue #6)
+        run: docker compose up -d --wait
+      - name: pytest + coverage
+        shell: sh {0}
+        run: |
+          . .githooks/lib/steps.sh
+          mkdir -p reports
+          step_run --log reports/pytest.log pytest \
+            uv run pytest -m "not perf and not e2e" -v --durations=10 \
+              --junitxml=reports/junit.xml \
+              --cov --cov-report=term --cov-report=xml:reports/coverage.xml \
+              --cov-report=html:reports/htmlcov
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            step_run diff-cover uv run diff-cover reports/coverage.xml \
+              --compare-branch=origin/main --fail-under=80 \
+              --markdown-report reports/diff-cover.md
+          else
+            step_skip diff-cover "runs on pull requests only"
+          fi
+          step_summary tests
+      - name: Coverage report (summary)
+        if: always()
+        shell: sh {0}
+        run: |
+          if [ -f .coverage ]; then
+            { echo "### Coverage"; echo; uv run coverage report --format=markdown; echo; } >>"$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f reports/diff-cover.md ]; then
+            cat reports/diff-cover.md >>"$GITHUB_STEP_SUMMARY"
+          fi
+      - name: PostgreSQL logs on failure
+        if: failure()
+        run: docker compose logs postgres
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: reports/
+          retention-days: 14
+          if-no-files-found: warn
