@@ -22,7 +22,7 @@ concurrency:
 
 env:
   UV_LOCKED: "1" # every uv command checks that uv.lock matches pyproject.toml
-  FORCE_COLOR: "1"
+  # No FORCE_COLOR: the step runner reads pytest's plain last line into the job summary.
 
 jobs:
   branch-policy:
