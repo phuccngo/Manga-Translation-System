@@ -5,7 +5,7 @@
 - **Issue:** Issue #6 `[CHORE] PostgreSQL: use a least-privilege role for the application instead of the superuser` — https://github.com/phuccngo/Manga-Translation-System/issues/6
 - **Branch:** `chore/issue-6-least-privilege-db-role` (tạo từ `main` @ `817cf74`)
 - **Labels:** chore, priority:medium, size:small, status:in-progress (→ `status:in-review` khi mở PR)
-- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13)
+- **Trạng thái:** **Done** — PR #8 merged @ `55b3e09` (2026-12-28; Completion Summary ghi trong Issue #9 theo OVR-13)
 - **Bắt đầu:** 2026-12-25 (người dùng yêu cầu "giải quyết issue 6")
 
 ## Objective
@@ -207,9 +207,10 @@ Theo Issue #6. Mọi AC đạt; test đã chạy (bảng trên, không `NOT RUN`
 
 ## Completion Summary
 
-- **Pull Request:** (mở sau commit này, `Closes #6`).
-- **Merge commit:** (điền ở Issue kế tiếp, theo OVR-13)
+- **Pull Request:** PR #8 (`Closes #6`), merged 2026-12-28.
+- **Merge commit:** `55b3e09` trên `main`. Ghi chú (Info): PR #8 được merge bằng *merge commit* thay vì *squash* như OVR-12 quy định; không viết lại lịch sử. Ghi bổ sung trong Issue #9 (theo OVR-13, không commit vào nhánh đã merge).
 - **Test results:** TC-01…TC-08 PASS; 34 test pass; cấu hình sai FAIL rõ (superuser, thiếu URL, trùng role, DB tắt); không có `NOT RUN`.
 - **Acceptance Criteria:** AC-01 (role `mts_runtime` không superuser/CREATEDB/CREATEROLE/REPLICATION/BYPASSRLS), AC-02 (Alembic chạy bằng `mts_owner`), AC-03 đạt.
+- **Review PR #8:** người dùng yêu cầu ghi việc xóa volume tạm TC-07 vào HANDOFF (`1da0734`).
 - **Vấn đề còn tồn tại:** `mts_runtime` có DML trên `alembic_version` (Low); `mts_app` superuser trên volume cũ (chỉ quản trị).
-- **Trạng thái cuối cùng:** Completed — chờ người dùng merge.
+- **Trạng thái cuối cùng:** Done — PR #8 đã merge (`55b3e09`).

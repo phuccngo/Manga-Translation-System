@@ -1,6 +1,6 @@
 # CI/CD & Quality Gates
 
-> CI chỉ phục vụ kiểm soát chất lượng mã nguồn. **Không có deployment / release pipeline.** Triển khai trong Issue P0 "CI quality gates + reports".
+> CI chỉ phục vụ kiểm soát chất lượng mã nguồn. **Không có deployment / release pipeline.** Triển khai trong Issue #9 (P0 "CI quality gates + reports").
 
 ## 1. Git hooks (`.githooks/`, `git config core.hooksPath .githooks`)
 
@@ -32,16 +32,25 @@
 - pre-push chạy pytest với `-v` (từng test `PASSED`/`FAILED`), `--durations=10 --durations-min=0` (10 phase test chậm nhất) và `-ra` (danh sách lỗi cuối); dòng tổng kết pytest được đưa vào bảng. Hết ngân sách `MTS_PREPUSH_TIMEOUT` → bước đang chạy và các bước sau là `TIMEOUT`. Push không có ref nào → `pre-push: nothing to push, checks skipped`.
 - **Xem output ở đâu:** chạy `git commit`/`git push` trong terminal thì output hiện trực tiếp. Commit/push bằng VS Code Source Control thì output nằm ở **Output → Git** (khi hook lỗi, VS Code chỉ hiện hộp thoại ngắn — mở "Show Command Output").
 - Test tự động: `tests/integration/test_git_hooks.py` (repo git tạm + remote bare, gọi `git commit`/`git push` thật; cần `git` và `gitleaks`).
+- **Trong GitHub Actions** (`$GITHUB_STEP_SUMMARY` có giá trị), `step_summary` ghi thêm cùng bảng dạng Markdown vào Job Summary — hook và CI dùng chung một bộ chạy bước (§2). Test hook loại biến này để không ghi nhầm vào summary thật.
 
 ## 2. GitHub Actions
 
 | Workflow | Trigger | Jobs |
 |---|---|---|
-| `ci.yml` | pull_request, push `main` | `branch-policy`, `quality`, `tests` (unit/contract/integration với `postgres:18` service), `coverage`, `e2e` (PR) |
-| `security.yml` | pull_request, schedule hằng tuần | gitleaks, bandit, semgrep, pip-audit, pip-licenses |
-| `perf.yml` | workflow_dispatch, schedule nightly | pytest-benchmark, so với baseline |
+| `pr-policy.yml` | pull_request → `main` (opened, edited, synchronize, reopened) | `branch-policy` |
+| `ci.yml` | pull_request → `main`, push `main` | `quality`, `tests` (pytest + coverage + diff-cover) |
+| `security.yml` | pull_request → `main`, thứ Hai 03:17 UTC, thủ công | `gitleaks`, `sast` (bandit, semgrep → SARIF), `dependencies` (pip-audit, pip-licenses) |
+| `perf.yml` | workflow_dispatch, schedule nightly | pytest-benchmark, so với baseline — **chưa có** (Issue sau) |
 
-`branch-policy`: tên nhánh khớp regex, HANDOFF tồn tại, body PR có `Closes #<id>` đúng id của nhánh, Issue còn open.
+- **`branch-policy`** (workflow riêng để sửa body PR chỉ chạy lại check này) — `.github/scripts/branch_policy.py` (stdlib, unit test `tests/unit/test_branch_policy.py`): tên nhánh khớp regex của hook và mô tả ≤ 40 ký tự; `specs/handoff/ISSUE-{id}.md` tồn tại; body PR có `Closes #<id>` đúng id của nhánh và không đóng Issue khác; Issue còn open (`gh issue view`, quyền `issues: read`). **Miễn trừ** (người dùng quyết định, Issue #9): PR của Dependabot — tác giả `dependabot[bot]` **và** nhánh `dependabot/…` — không có Issue/HANDOFF nên không áp các luật này; Job Summary ghi `EXEMPT (Dependabot)`, mọi gate khác vẫn bắt buộc. Lỗi in thành annotation `::error::` và Job Summary. Chạy local: `python .github/scripts/branch_policy.py --event event.json --issue-state OPEN`.
+- **`quality`** — `ruff format --check`, `ruff check --output-format=github`, `mypy`, `lint-imports`, qua `.githooks/lib/steps.sh` (chạy hết rồi mới fail).
+- **`tests`** — `.github/scripts/make_ci_env.py` sinh `.env` từ `.env.example` (mật khẩu ngẫu nhiên, đã `::add-mask::`), `docker compose up -d --wait` dựng PostgreSQL 18 **bằng chính `compose.yaml` + init script** (role `postgres`/`mts_owner`/`mts_runtime` của Issue #6) thay cho `services:`. Cài gitleaks (cho test hook). `pytest -m "not perf and not e2e" -v --cov` (fail < 70 %), PR thêm `diff-cover --compare-branch=origin/main --fail-under=80`. Artifact `test-reports`: JUnit XML, coverage XML/HTML, diff-cover, log pytest (14 ngày).
+- **`gitleaks`** — toàn lịch sử, `--redact`.
+- **`sast`** — bandit (`src`, `.github/scripts`, `migrations`) và semgrep (`p/python`, image pin digest, `--metrics=off`) ghi **mọi** mức vào SARIF → GitHub Code Scanning; gate là `.github/scripts/sarif_gate.py --fail-on error` (bandit High = SARIF `error`; semgrep `ERROR`).
+- **`dependencies`** — `uv export --all-groups` (có hash) → `pip-audit --require-hashes --disable-pip`: **mọi** lỗ hổng đã biết là fail (pip-audit không có mức severity). Bảng license `pip-licenses --from=classifier` (Informational).
+- **Chung** — mọi action pin theo commit SHA (comment ghi version); gitleaks pin version + kiểm SHA-256 (`.github/scripts/install-gitleaks.sh`); `permissions` tối thiểu; `UV_LOCKED=1` (lock phải khớp `pyproject.toml`); `concurrency` hủy lần chạy cũ cùng ref. `if: always()` chỉ dùng cho báo cáo/upload, không cho gate. Kiểm workflow local: `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint`.
+- **Dependabot** (`.github/dependabot.yml`) — mỗi tuần một PR gộp cho `uv` và một cho `github-actions`.
 
 ### Công cụ theo nhóm
 
@@ -68,7 +77,7 @@
 | Type | Hard | mypy 0 lỗi |
 | Architecture | Hard | import-linter 0 vi phạm |
 | Tests | Hard | unit, contract, integration pass |
-| Coverage | Hard | ≥ 70% tổng; không giảm > 1%; diff-cover ≥ 80% |
+| Coverage | Hard | ≥ 70% tổng; diff-cover ≥ 80% (PR); "không giảm > 1%" cần baseline — chưa áp dụng |
 | Secret | Hard | gitleaks 0 phát hiện |
 | Dependency / SAST | Hard | 0 lỗ hổng High/Critical chưa có exception |
 | Branch policy | Hard | Theo §2 |
@@ -84,15 +93,17 @@ Hard Gate không được làm mềm bằng `continue-on-error`, `|| true` hay s
 
 ### Exceptions
 
-File `quality/exceptions.yml`: mỗi mục có `id`, `tool`, `rule`, `path`, `reason`, `approved_by`, `review_by` (ngày). CI cảnh báo khi exception quá hạn.
+File `quality/exceptions.yml`: mỗi mục có `id`, `tool`, `rule`, `path`, `reason`, `approved_by`, `review_by` (ngày). Ngoại lệ chỉ có hiệu lực khi vừa có mục trong file vừa được áp tại chỗ chạy công cụ (`--ignore-vuln` trong `security.yml`, `# nosec`, `# nosemgrep`). Cảnh báo tự động khi exception quá hạn: chưa có (Issue sau).
 
 ## 4. Báo cáo & Dashboard
 
-- **GitHub Actions Job Summary** (Markdown): bảng pass/fail/skip, thời gian, coverage, số lỗ hổng, trạng thái gate.
-- **Artifacts:** JUnit XML, coverage XML + HTML, SARIF, benchmark JSON.
+- **GitHub Actions Job Summary** (Markdown): bảng pass/fail/skip + thời gian từng gate (`steps.sh`), số test pass/fail, bảng coverage, diff-cover (PR), kết quả branch-policy, số phát hiện theo mức SARIF, bảng license.
+- **Artifacts:** `test-reports` (JUnit XML, coverage XML + HTML, diff-cover, log pytest). SARIF nằm trong Code Scanning; benchmark JSON khi có `perf.yml`.
 - **SARIF → GitHub Code Scanning** cho bandit/semgrep.
 - **Xu hướng:** lưu JSON tóm tắt mỗi lần chạy trên `main`; dashboard tĩnh (GitHub Pages hoặc artifact HTML) chỉ làm khi số liệu đủ. Không xây hệ thống dashboard riêng.
 
 ## 5. Repository settings (người dùng cấu hình)
 
 Ruleset cho `main`: bắt buộc qua PR, bắt buộc các Hard Gate pass, chặn force push, chặn xóa nhánh. Bật squash merge và tự xóa nhánh sau merge.
+
+Status check cần đặt là bắt buộc (tên job): `branch-policy` (PR policy), `quality`, `tests` (CI) và `gitleaks`, `sast`, `dependencies` (Security). Để PR luôn dùng squash, tắt *Allow merge commits* và *Allow rebase merging*.

@@ -31,7 +31,7 @@ Marker `slow` cho test > 5 s; không chạy trong pre-commit.
 ## 3. Database trong test
 
 - Unit test **không** chạm DB (dùng repository fake).
-- Integration test dùng PostgreSQL thật: local là database `manga_translation_test` trong container Docker Compose (OVR-16); CI dùng `services: postgres:18`.
+- Integration test dùng PostgreSQL thật: local là database `manga_translation_test` trong container Docker Compose (OVR-16); CI dựng đúng container đó bằng `docker compose up -d --wait` với `.env` sinh ngẫu nhiên (cùng init script và role của Issue #6 — [CI-CD.md §2](CI-CD.md#2-github-actions)).
 - Khởi động DB trước khi chạy integration (và trước `git push`, vì pre-push chạy integration):
 
   ```bash
