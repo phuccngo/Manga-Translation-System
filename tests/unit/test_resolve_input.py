@@ -6,7 +6,10 @@ from uuid import UUID
 
 import pytest
 
-from manga_translation.application.ingest.mangadex import mangadex_client_config
+from manga_translation.application.ingest.mangadex import (
+    create_mangadex_client,
+    mangadex_client_config,
+)
 from manga_translation.application.ingest.resolve import (
     ChapterNotFoundError,
     GroupInfo,
@@ -291,3 +294,10 @@ def test_client_config_from_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     assert config.report_url == settings.mangadex_report_url
     assert config.timeout_seconds == settings.mangadex_timeout_seconds
     assert config.at_home_requests_per_minute == settings.mangadex_at_home_requests_per_minute
+
+
+async def test_create_client_uses_the_settings(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://u:p@localhost:5432/db")
+    settings = Settings(_env_file=None, mangadex_user_agent="Custom/2")
+    async with create_mangadex_client(settings) as client:
+        assert client._config.user_agent == "Custom/2"

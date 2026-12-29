@@ -5,6 +5,7 @@ import json
 from collections.abc import AsyncIterator
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from pathlib import Path
+from typing import Any
 from uuid import UUID
 
 import pytest
@@ -182,3 +183,24 @@ def test_usage_error_exits_with_argparse_code() -> None:
     with pytest.raises(SystemExit) as excinfo:
         cli.main([])
     assert excinfo.value.code == 2
+
+
+def test_default_reader_is_built_from_settings(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://u:p@localhost:5432/db")
+    monkeypatch.setenv("MANGADEX_USER_AGENT", "FromSettings/1")
+    seen: list[str] = []
+    reader = _reader()
+
+    def fake_create(settings: Any) -> AbstractAsyncContextManager[MangaDexReader]:
+        seen.append(settings.mangadex_user_agent)
+        return _factory(reader)()
+
+    monkeypatch.setattr(cli, "create_mangadex_client", fake_create)
+    out = io.StringIO()
+    code = cli.main(["resolve", f"mangadex.org/title/{MANGA_ID}"], out=out)
+    assert code == cli.ExitCode.OK
+    assert seen == ["FromSettings/1"]
+    assert "Ki ni Natteru" in out.getvalue()
