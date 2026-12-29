@@ -44,6 +44,7 @@ Một process Python duy nhất chạy web UI + worker. Không có microservice.
 | Module | Interface chính (dự kiến) | Ghi chú |
 |---|---|---|
 | ingestion | `MangaDexClient` (async, Issue #12), `ReleaseSummaryService`, `ChapterDownloader` | Rate limiter token-bucket, retry có giới hạn (§4.1) |
+| application | `resolve_input` (Issue #14, §4.3), pipeline orchestrator | Chỉ module này điều phối các module khác; dựng `MangaDexClientConfig` từ `Settings` |
 | storage | `BlobStore.put(bytes) -> sha256`, `Staging.promote(page_id)` | Ghi file tạm rồi `os.replace` (atomic) |
 | ocr | `TextDetector.detect(img) -> regions`, `TextRecognizer.recognize(crops)` | comic-text-detector + PaddleOCR EN (cần spike) |
 | context | `WebsiteAdapter.fetch_chapter(url, opts) -> ReferenceChapter`, `ContextRetriever.build_pack(chapter) -> ContextPack` | Không phụ thuộc bắt buộc vào LLM |
@@ -93,6 +94,14 @@ Người dùng tự chọn ngôn ngữ + nhóm. Hệ thống không tự chọn.
 ### 4.3 Chapter URL
 
 Lấy manga, ngôn ngữ, group từ metadata; không suy đoán khi thiếu. Không có group → hỏi người dùng. Tìm chapter cùng manga + ngôn ngữ + tập group → người dùng xác nhận.
+
+**Đã triển khai (Issue #14): `application.ingest.resolve.resolve_input(url, reader)`.**
+- Input chỉ là URL web `mangadex.org` / `www.mangadex.org`: `/title/{uuid}[/slug]` (manga), `/chapter/{uuid}[/page]` (chapter); cho phép thiếu scheme, query/fragment, chữ hoa. Từ chối có lý do (`ingestion/mangadex/urls.py`): host khác (kể cả `api.mangadex.org`), UUID trơn (không biết manga hay chapter), ID số legacy, loại trang khác, userinfo/port.
+- Manga URL → `ResolvedManga` (kiểm tồn tại; `has_vietnamese` khi đã có bản `vi` — OVR-03).
+- Chapter URL → `ResolvedChapter`: manga, ngôn ngữ, `ReleaseSource` (domain: manga + ngôn ngữ + **tập** group id, OVR-10), tên group, uploader **chỉ để hiển thị** (không bao giờ vào tập group, invariant 5). Cờ không làm thất bại: `NO_GROUP` (tập group rỗng — người dùng quyết định), `EXTERNAL`, `UNAVAILABLE` (không tải được), `NOT_YET_READABLE`.
+- Lỗi rõ: URL không hợp lệ, manga/chapter không tồn tại, thiếu manga hoặc ngôn ngữ (nêu trường thiếu), chapter `vi` (OVR-03). Lỗi API/mạng của MangaDex truyền nguyên (`SourceError`).
+- Tìm chapter cùng nguồn (FR-ING-06/07) thuộc Issue "Chapter discovery & xác nhận".
+- CLI tạm (ROADMAP P1): `uv run python -m manga_translation.cli resolve <url> [--json]` — chỉ đi qua `application` (contract import-linter riêng). Exit code: 0 OK (cờ in thành cảnh báo), 1 lỗi MangaDex/cấu hình, 2 URL không hợp lệ, 3 không tìm thấy, 4 thiếu metadata / ngôn ngữ không hỗ trợ.
 
 ### 4.4 Chapter version
 
