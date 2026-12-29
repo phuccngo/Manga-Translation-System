@@ -9,6 +9,7 @@
 | Test runner | pytest (+ pytest-xdist khi cần) |
 | Coverage | pytest-cov (line + branch), diff-cover cho code mới |
 | Mock HTTP | respx (httpx) — MangaDex, Ollama |
+| Test async | plugin pytest của `anyio` (đi kèm httpx): `@pytest.mark.anyio`, backend `asyncio` (`tests/conftest.py`) |
 | Property-based | hypothesis (cho parser chapter number, khoảng chapter, checksum diff) |
 | Ảnh | so sánh SSIM với golden image theo ngưỡng |
 | Browser | Playwright với trang HTML tĩnh giả lập (không gọi chatgpt.com trong test) |
@@ -47,7 +48,7 @@ Marker `slow` cho test > 5 s; không chạy trong pre-commit.
 
 | Thành phần | Cách kiểm |
 |---|---|
-| MangaDex | Fixture JSON ghi lại từ API thật (không chứa dữ liệu cá nhân); contract test schema; test rate limiter, phân trang, `externalUrl`, chapter null/thập phân, nhiều group |
+| MangaDex | Fixture JSON ghi lại từ API thật bằng `scripts/record_mangadex_fixtures.py` (`tests/fixtures/mangadex/`, xem README ở đó; đã xóa username/ID uploader và thông tin liên hệ của group, không có ảnh); contract test schema; test rate limiter (clock giả), phân trang, `externalUrl`, chapter null/thập phân, nhiều group. Client test dùng respx — request không mock sẽ fail, không gọi API thật |
 | Bảng tổng hợp | Gộp khoảng chapter, loại `vi`, đánh dấu bản không tải được |
 | Version diff | Checksum trùng/khác/thiếu → tái sử dụng/xử lý lại/superseded |
 | Storage | Dedup SHA-256, promote atomic, cleanup không xóa khi chưa promote, output cũ an toàn khi lỗi |

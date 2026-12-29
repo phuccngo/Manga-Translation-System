@@ -43,7 +43,7 @@ Một process Python duy nhất chạy web UI + worker. Không có microservice.
 
 | Module | Interface chính (dự kiến) | Ghi chú |
 |---|---|---|
-| ingestion | `MangaDexClient`, `ReleaseSummaryService`, `ChapterDownloader` | Rate limiter token-bucket, retry có giới hạn |
+| ingestion | `MangaDexClient` (async, Issue #12), `ReleaseSummaryService`, `ChapterDownloader` | Rate limiter token-bucket, retry có giới hạn (§4.1) |
 | storage | `BlobStore.put(bytes) -> sha256`, `Staging.promote(page_id)` | Ghi file tạm rồi `os.replace` (atomic) |
 | ocr | `TextDetector.detect(img) -> regions`, `TextRecognizer.recognize(crops)` | comic-text-detector + PaddleOCR EN (cần spike) |
 | context | `WebsiteAdapter.fetch_chapter(url, opts) -> ReferenceChapter`, `ContextRetriever.build_pack(chapter) -> ContextPack` | Không phụ thuộc bắt buộc vào LLM |
@@ -71,7 +71,15 @@ Một process Python duy nhất chạy web UI + worker. Không có microservice.
 - Tên file at-home chứa SHA-256 → chỉ là gợi ý; checksum thật tính sau tải.
 - `chapter` là string, có thể null/thập phân.
 - Một chapter có thể có nhiều group → **nguồn phát hành = tập group**.
-- **Cần xác minh trong Issue MangaDex:** giới hạn `offset + limit ≤ 10000`; yêu cầu report at-home (`POST https://api.mangadex.network/report`); global rate limit; yêu cầu User-Agent.
+- Chapter **không có group** tồn tại (upload không qua nhóm dịch): không có relationship `scanlation_group` (12/214 chapter `en` của bộ mẫu).
+
+**Đã xác minh với API thật (Issue #12, 2026-12-29)** — dùng trong `ingestion/mangadex` (client async, httpx):
+- **Result window:** `offset + limit > 10000` → HTTP 400 ("Result window is too large"). `limit` tối đa 100. Client từ chối trang vượt cửa sổ trước khi gửi và báo `MangaDexPaginationLimitError` ngay trang đầu khi `total > 10000` (không cắt bớt âm thầm); bên gọi phải chia nhỏ truy vấn (vd. theo ngôn ngữ).
+- **`includeExternalUrl`:** `1` = **chỉ** chapter external, `0` = loại chapter external; bỏ tham số = cả hai. Client **không** gửi tham số này. `contentRating[]` mặc định ẩn `pornographic` → client gửi đủ 4 mức (người dùng đã chọn truyện).
+- **Rate limit:** tài liệu MangaDex: ~5 request/s mỗi IP cho toàn `api.mangadex.org`; `/at-home/server` 40/phút. Header `x-ratelimit-limit`, `x-ratelimit-remaining`, `x-ratelimit-retry-after` (**UNIX timestamp**), `x-ratelimit-retry-in` chỉ thấy trên `/at-home/server`, không có trên `/manga`, `/chapter`. Client: bucket chung 5/s + bucket at-home 40/phút (capacity 1, không burst); `remaining = 0` → tạm dừng tới thời điểm reset; 429/5xx/timeout retry tối đa 3 lần (chờ theo header, không có thì backoff mũ 1 s → tối đa 60 s); 4xx khác lỗi ngay.
+- **User-Agent:** bắt buộc, không được giả mạo; không được có header `Via`. Client gửi `MangaTranslationSystem/0.1 (local; non-commercial)` (cấu hình `MANGADEX_USER_AGENT`, không chứa thông tin cá nhân).
+- **Report at-home:** `POST https://api.mangadex.network/report` (JSON `url`, `success`, `cached`, `bytes`, `duration` ms) cho **mỗi ảnh** tải từ `baseUrl` không chứa `mangadex.org`. `baseUrl` thực tế là `*.mangadex.network` → phải report. Client: `report_at_home()` best-effort (lỗi chỉ log, không làm hỏng lần tải). Lần kiểm 2026-12-29: endpoint trả HTTP 522 (Cloudflare) — phía MangaDex.
+- **Tên file at-home** chứa SHA-256 của ảnh (đã kiểm: khớp với 1 page data-saver tải thử, rồi xóa) — vẫn chỉ là gợi ý; checksum tính sau khi tải.
 
 ### 4.2 Bảng tổng hợp phát hành (thay cho chọn mặc định tự động)
 
