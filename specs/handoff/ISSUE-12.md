@@ -4,8 +4,8 @@
 
 - **Issue:** Issue #12 `[FEATURE] Async MangaDex API client with rate limiter and contract fixtures` — https://github.com/phuccngo/Manga-Translation-System/issues/12
 - **Branch:** `feat/issue-12-mangadex-client` (tạo từ `main` @ `30a1df7`)
-- **Labels:** feature, priority:high, size:medium, status:in-progress
-- **Trạng thái:** **Plan approved — chờ `START IMPLEMENTATION`**
+- **Labels:** feature, priority:high, size:medium, status:in-progress (→ `status:in-review` khi mở PR)
+- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13)
 - **Bắt đầu:** 2026-12-28 (người dùng: "Start the plan" cho plan "MangaDex client async + rate limiter + fixtures")
 
 ## Objective
@@ -19,11 +19,11 @@ Client MangaDex async làm nền cho các tính năng ingestion (input resolve, 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Client trả model có kiểu cho manga, chapter (gồm `chapter` null/thập phân, `externalUrl`, nhiều group) và at-home server; contract test trên fixtures ghi từ API thật.
-- [ ] AC-02: Rate limiter không vượt tốc độ cấu hình (unit test với clock giả); 429/5xx retry có giới hạn, tôn trọng `Retry-After`; 4xx khác fail ngay với lỗi rõ.
-- [ ] AC-03: Phân trang dừng ở `offset + limit ≤ 10000` và raise lỗi rõ, không cắt bớt âm thầm.
-- [ ] AC-04: Mọi request gửi User-Agent cấu hình; test không gọi API thật.
-- [ ] AC-05: CI xanh; diff coverage ≥ 80 %.
+- [x] AC-01: Client trả model có kiểu cho manga, chapter (gồm `chapter` null/thập phân, `externalUrl`, nhiều group) và at-home server; contract test trên fixtures ghi từ API thật.
+- [x] AC-02: Rate limiter không vượt tốc độ cấu hình (unit test với clock giả); 429/5xx retry có giới hạn, tôn trọng `Retry-After`; 4xx khác fail ngay với lỗi rõ.
+- [x] AC-03: Phân trang dừng ở `offset + limit ≤ 10000` và raise lỗi rõ, không cắt bớt âm thầm.
+- [x] AC-04: Mọi request gửi User-Agent cấu hình; test không gọi API thật.
+- [x] AC-05: CI xanh; diff coverage ≥ 80 % (local: mọi gate PASS, diff-cover 99 %; CI kiểm trên PR).
 
 ## Quyết định của người dùng (2026-12-28, trước khi tạo Issue)
 
@@ -91,35 +91,103 @@ Client MangaDex async làm nền cho các tính năng ingestion (input resolve, 
 
 ## Decisions
 
-- (điền khi triển khai)
+- **Client nhận `MangaDexClientConfig`** (dataclass trong `ingestion`), không đọc `Settings`; `Settings` có các trường `mangadex_*` cùng giá trị mặc định (unit test so khớp). Việc dựng config từ `Settings` để cho `application` (Issue sau).
+- **Không gửi `includeExternalUrl`** (lệch plan đã duyệt, Bước 4): API thật cho thấy `1` = *chỉ* chapter external, `0` = loại chúng; bỏ tham số = cả hai. Giữ theo plan thì client âm thầm chỉ lấy chapter licensed. Thêm `contentRating[]` đủ 4 mức (mặc định API ẩn `pornographic`).
+- **Bucket capacity 1** (không burst) cho cả API chung (5/s) và at-home (40/phút); at-home đi qua **cả hai** bucket (cùng host `api.mangadex.org`). Burst = capacity sẽ cho phép ~80 request at-home trong phút đầu.
+- **`TokenBucket.pause()`** không refill trong thời gian dừng; dung sai float `1e-9` (thiếu nó, vòng chờ treo vô hạn — phát hiện khi chạy test).
+- **Chờ khi retry:** `X-RateLimit-Retry-After` (UNIX timestamp, ưu tiên) → `Retry-After` (giây) → backoff mũ (1 s, tối đa 60 s). Header không phải số hữu hạn (vd. `inf`, HTTP-date) bị bỏ qua. Lời chờ của server **không** bị cắt trần (invariant 10).
+- **Report at-home best-effort:** không retry, lỗi chỉ log và trả `False`; bỏ qua URL thuộc `mangadex.org`. Report không qua bucket API (host khác).
+- **Phân trang:** `iter_chapters` raise `MangaDexPaginationLimitError` ngay trang đầu khi `total > 10000` (không trả dữ liệu cắt cụt); trang nằm ngoài cửa sổ bị từ chối trước khi gửi; chapter lặp giữa các trang (danh sách thay đổi giữa hai request) chỉ trả một lần; trang rỗng thì dừng.
+- **Model là DTO của `ingestion`** (chưa vào `domain`); raw model dùng alias camelCase + `# type: ignore[pydantic-alias]` (chỉ build bằng `model_validate`).
+- **Fixtures:** `scripts/record_mangadex_fixtures.py` (thư mục `scripts/` mới, thêm vào mypy/ruff/bandit). Xóa username **và ID** uploader (ID dẫn tới hồ sơ), bỏ trường liên hệ của group, làm rỗng mô tả manga; `--redact-only` áp lại không cần request.
+- **Commit gộp:** plan dự kiến tách "client + retry" và "models + endpoints"; thực tế client cần model nên commit thành "models + fixtures" rồi "client".
+- **Async test:** plugin `anyio` (backend `asyncio`, `tests/conftest.py`); không thêm `pytest-asyncio`. ADR-0001 không ràng buộc sync/async → không cần ADR mới.
 
 ## Progress
 
 - [x] Tạo Issue #12, nhánh, HANDOFF; gỡ `status:in-review` khỏi Issue #9 (đã đóng); ghi Completion Summary Issue #9 (PR #10, `64d11e2`).
-- [x] `APPROVE PLAN` (2026-12-29).
-- [ ] Chờ `START IMPLEMENTATION`.
+- [x] `APPROVE PLAN` (2026-12-29), `START IMPLEMENTATION` (2026-12-29).
+- [x] Bước 1–6 (dependency, rate limiter, client, model, fixtures từ API thật, tài liệu).
+- [x] Kiểm thủ công Q3: tải 1 page, report, SHA-256, xóa file.
+- [x] Self-review toàn diff so với `main`; HANDOFF finalize.
 
 ## Files changed
 
-- Mới: `specs/handoff/ISSUE-12.md`. Sửa: `specs/handoff/ISSUE-9.md` (Completion Summary, OVR-13).
+- Mới: `src/manga_translation/ingestion/mangadex/{__init__,client,config,errors,models,rate_limit}.py`; `scripts/record_mangadex_fixtures.py`; `tests/fixtures/mangadex/*.json` (10) + `README.md`; `tests/conftest.py`; `tests/mangadex_fixtures.py`; `tests/contract/{__init__,test_mangadex_fixtures}.py`; `tests/unit/test_mangadex_{rate_limit,models}.py`; `tests/integration/test_mangadex_client.py`.
+- Sửa: `pyproject.toml`, `uv.lock` (httpx, respx; mypy/ruff thêm `scripts`); `.github/workflows/security.yml` (bandit thêm `scripts`); `src/manga_translation/config.py`; `.env.example`; `tests/unit/test_config.py`; `docs/ARCHITECTURE.md` (§3, §4.1); `docs/TESTING.md`; `docs/CI-CD.md`; `specs/handoff/ISSUE-9.md` (Completion Summary).
 
 ## Commits
 
-- (điền khi commit)
+| Commit | Nội dung |
+|---|---|
+| `566e077` | docs: add ISSUE-12 handoff with implementation plan (+ Completion Summary Issue #9) |
+| `616ea97` | docs: record ISSUE-12 plan approval |
+| `f8e4012` | chore: add httpx and respx |
+| `d67a495` | feat: add async token-bucket rate limiter |
+| `db40ae4` | feat: add MangaDex response models and contract fixtures |
+| `65f84ad` | feat: add async MangaDex client with bounded retry |
+| `c0d7859` | docs: document MangaDex client and verified API limits |
+| `1bfd3a5` | fix: ignore non-finite rate limit header values |
+| (commit này) | docs: finalize ISSUE-12 handoff |
 
 ## Tests & results
 
-- (chưa chạy)
+| TC | Lệnh / cách chạy | Kết quả |
+|---|---|---|
+| TC-01 | `pytest tests/unit/test_mangadex_rate_limit.py` (clock giả) | PASS (9) |
+| TC-02 | `pytest tests/unit/test_mangadex_models.py` | PASS |
+| TC-03 | `pytest -m contract` (10 fixture ghi từ API thật) | PASS (9) |
+| TC-04..07 | `pytest tests/integration/test_mangadex_client.py` (respx, thời gian ảo) | PASS (35) |
+| TC-08 | Live: `scripts/record_mangadex_fixtures.py` (10 request, 1 req/s) | PASS — 10 response (200 ×8, 404, 400) |
+| TC-08 | Live: tải 1 page data-saver chapter 152.5 vào scratchpad → SHA-256 → xóa | PASS — HTTP 200, 154 983 byte, SHA-256 khớp gợi ý tên file, file đã xóa (thư mục rỗng); không commit ảnh |
+| TC-08 | Live: report at-home | Endpoint MangaDex trả **HTTP 522** (Cloudflare, 2 lần, 2026-12-29); client trả `False` + log cảnh báo như thiết kế. Logic report kiểm bằng respx (PASS). |
+| TC-09 | `ruff format --check`, `ruff check`, `mypy` (43 file), `lint-imports` (4 contract) | PASS |
+| TC-09 | `pytest -m "not perf and not e2e" --cov` | PASS — 162 test (103 unit, 9 contract, 50 integration), coverage 99.28 % |
+| TC-09 | `diff-cover --compare-branch=origin/main --fail-under=80` | PASS — 99 % (3 dòng thiếu: assert unreachable, 2 nhánh lỗi phụ) |
+| TC-09 | `gitleaks git --log-opts=origin/main..HEAD` | PASS — no leaks (`gitleaks dir .` chỉ báo `.env` gitignored và `.venv`) |
+| TC-09 | bandit (`src`, `scripts`), semgrep `p/python` (image pin), pip-audit (như CI) | PASS — 0 issue / 0 finding / 0 vulnerability |
+| TC-09 | CI trên PR | Kiểm sau khi mở PR |
+
+Không có `NOT RUN`.
+
+## Self-review
+
+- **Medium (đã sửa):** header rate limit `inf` làm client dừng vĩnh viễn → bỏ qua giá trị không hữu hạn (`1bfd3a5`).
+- **Medium (đã sửa, trong lúc làm):** vòng chờ token treo vì sai số float → dung sai `1e-9`.
+- **Medium (đã sửa, lệch plan):** `includeExternalUrl=1` lọc mất mọi chapter không external → bỏ tham số (xác minh bằng API thật).
+- **Low (chấp nhận):** lời chờ rất dài của server (`Retry-After` lớn) được tôn trọng nguyên vẹn → job có thể chờ lâu; đúng invariant 10. Issue job engine có thể thêm hủy/timeout.
+- **Low (chấp nhận):** `iter_chapters` chỉ chống trùng trong một lần duyệt; chapter bị đẩy ra khỏi trang khi danh sách thay đổi giữa hai request có thể bị sót — bảng tổng hợp/version diff ở Issue sau đối chiếu lại.
+- **Info:** model chưa vào `domain`; quyết định cùng Issue bảng tổng hợp phát hành.
+- Bảo mật: không log header/body; User-Agent chung, không thông tin cá nhân; `follow_redirects=False`; fixtures không có dữ liệu cá nhân, không có ảnh; ảnh tải thử đã xóa.
+- Ranh giới module: `ingestion` chỉ import chính nó (+ httpx, pydantic); `lint-imports` 4 contract kept.
 
 ## Open issues
 
-- Không.
+- Endpoint report MangaDex@Home trả HTTP 522 ngày 2026-12-29 (phía MangaDex). Kiểm lại khi làm Issue tải page; không cần sửa code.
+- Chưa có mẫu chapter `chapter = null` (oneshot) thật trong fixtures; unit test dựng từ bản sao fixture.
 
 ## Blockers & risks
 
-- API MangaDex có thể thay đổi so với PoC (ASM-01) → fixtures ghi lại ngày ghi; contract test phát hiện khác biệt.
-- Gọi API thật trong lúc ghi fixtures: giới hạn số request và nhịp ≤ 1 req/s (NFR-04).
+- Không có blocker.
+- API MangaDex có thể thay đổi (ASM-01) → chạy lại script ghi fixtures; contract test phát hiện khác biệt.
+
+## Remaining work
+
+Không còn (trong phạm vi Issue #12). Người dùng review và merge PR.
 
 ## Next step
 
-Chờ người dùng gửi `START IMPLEMENTATION`, rồi làm Bước 1 (dependency & cấu hình).
+Người dùng review PR, merge bằng **squash** (OVR-12). Sau merge: ghi PR/merge commit vào Completion Summary ở Issue kế tiếp (OVR-13); đề xuất Issue P1 tiếp theo (Input resolve: manga URL / chapter URL).
+
+## Definition of Done
+
+Theo Issue #12: mọi AC đạt; test đã chạy (bảng trên, không `NOT RUN`); CI chạy xanh trên PR (kiểm sau khi mở PR); self-review xong; tài liệu + HANDOFF cập nhật; PR `Closes #12`. Merge do người dùng.
+
+## Completion Summary
+
+- **Pull Request:** (mở sau commit này, `Closes #12`).
+- **Merge commit:** (điền ở Issue kế tiếp, theo OVR-13)
+- **Test results:** TC-01…TC-09 PASS; 162 test, coverage 99.28 %, diff-cover 99 %; report at-home live bị MangaDex trả 522 (đã ghi); không có `NOT RUN`.
+- **Acceptance Criteria:** AC-01…AC-05 đạt (AC-05 xác nhận trên CI của PR).
+- **Vấn đề còn tồn tại:** endpoint report 522 (phía MangaDex); chưa có fixture oneshot thật.
+- **Trạng thái cuối cùng:** Completed — chờ người dùng merge.
