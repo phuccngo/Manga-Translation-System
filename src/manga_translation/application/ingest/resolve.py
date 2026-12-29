@@ -15,13 +15,17 @@ from typing import Protocol
 from uuid import UUID
 
 from manga_translation.domain.release import ReleaseSource
-from manga_translation.ingestion.mangadex.errors import MangaDexNotFoundError
+from manga_translation.ingestion.mangadex.errors import MangaDexError, MangaDexNotFoundError
 from manga_translation.ingestion.mangadex.models import Chapter, Manga
 from manga_translation.ingestion.mangadex.urls import (
     MangaDexUrlError,
     UrlRejection,
     parse_mangadex_url,
 )
+
+SourceError = MangaDexError
+"""Base class of MangaDex errors (API, network, unexpected response) that resolving lets
+through unchanged; callers such as the CLI catch it without importing ``ingestion``."""
 
 VIETNAMESE = "vi"
 """Chapters already in Vietnamese are outside the system (OVR-03)."""
