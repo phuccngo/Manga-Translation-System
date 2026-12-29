@@ -9,6 +9,7 @@ import pytest
 from pydantic import ValidationError
 
 from manga_translation.config import Settings
+from manga_translation.ingestion.mangadex.config import MangaDexClientConfig
 
 pytestmark = pytest.mark.unit
 
@@ -23,11 +24,21 @@ URL_VARIABLES = (
     "TEST_MIGRATION_DATABASE_URL",
 )
 
+MANGADEX_VARIABLES = (
+    "MANGADEX_API_BASE",
+    "MANGADEX_REPORT_URL",
+    "MANGADEX_USER_AGENT",
+    "MANGADEX_TIMEOUT_SECONDS",
+    "MANGADEX_REQUESTS_PER_SECOND",
+    "MANGADEX_AT_HOME_REQUESTS_PER_MINUTE",
+    "MANGADEX_MAX_RETRIES",
+)
+
 
 @pytest.fixture(autouse=True)
 def _isolated_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Ignore the developer's real environment and .env file."""
-    for name in URL_VARIABLES:
+    for name in URL_VARIABLES + MANGADEX_VARIABLES:
         monkeypatch.delenv(name, raising=False)
     monkeypatch.chdir(tmp_path)
 
@@ -95,3 +106,30 @@ def test_rejects_non_postgres_url(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_mangadex_defaults_match_the_client_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", MAIN_URL)
+    settings = Settings(_env_file=None)
+    client = MangaDexClientConfig()
+
+    assert settings.mangadex_api_base == client.api_url
+    assert settings.mangadex_report_url == client.report_url
+    assert settings.mangadex_user_agent == client.user_agent
+    assert settings.mangadex_timeout_seconds == client.timeout_seconds
+    assert settings.mangadex_requests_per_second == client.requests_per_second
+    assert settings.mangadex_at_home_requests_per_minute == client.at_home_requests_per_minute
+    assert settings.mangadex_max_retries == client.max_retries
+
+
+def test_reads_mangadex_settings_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", MAIN_URL)
+    monkeypatch.setenv("MANGADEX_USER_AGENT", "Custom/1.0")
+    monkeypatch.setenv("MANGADEX_REQUESTS_PER_SECOND", "2.5")
+    monkeypatch.setenv("MANGADEX_MAX_RETRIES", "1")
+
+    settings = Settings(_env_file=None)
+
+    assert settings.mangadex_user_agent == "Custom/1.0"
+    assert settings.mangadex_requests_per_second == 2.5
+    assert settings.mangadex_max_retries == 1
