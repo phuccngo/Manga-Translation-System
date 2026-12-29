@@ -5,7 +5,7 @@
 - **Issue:** Issue #12 `[FEATURE] Async MangaDex API client with rate limiter and contract fixtures` — https://github.com/phuccngo/Manga-Translation-System/issues/12
 - **Branch:** `feat/issue-12-mangadex-client` (tạo từ `main` @ `30a1df7`)
 - **Labels:** feature, priority:high, size:medium, status:in-progress
-- **Trạng thái:** **Planning — chờ `APPROVE PLAN`**
+- **Trạng thái:** **Plan approved — chờ `START IMPLEMENTATION`**
 - **Bắt đầu:** 2026-12-28 (người dùng: "Start the plan" cho plan "MangaDex client async + rate limiter + fixtures")
 
 ## Objective
@@ -32,7 +32,7 @@ Client MangaDex async làm nền cho các tính năng ingestion (input resolve, 
 - **Q3 — Tải ảnh/report:** tải ảnh thật là thao tác trên UI (Issue sau). Khi phát triển, nếu cần thử tải ảnh thì xóa ngay sau khi thử.
 - **PR #11 (Dependabot):** người dùng tự merge (Claude không merge PR — CLAUDE.md §7) → `main` @ `30a1df7`.
 
-## Technical design (Implementation Plan — chờ duyệt)
+## Technical design (Implementation Plan — đã duyệt 2026-12-29)
 
 ### Bước 1 — Dependency & cấu hình
 - `httpx` vào `dependencies`; `respx` vào group dev. Test async dùng plugin pytest của `anyio` (đi kèm httpx), đánh dấu `@pytest.mark.anyio`, backend `asyncio`. Không thêm `pytest-asyncio`.
@@ -96,7 +96,8 @@ Client MangaDex async làm nền cho các tính năng ingestion (input resolve, 
 ## Progress
 
 - [x] Tạo Issue #12, nhánh, HANDOFF; gỡ `status:in-review` khỏi Issue #9 (đã đóng); ghi Completion Summary Issue #9 (PR #10, `64d11e2`).
-- [ ] Chờ `APPROVE PLAN`, rồi `START IMPLEMENTATION`.
+- [x] `APPROVE PLAN` (2026-12-29).
+- [ ] Chờ `START IMPLEMENTATION`.
 
 ## Files changed
 
@@ -121,4 +122,4 @@ Client MangaDex async làm nền cho các tính năng ingestion (input resolve, 
 
 ## Next step
 
-Người dùng review plan → `APPROVE PLAN` → `START IMPLEMENTATION`.
+Chờ người dùng gửi `START IMPLEMENTATION`, rồi làm Bước 1 (dependency & cấu hình).
