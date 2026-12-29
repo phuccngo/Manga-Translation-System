@@ -5,7 +5,7 @@
 - **Issue:** Issue #12 `[FEATURE] Async MangaDex API client with rate limiter and contract fixtures` — https://github.com/phuccngo/Manga-Translation-System/issues/12
 - **Branch:** `feat/issue-12-mangadex-client` (tạo từ `main` @ `30a1df7`)
 - **Labels:** feature, priority:high, size:medium, status:in-progress (→ `status:in-review` khi mở PR)
-- **Trạng thái:** **Completed — chờ merge** (HANDOFF finalize trước khi mở PR, OVR-13)
+- **Trạng thái:** **Done** — PR #13 merged (squash) @ `683ab30` (2026-12-29; Completion Summary ghi trong Issue #14 theo OVR-13)
 - **Bắt đầu:** 2026-12-28 (người dùng: "Start the plan" cho plan "MangaDex client async + rate limiter + fixtures")
 
 ## Objective
@@ -185,9 +185,9 @@ Theo Issue #12: mọi AC đạt; test đã chạy (bảng trên, không `NOT RUN
 
 ## Completion Summary
 
-- **Pull Request:** (mở sau commit này, `Closes #12`).
-- **Merge commit:** (điền ở Issue kế tiếp, theo OVR-13)
+- **Pull Request:** PR #13 (`Closes #12`), mọi check xanh (162 test, diff-cover 99 %).
+- **Merge commit:** `683ab30` (squash, 2026-12-29) — ghi trong Issue #14 theo OVR-13.
 - **Test results:** TC-01…TC-09 PASS; 162 test, coverage 99.28 %, diff-cover 99 %; report at-home live bị MangaDex trả 522 (đã ghi); không có `NOT RUN`.
 - **Acceptance Criteria:** AC-01…AC-05 đạt (AC-05 xác nhận trên CI của PR).
 - **Vấn đề còn tồn tại:** endpoint report 522 (phía MangaDex); chưa có fixture oneshot thật.
-- **Trạng thái cuối cùng:** Completed — chờ người dùng merge.
+- **Trạng thái cuối cùng:** Done.
