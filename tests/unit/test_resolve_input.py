@@ -41,6 +41,7 @@ MANGA_ID = UUID("9d3d3403-1a87-4737-9803-bc3d99db1424")
 DECIMAL_ID = UUID("cf36caad-2c81-455a-96c1-1f0f89b5e3f9")
 MULTI_ID = UUID("cddae261-7cda-48a1-9e28-abe726113488")
 MULTI_MANGA_ID = UUID("77bee52c-d2d6-44ad-a33a-1734c1fe696a")
+NO_GROUP_ID = UUID("af9a4326-9934-41bb-b666-fd5d8784fe4b")
 EXTERNAL_ID = UUID("2fa99504-9691-4e51-be8f-57da9c431309")
 NOW = datetime(2026, 12, 29, tzinfo=UTC)
 
@@ -169,13 +170,9 @@ async def test_chapter_released_by_several_groups() -> None:
 
 
 async def test_chapter_without_group_never_uses_the_uploader() -> None:
-    body = mangadex_fixtures.load("chapter_decimal.json")
-    body["data"]["relationships"] = [
-        r for r in body["data"]["relationships"] if r["type"] != "scanlation_group"
-    ]
-    chapter = parse_chapter(body)
+    chapter = _chapter("chapter_no_group.json")
     assert chapter.uploader is not None
-    result = await _resolve_chapter(_reader(chapter), DECIMAL_ID)
+    result = await _resolve_chapter(_reader(chapter), NO_GROUP_ID)
     assert result.flags == frozenset({ResolveFlag.NO_GROUP})
     assert result.source.is_groupless
     assert result.groups == ()

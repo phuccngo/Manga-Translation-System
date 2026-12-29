@@ -1,0 +1,35 @@
+{
+ "data": {
+  "attributes": {
+   "chapter": "1",
+   "createdAt": "2022-04-10T13:06:18+00:00",
+   "externalUrl": null,
+   "isUnavailable": false,
+   "pages": 4,
+   "publishAt": "2022-04-10T13:06:19+00:00",
+   "readableAt": "2022-04-10T13:06:19+00:00",
+   "title": null,
+   "translatedLanguage": "en",
+   "updatedAt": "2023-06-26T00:14:36+00:00",
+   "version": 6,
+   "volume": "1"
+  },
+  "id": "af9a4326-9934-41bb-b666-fd5d8784fe4b",
+  "relationships": [
+   {
+    "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+    "type": "manga"
+   },
+   {
+    "attributes": {
+     "username": "uploader-redacted"
+    },
+    "id": "00000000-0000-4000-8000-0000000000aa",
+    "type": "user"
+   }
+  ],
+  "type": "chapter"
+ },
+ "response": "entity",
+ "result": "ok"
+}

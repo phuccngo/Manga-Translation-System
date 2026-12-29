@@ -32,6 +32,7 @@ def test_all_expected_fixtures_are_present() -> None:
         "chapter_list_page_2.json",
         "chapter_list_page_3.json",
         "chapter_multi_group.json",
+        "chapter_no_group.json",
         "error_not_found.json",
         "error_result_window.json",
         "manga.json",
@@ -93,6 +94,15 @@ def test_chapter_released_by_several_groups() -> None:
     chapter = parse_chapter(mangadex_fixtures.load("chapter_multi_group.json"))
     assert chapter.translated_language == "fr"
     assert [g.name for g in chapter.groups] == ["La Sky Land Team", "Terror Scanlation"]
+
+
+def test_chapter_uploaded_without_a_group() -> None:
+    chapter = parse_chapter(mangadex_fixtures.load("chapter_no_group.json"))
+    assert chapter.chapter == "1"
+    assert chapter.manga_id == MANGA_ID
+    assert chapter.groups == ()
+    assert chapter.uploader is not None
+    assert chapter.uploader.id == REDACTED_USER_ID
 
 
 def test_at_home_server() -> None:

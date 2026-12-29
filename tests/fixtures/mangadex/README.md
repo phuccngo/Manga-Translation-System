@@ -17,6 +17,7 @@ No image is stored.
 | `chapter_decimal.json` | `GET /chapter/cf36caad-…` | chapter `152.5`, 7 pages |
 | `chapter_external.json` | `GET /chapter/2fa99504-…` | One Piece 1202 (en): `externalUrl` on MANGA Plus, 0 pages |
 | `chapter_multi_group.json` | `GET /chapter/cddae261-…` | chapter released by two groups together (fr) |
+| `chapter_no_group.json` | `GET /chapter/af9a4326-…` | chapter 1 (en) uploaded without a scanlation group (recorded 2026-12-29, Issue #14, `--only`) |
 | `at_home_server.json` | `GET /at-home/server/cf36caad-…` | `baseUrl` on `*.mangadex.network`, `data`/`dataSaver` file names |
 | `error_not_found.json` | `GET /manga/00000000-…` | HTTP 404 body |
 | `error_result_window.json` | `GET /chapter?offset=9990&limit=20` | HTTP 400 when `offset + limit > 10000` |
@@ -26,4 +27,5 @@ No live oneshot (chapter `null`) sample was found; unit tests edit a copy of
 
 To refresh after an API change: `uv run python scripts/record_mangadex_fixtures.py`, review
 the diff, then run `uv run pytest -m contract`. `--redact-only` reapplies the redaction to
-the files already here without any request.
+the files already here without any request; `--only NAME` records a single file and leaves
+the others untouched.
