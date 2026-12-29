@@ -49,10 +49,6 @@ class TokenBucket:
         self._paused_until = self._updated
         self._lock = asyncio.Lock()
 
-    @property
-    def rate(self) -> float:
-        return self._rate
-
     async def acquire(self) -> float:
         """Wait until a request may be sent and take one token. Returns the seconds waited."""
         waited = 0.0

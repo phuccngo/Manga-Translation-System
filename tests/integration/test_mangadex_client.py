@@ -391,6 +391,17 @@ async def test_error_result_in_a_200_response(
             await client.get_manga(MANGA_ID)
 
 
+async def test_error_result_without_details(
+    mock_api: respx.MockRouter, make_client: ClientFactory
+) -> None:
+    mock_api.get(f"/manga/{MANGA_ID}").mock(
+        return_value=httpx.Response(200, json={"result": "error", "errors": "oops"})
+    )
+    async with make_client() as client:
+        with pytest.raises(MangaDexApiError, match="no detail"):
+            await client.get_manga(MANGA_ID)
+
+
 async def test_invalid_json_raises_response_error(
     mock_api: respx.MockRouter, make_client: ClientFactory
 ) -> None:
@@ -411,6 +422,7 @@ async def test_unparsable_rate_limit_headers_fall_back_to_backoff(
                 headers={
                     "Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT",
                     "X-RateLimit-Remaining": "x",
+                    "X-RateLimit-Retry-After": "inf",
                 },
             ),
             _json(200, "manga.json"),

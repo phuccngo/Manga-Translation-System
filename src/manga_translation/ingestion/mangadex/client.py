@@ -15,6 +15,7 @@ Rules (docs/ARCHITECTURE.md section 4, CLAUDE.md invariant 10):
 
 import asyncio
 import logging
+import math
 import time
 from collections.abc import AsyncIterator, Iterable, Mapping, Sequence
 from types import TracebackType
@@ -318,13 +319,15 @@ class MangaDexClient:
 
 
 def _float_header(response: httpx.Response, name: str) -> float | None:
+    """A numeric header, or None if absent or not a finite number (``inf`` would pause forever)."""
     value = response.headers.get(name)
     if value is None:
         return None
     try:
-        return float(value)
+        number = float(value)
     except ValueError:
         return None
+    return number if math.isfinite(number) else None
 
 
 def _error_details(body: Mapping[str, Any]) -> list[str]:
