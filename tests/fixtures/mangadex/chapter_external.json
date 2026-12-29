@@ -1,0 +1,58 @@
+{
+ "data": {
+  "attributes": {
+   "chapter": "1202",
+   "createdAt": "2026-12-20T15:10:02+00:00",
+   "externalUrl": "https://mangaplus.shueisha.co.jp/viewer/1031266",
+   "isUnavailable": false,
+   "pages": 0,
+   "publishAt": "2026-12-20T15:10:02+00:00",
+   "readableAt": "2026-12-20T15:10:02+00:00",
+   "title": "I Want To Live",
+   "translatedLanguage": "en",
+   "updatedAt": "2026-12-20T15:10:02+00:00",
+   "version": 2,
+   "volume": null
+  },
+  "id": "2fa99504-9691-4e51-be8f-57da9c431309",
+  "relationships": [
+   {
+    "attributes": {
+     "altNames": [
+      {
+       "en": "Manga+"
+      },
+      {
+       "en": "M+"
+      },
+      {
+       "en": "Manga Plus"
+      }
+     ],
+     "inactive": false,
+     "locked": true,
+     "name": "MangaPlus",
+     "official": true,
+     "verified": false,
+     "version": 12
+    },
+    "id": "4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb",
+    "type": "scanlation_group"
+   },
+   {
+    "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+    "type": "manga"
+   },
+   {
+    "attributes": {
+     "username": "uploader-redacted"
+    },
+    "id": "00000000-0000-4000-8000-0000000000aa",
+    "type": "user"
+   }
+  ],
+  "type": "chapter"
+ },
+ "response": "entity",
+ "result": "ok"
+}

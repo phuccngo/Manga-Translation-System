@@ -1,0 +1,625 @@
+{
+ "data": [
+  {
+   "attributes": {
+    "chapter": "174",
+    "createdAt": "2026-08-02T06:29:56+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-08-02T06:29:57+00:00",
+    "readableAt": "2026-08-02T06:29:57+00:00",
+    "title": "It’s This Cold...",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-08-02T06:58:48+00:00",
+    "version": 4,
+    "volume": null
+   },
+   "id": "b6b0d8a6-7e93-4234-bcf2-605324e905ae",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "175",
+    "createdAt": "2026-08-16T07:29:21+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 12,
+    "publishAt": "2026-08-16T07:29:25+00:00",
+    "readableAt": "2026-08-16T07:29:25+00:00",
+    "title": "Go Ahead, Say It",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-08-16T09:38:55+00:00",
+    "version": 5,
+    "volume": null
+   },
+   "id": "3bbdabb7-c1ce-4287-b9f6-628eb6760b43",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "176",
+    "createdAt": "2026-08-23T06:49:57+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-08-23T06:49:57+00:00",
+    "readableAt": "2026-08-23T06:49:57+00:00",
+    "title": "Do You Have This Thing Called Rock?",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-08-23T13:15:14+00:00",
+    "version": 5,
+    "volume": null
+   },
+   "id": "599664b2-f0e2-499a-9f81-65745bf1017a",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "177",
+    "createdAt": "2026-08-30T09:58:33+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-08-30T09:58:33+00:00",
+    "readableAt": "2026-08-30T09:58:33+00:00",
+    "title": "Do You Have a Guitar Here?",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-08-31T16:54:06+00:00",
+    "version": 8,
+    "volume": null
+   },
+   "id": "9e88501f-ea1a-4730-a27d-e128ca87f8df",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "178",
+    "createdAt": "2026-09-13T08:14:03+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-09-13T08:14:03+00:00",
+    "readableAt": "2026-09-13T08:14:03+00:00",
+    "title": "This Is How It Turned Out When I Said It Out Loud",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-09-13T08:14:22+00:00",
+    "version": 3,
+    "volume": null
+   },
+   "id": "f6a67b01-7510-4de0-865d-6df983d4e674",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "179",
+    "createdAt": "2026-09-20T08:58:40+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-09-20T08:58:40+00:00",
+    "readableAt": "2026-09-20T08:58:40+00:00",
+    "title": "A Proposal On Trial",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-09-22T08:12:06+00:00",
+    "version": 8,
+    "volume": null
+   },
+   "id": "c4a21023-9f70-4695-8af6-6273c65e1c3e",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "180",
+    "createdAt": "2026-09-27T08:01:42+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-09-27T08:01:46+00:00",
+    "readableAt": "2026-09-27T08:01:46+00:00",
+    "title": "The Sound of “Sorry”",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-10-04T08:31:51+00:00",
+    "version": 10,
+    "volume": null
+   },
+   "id": "a1008fc3-9907-4077-8336-17cc1d156a74",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "181",
+    "createdAt": "2026-10-04T07:26:44+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-10-04T07:26:44+00:00",
+    "readableAt": "2026-10-04T07:26:44+00:00",
+    "title": "Treasured Clips of Her Fave (Girlfriend)",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-10-04T08:29:58+00:00",
+    "version": 5,
+    "volume": null
+   },
+   "id": "2a738050-16e0-4e37-a53c-8b8933b4e416",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "182",
+    "createdAt": "2026-10-11T07:27:18+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-10-11T07:27:19+00:00",
+    "readableAt": "2026-10-11T07:27:19+00:00",
+    "title": "Wins and Losses in the Household",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-10-11T08:26:29+00:00",
+    "version": 4,
+    "volume": null
+   },
+   "id": "ec6aca2d-6a61-4696-bbe8-421dcfe332c3",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "183",
+    "createdAt": "2026-10-18T07:11:06+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-10-18T07:11:06+00:00",
+    "readableAt": "2026-10-18T07:11:06+00:00",
+    "title": "Family Call",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-10-18T07:46:38+00:00",
+    "version": 4,
+    "volume": null
+   },
+   "id": "f401f25a-625b-4e00-addd-a934fa49dcfd",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "184",
+    "createdAt": "2026-10-25T06:45:32+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-10-25T06:45:32+00:00",
+    "readableAt": "2026-10-25T06:45:32+00:00",
+    "title": "Narita News Flash",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-10-25T08:17:13+00:00",
+    "version": 6,
+    "volume": null
+   },
+   "id": "29dea218-88ed-491d-a8ea-8ee569a1188f",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "185",
+    "createdAt": "2026-11-01T06:50:34+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-11-01T06:50:36+00:00",
+    "readableAt": "2026-11-01T06:50:36+00:00",
+    "title": "Maybe I’ll Try Going",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-11-01T07:52:48+00:00",
+    "version": 5,
+    "volume": null
+   },
+   "id": "408f8a8f-76aa-44cb-9ebe-e31b0ccf1580",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "186",
+    "createdAt": "2026-11-08T11:33:20+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-11-08T11:33:20+00:00",
+    "readableAt": "2026-11-08T11:33:20+00:00",
+    "title": "My Blood Is Pumping",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-11-08T13:02:09+00:00",
+    "version": 5,
+    "volume": null
+   },
+   "id": "2b562dad-ee50-4bbd-9efc-702b15b87729",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "187",
+    "createdAt": "2026-11-15T10:05:25+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2026-11-15T10:05:26+00:00",
+    "readableAt": "2026-11-15T10:05:26+00:00",
+    "title": "Welcome Back!",
+    "translatedLanguage": "en",
+    "updatedAt": "2026-11-16T17:43:22+00:00",
+    "version": 4,
+    "volume": null
+   },
+   "id": "cd37d277-4483-45a7-87cf-926270ebd0e2",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  }
+ ],
+ "limit": 100,
+ "offset": 200,
+ "response": "collection",
+ "result": "ok",
+ "total": 214
+}

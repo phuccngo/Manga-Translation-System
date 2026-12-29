@@ -59,7 +59,7 @@ jobs:
         # --exit-zero: bandit only writes the report; the gate is sarif_gate.py below.
         run: |
           mkdir -p reports
-          uv run bandit -r src .github/scripts migrations -f sarif -o reports/bandit.sarif --exit-zero
+          uv run bandit -r src scripts .github/scripts migrations -f sarif -o reports/bandit.sarif --exit-zero
       - name: semgrep p/python (all severities to SARIF)
         run: |
           docker run --rm -v "$PWD:/src" -w /src "$SEMGREP_IMAGE" \
