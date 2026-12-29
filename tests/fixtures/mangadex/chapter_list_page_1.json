@@ -1,0 +1,4266 @@
+{
+ "data": [
+  {
+   "attributes": {
+    "chapter": "0",
+    "createdAt": "2023-04-30T21:06:12+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-04-30T21:06:15+00:00",
+    "readableAt": "2023-04-30T21:06:15+00:00",
+    "title": "Rhythm A",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:16:26+00:00",
+    "version": 8,
+    "volume": "1"
+   },
+   "id": "308a9287-013b-49f9-8bfd-1dfc0a6bbab6",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "1",
+    "createdAt": "2022-04-10T13:06:18+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-04-10T13:06:19+00:00",
+    "readableAt": "2022-04-10T13:06:19+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:36+00:00",
+    "version": 6,
+    "volume": "1"
+   },
+   "id": "af9a4326-9934-41bb-b666-fd5d8784fe4b",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "2",
+    "createdAt": "2022-05-04T10:22:22+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-05-04T10:22:22+00:00",
+    "readableAt": "2022-05-04T10:22:22+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:37+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "d2726135-c790-4b79-bc5b-f4e96eae2ff4",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "3",
+    "createdAt": "2022-05-05T06:56:00+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-05-05T06:56:00+00:00",
+    "readableAt": "2022-05-05T06:56:00+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:38+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "d2bcab62-41c9-49f6-9cc8-574f6e82f9ac",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "4",
+    "createdAt": "2022-05-05T06:56:19+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-05-05T06:56:20+00:00",
+    "readableAt": "2022-05-05T06:56:20+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:38+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "9528152b-5e91-4118-abfc-471862ec3759",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "5",
+    "createdAt": "2022-05-08T05:51:46+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-05-08T05:51:47+00:00",
+    "readableAt": "2022-05-08T05:51:47+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:40+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "c9271404-f701-476c-b448-6849d970cb93",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "6",
+    "createdAt": "2022-05-15T11:02:42+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-05-15T11:02:43+00:00",
+    "readableAt": "2022-05-15T11:02:43+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:42+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "f663173e-cc94-4cf8-9d2a-491f763ee949",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "7",
+    "createdAt": "2022-05-22T05:47:55+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-05-22T05:47:56+00:00",
+    "readableAt": "2022-05-22T05:47:56+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:43+00:00",
+    "version": 6,
+    "volume": "1"
+   },
+   "id": "5b459e5a-1b92-4173-913f-2461d1126dc2",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "8",
+    "createdAt": "2022-05-29T10:05:38+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-05-29T10:05:38+00:00",
+    "readableAt": "2022-05-29T10:05:38+00:00",
+    "title": "The Type of Girl Who Makes a Pass When She's Panicking",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:44+00:00",
+    "version": 10,
+    "volume": "1"
+   },
+   "id": "3d2157f4-5e68-41cb-9acf-dfe3e465177c",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "9",
+    "createdAt": "2022-06-05T09:14:41+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-06-05T09:14:42+00:00",
+    "readableAt": "2022-06-05T09:14:42+00:00",
+    "title": "She Doesn't Have Friends, but She Felt Happy All the Same",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:45+00:00",
+    "version": 6,
+    "volume": "1"
+   },
+   "id": "4fe6f7f4-6542-496c-9d47-8601e0120079",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "9.1",
+    "createdAt": "2022-10-27T00:01:11+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 2,
+    "publishAt": "2022-10-27T00:01:11+00:00",
+    "readableAt": "2022-10-27T00:01:11+00:00",
+    "title": "Character Bios",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:23+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "b890e55c-4666-4fa4-9ec2-da8258e137fb",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": false,
+      "name": "Giant Ethicist",
+      "official": false,
+      "verified": false,
+      "version": 4
+     },
+     "id": "c236e525-e38f-4fa5-86a8-dd23a6771d63",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "10",
+    "createdAt": "2022-06-19T05:48:50+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-06-19T05:48:54+00:00",
+    "readableAt": "2022-06-19T05:48:54+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:48+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "bfb57241-6347-402e-9977-b5861b9a5a90",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "10.1",
+    "createdAt": "2022-07-17T07:47:01+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 1,
+    "publishAt": "2022-07-17T07:47:01+00:00",
+    "readableAt": "2022-07-17T07:47:01+00:00",
+    "title": "The Two of Them After Being Caught in the Rain",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:57+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "b30dbf93-21f0-413b-850b-ccecafee2268",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "11",
+    "createdAt": "2022-06-26T15:28:56+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 5,
+    "publishAt": "2022-06-26T15:28:56+00:00",
+    "readableAt": "2022-06-26T15:28:56+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:51+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "192563aa-73ea-49db-864f-7399f12c7c66",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "12",
+    "createdAt": "2022-07-03T16:25:55+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-07-03T16:25:55+00:00",
+    "readableAt": "2022-07-03T16:25:55+00:00",
+    "title": null,
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:54+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "8c8f1a85-b3fe-46ef-85c8-8bb14c1d1c7a",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "13",
+    "createdAt": "2022-07-10T23:10:36+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-07-10T23:10:36+00:00",
+    "readableAt": "2022-07-10T23:10:36+00:00",
+    "title": "Girls With an Extreme Gap",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:55+00:00",
+    "version": 9,
+    "volume": "1"
+   },
+   "id": "771a5a0c-b150-4e02-b4e3-274e68f2a65a",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "14",
+    "createdAt": "2022-07-24T11:12:40+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-07-24T11:12:41+00:00",
+    "readableAt": "2022-07-24T11:12:41+00:00",
+    "title": "Today Too, the Gyaru Is Involved With the Gloomy Girl",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:58+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "afc11e3b-10c2-49ba-aed7-ab681b353bfd",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "15",
+    "createdAt": "2022-07-31T13:29:38+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-07-31T13:29:38+00:00",
+    "readableAt": "2022-07-31T13:29:38+00:00",
+    "title": "The Gloomy Girl in My Class Was Super Cool",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:14:59+00:00",
+    "version": 8,
+    "volume": "1"
+   },
+   "id": "e5cc895a-dedc-4ab4-97b7-884b7f2cb758",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "16",
+    "createdAt": "2022-08-07T15:52:13+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-08-07T15:52:13+00:00",
+    "readableAt": "2022-08-07T15:52:13+00:00",
+    "title": "The Voice of Her Crush (Actually a Girl) Is Unforgettable",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:00+00:00",
+    "version": 6,
+    "volume": "1"
+   },
+   "id": "ad85803a-b3c2-4c0c-838e-c61ed4a93560",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "17",
+    "createdAt": "2022-08-14T12:49:02+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-08-14T12:49:02+00:00",
+    "readableAt": "2022-08-14T12:49:02+00:00",
+    "title": "Caught in The Storm",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:01+00:00",
+    "version": 9,
+    "volume": "1"
+   },
+   "id": "8b3dd23b-c174-4aab-b21a-a54fc645a92c",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "18",
+    "createdAt": "2022-08-21T11:01:03+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-08-21T11:01:04+00:00",
+    "readableAt": "2022-08-21T11:01:04+00:00",
+    "title": "The Guy She Was Interested in Wasn't a Guy At All",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:03+00:00",
+    "version": 7,
+    "volume": "1"
+   },
+   "id": "8b518c7b-3a23-4bdf-bcb2-00fc66c3ba90",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "18.1",
+    "createdAt": "2022-08-27T07:55:40+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 1,
+    "publishAt": "2022-08-27T07:55:40+00:00",
+    "readableAt": "2022-08-27T07:55:40+00:00",
+    "title": "The Two of Them Shopping on a Day Off, Five Years From Now (Hopefully)",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:04+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "3b1878b5-aeaf-441f-9d94-fd7fb268db13",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "19",
+    "createdAt": "2022-09-04T10:35:43+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-09-04T10:35:44+00:00",
+    "readableAt": "2022-09-04T10:35:44+00:00",
+    "title": "A New Semester of Don't Ask, Don't Tell",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:06+00:00",
+    "version": 7,
+    "volume": "1"
+   },
+   "id": "0bd0661f-eda0-4dd6-91cf-b05cf64ff7da",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "20",
+    "createdAt": "2022-09-11T10:47:25+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-09-11T10:47:25+00:00",
+    "readableAt": "2022-09-11T10:47:25+00:00",
+    "title": "When It Comes to His Niece, There’s No Spending Too Much",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:10+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "381e6454-2408-4148-8f68-0b1caefda1d0",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "21",
+    "createdAt": "2022-09-18T10:07:01+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-09-18T10:07:02+00:00",
+    "readableAt": "2022-09-18T10:07:02+00:00",
+    "title": "Come On, Just Face Her",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:11+00:00",
+    "version": 6,
+    "volume": "1"
+   },
+   "id": "cf9451ea-2fe9-4a0b-b473-73b551fe6a0f",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "22",
+    "createdAt": "2022-09-25T10:47:27+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-09-25T10:47:28+00:00",
+    "readableAt": "2022-09-25T10:47:28+00:00",
+    "title": "The Girl at the CD Store",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:11+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "907aaf1b-7652-480b-8252-436210a04129",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "22.1",
+    "createdAt": "2022-10-02T07:39:47+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 1,
+    "publishAt": "2022-10-02T07:39:47+00:00",
+    "readableAt": "2022-10-02T07:39:47+00:00",
+    "title": "Maybe It Would Be Like This if the Two of Them Moved in Together... Do Your Best!",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:12+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "b2a17e06-ff28-4ec6-ba6a-01b77ead806c",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "23",
+    "createdAt": "2022-10-09T11:27:39+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-10-09T11:27:39+00:00",
+    "readableAt": "2022-10-09T11:27:39+00:00",
+    "title": "Stop Right There!",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:13+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "5a0b9405-bf4e-440a-8263-3f183870b8c0",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "24",
+    "createdAt": "2022-10-16T11:04:02+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-10-16T11:04:02+00:00",
+    "readableAt": "2022-10-16T11:04:02+00:00",
+    "title": "I'll Keep Chasing You!",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:14+00:00",
+    "version": 7,
+    "volume": "1"
+   },
+   "id": "0e6894be-fa88-4232-8433-8e655fdfc559",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "25",
+    "createdAt": "2022-10-23T11:49:16+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-10-23T11:49:17+00:00",
+    "readableAt": "2022-10-23T11:49:17+00:00",
+    "title": "Feels Like a Dream",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:21+00:00",
+    "version": 6,
+    "volume": "1"
+   },
+   "id": "5ed384d5-8bd7-4117-8306-9bcde7ad788f",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "26",
+    "createdAt": "2022-10-30T09:14:22+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-10-30T09:14:22+00:00",
+    "readableAt": "2022-10-30T09:14:22+00:00",
+    "title": "The Guy She Liked Was a Girl Friend.",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:27+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "cec21a88-8190-4518-9334-e3b93bc6c953",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "26.1",
+    "createdAt": "2022-11-06T09:03:12+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 1,
+    "publishAt": "2022-11-06T09:03:13+00:00",
+    "readableAt": "2022-11-06T09:03:13+00:00",
+    "title": "I Kind of Wanted to Make Some Goods That These Two Might Have...",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:31+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "29efbeb8-8832-4490-abad-a99df3ef8d69",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "27",
+    "createdAt": "2022-11-13T11:34:47+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-11-13T11:34:47+00:00",
+    "readableAt": "2022-11-13T11:34:47+00:00",
+    "title": "I’m the Only One Who Knows Who My Crush (A Girl) Is.",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:32+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "0234e940-f7de-4180-85ca-0aa9e2e8368e",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "28",
+    "createdAt": "2022-11-20T12:00:07+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-11-20T12:00:08+00:00",
+    "readableAt": "2022-11-20T12:00:08+00:00",
+    "title": "Someone’s Going to Get Blinded",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:33+00:00",
+    "version": 7,
+    "volume": "1"
+   },
+   "id": "bbd45329-ecfc-4c56-bce2-70b21bc4c1f4",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "29",
+    "createdAt": "2022-11-27T11:44:22+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-11-27T11:44:22+00:00",
+    "readableAt": "2022-11-27T11:44:22+00:00",
+    "title": "She’s the Only One I Refuse to Share.",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:35+00:00",
+    "version": 6,
+    "volume": "1"
+   },
+   "id": "d006a355-c8c7-4b28-b12c-ccc6fc6585c1",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "30",
+    "createdAt": "2022-12-04T09:50:58+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-12-04T09:50:59+00:00",
+    "readableAt": "2022-12-04T09:50:59+00:00",
+    "title": "If It's These Two",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:37+00:00",
+    "version": 7,
+    "volume": "1"
+   },
+   "id": "31df7fbd-fb40-4cc3-8b30-1e85ec777b6a",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "31",
+    "createdAt": "2022-12-18T10:28:31+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-12-18T10:28:32+00:00",
+    "readableAt": "2022-12-18T10:28:32+00:00",
+    "title": "An Unexpected Encounter With Her Crush (A Girl)",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:40+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "d7d4e376-8f4e-413b-9e7d-3891ad63cd56",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "32",
+    "createdAt": "2022-12-25T17:47:56+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2022-12-25T17:47:56+00:00",
+    "readableAt": "2022-12-25T17:47:56+00:00",
+    "title": "Telepathy",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:43+00:00",
+    "version": 5,
+    "volume": "1"
+   },
+   "id": "44acecf5-71f0-4e00-83e9-8d25a0e95753",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "33",
+    "createdAt": "2023-01-08T11:16:50+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-01-08T11:16:50+00:00",
+    "readableAt": "2023-01-08T11:16:50+00:00",
+    "title": "Wish, and You Shall Receive",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:45+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "6e6f79f8-1df6-447b-85e9-ec62709688b5",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "34",
+    "createdAt": "2023-01-15T11:05:17+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-01-15T11:05:17+00:00",
+    "readableAt": "2023-01-15T11:05:17+00:00",
+    "title": "Most Likely, It’s Not Her Imagination",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:46+00:00",
+    "version": 6,
+    "volume": "1"
+   },
+   "id": "03dc7e7a-c3f1-4290-9887-b1c5d1abe088",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "35",
+    "createdAt": "2023-01-22T10:25:31+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-01-22T10:25:32+00:00",
+    "readableAt": "2023-01-22T10:25:32+00:00",
+    "title": "Peacemaker",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:48+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "56adf049-131f-4d4c-9eb5-cfc3425c385c",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "36",
+    "createdAt": "2023-01-29T11:09:19+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-01-29T11:09:20+00:00",
+    "readableAt": "2023-01-29T11:09:20+00:00",
+    "title": "Trouble Chaser",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:49+00:00",
+    "version": 4,
+    "volume": "1"
+   },
+   "id": "b96a4d2e-a1a0-46e0-846f-5662050194a3",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "37",
+    "createdAt": "2023-02-05T11:46:19+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-02-05T11:46:19+00:00",
+    "readableAt": "2023-02-05T11:46:19+00:00",
+    "title": "The World’s Most Beautiful Sound",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:50+00:00",
+    "version": 8,
+    "volume": "1"
+   },
+   "id": "575bff2f-d1bc-433f-b9f1-42c89bd3818f",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "37.1",
+    "createdAt": "2023-02-12T09:33:40+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 2,
+    "publishAt": "2023-02-12T09:33:40+00:00",
+    "readableAt": "2023-02-12T09:33:40+00:00",
+    "title": "Smoothly (Valentine's day twitter pic - Landscape and portrait orientation)",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:15:51+00:00",
+    "version": 8,
+    "volume": "1"
+   },
+   "id": "aa58491f-b20a-4dd7-81f6-30052dcffd44",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "37.5",
+    "createdAt": "2023-05-24T20:17:50+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 18,
+    "publishAt": "2023-05-24T20:17:50+00:00",
+    "readableAt": "2023-05-24T20:17:50+00:00",
+    "title": "Rhythm B",
+    "translatedLanguage": "en",
+    "updatedAt": "2023-06-26T00:19:55+00:00",
+    "version": 7,
+    "volume": "1"
+   },
+   "id": "2ec45beb-c6eb-4b21-a712-4ffcb140e927",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "38",
+    "createdAt": "2023-02-19T10:33:25+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-02-19T10:33:26+00:00",
+    "readableAt": "2023-02-19T10:33:26+00:00",
+    "title": "She Came to the Bedroom of Her Oshi (A Girl)",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:11+00:00",
+    "version": 7,
+    "volume": "2"
+   },
+   "id": "5bf4b47a-e4e6-4a38-a1ec-ddf217f23884",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "38.1",
+    "createdAt": "2023-02-28T22:18:22+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 1,
+    "publishAt": "2023-03-01T06:28:20+00:00",
+    "readableAt": "2023-03-01T06:28:20+00:00",
+    "title": "2013 > 2023",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:12+00:00",
+    "version": 4,
+    "volume": "2"
+   },
+   "id": "9831b92b-8f84-4e2f-ae0a-e9e84f1777a4",
+   "relationships": [
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "39",
+    "createdAt": "2023-03-05T10:46:54+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-03-05T10:46:55+00:00",
+    "readableAt": "2023-03-05T10:46:55+00:00",
+    "title": "It Struck a Chord",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:13+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "a69bf537-0a45-4a7e-bba2-044c16620f49",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "40",
+    "createdAt": "2023-04-09T09:12:52+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-04-09T09:12:52+00:00",
+    "readableAt": "2023-04-09T09:12:52+00:00",
+    "title": "The Spring of Ms Oblivious",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:15+00:00",
+    "version": 12,
+    "volume": "2"
+   },
+   "id": "1ef88821-7eb5-433b-8e9e-70b15a2e97c1",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "41",
+    "createdAt": "2023-04-16T10:26:05+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-04-16T10:26:06+00:00",
+    "readableAt": "2023-04-16T10:26:06+00:00",
+    "title": "My Niece’s Now a Third Year",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:17+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "202cec69-47ed-42f4-bfc3-9f8d3eade120",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "42",
+    "createdAt": "2023-04-23T10:59:56+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-04-23T10:59:58+00:00",
+    "readableAt": "2023-04-23T10:59:58+00:00",
+    "title": "It's About Time She Stopped Trying to Run Away",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:18+00:00",
+    "version": 8,
+    "volume": "2"
+   },
+   "id": "e7dbda1d-efe5-4c5b-b138-01c9515c2ee0",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "43",
+    "createdAt": "2023-05-07T09:44:53+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-05-07T09:44:53+00:00",
+    "readableAt": "2023-05-07T09:44:53+00:00",
+    "title": "Two Worlds",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:21+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "95ec21ab-db13-4dbb-be8d-9e39cb69369a",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "43.1",
+    "createdAt": "2023-05-10T19:56:03+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 9,
+    "publishAt": "2023-05-10T19:56:04+00:00",
+    "readableAt": "2023-05-10T19:56:04+00:00",
+    "title": "Moonlight Magazine Spring Edition",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:22+00:00",
+    "version": 7,
+    "volume": "2"
+   },
+   "id": "60ef49ce-fdff-487c-a5f7-7d51fd19086b",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "44",
+    "createdAt": "2023-05-14T09:05:57+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-05-14T09:05:57+00:00",
+    "readableAt": "2023-05-14T09:05:57+00:00",
+    "title": "It’s Hard to Keep Up With Lots of Things",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:22+00:00",
+    "version": 8,
+    "volume": "2"
+   },
+   "id": "d9b46271-a4c2-46bf-b979-fa22fcea5b15",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "45",
+    "createdAt": "2023-05-21T11:41:27+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-05-21T11:41:27+00:00",
+    "readableAt": "2023-05-21T11:41:27+00:00",
+    "title": "Battle for a Niece",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:29+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "1d1a7565-405f-4ee8-b904-e5be6fdbd146",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "45.1",
+    "createdAt": "2023-05-29T06:35:31+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 1,
+    "publishAt": "2023-05-29T06:35:31+00:00",
+    "readableAt": "2023-05-29T06:35:31+00:00",
+    "title": "Shared Bathroom",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:30+00:00",
+    "version": 4,
+    "volume": "2"
+   },
+   "id": "39e1a345-db9e-4894-86a9-9e8e1b384a7b",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "46",
+    "createdAt": "2023-06-04T09:20:07+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-06-04T09:20:07+00:00",
+    "readableAt": "2023-06-04T09:20:07+00:00",
+    "title": "Capacity Exceeded",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:31+00:00",
+    "version": 7,
+    "volume": "2"
+   },
+   "id": "ccd5274a-c8df-4c5a-81db-3faef535e3d2",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "46.1",
+    "createdAt": "2023-06-08T21:06:07+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 9,
+    "publishAt": "2023-06-08T21:06:07+00:00",
+    "readableAt": "2023-06-08T21:06:07+00:00",
+    "title": "Moonlight Magazine Summer Edition",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:32+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "3a04f79a-7314-4f19-8c67-b3f249731f2d",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "47",
+    "createdAt": "2023-06-11T10:48:02+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-06-11T10:48:03+00:00",
+    "readableAt": "2023-06-11T10:48:03+00:00",
+    "title": "Girls Are Cute After All",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:33+00:00",
+    "version": 7,
+    "volume": "2"
+   },
+   "id": "6265bbf1-6c9b-49f9-8635-494a5f3d7541",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "48",
+    "createdAt": "2023-06-18T12:15:05+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-06-18T12:15:06+00:00",
+    "readableAt": "2023-06-18T12:15:06+00:00",
+    "title": "She Wanted to Know but She Didn’t Want to Know",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:34+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "76d0ea16-4ad4-4fb2-8ad9-f5e198907a0d",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "49",
+    "createdAt": "2023-06-25T09:42:07+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-06-25T09:42:08+00:00",
+    "readableAt": "2023-06-25T09:42:08+00:00",
+    "title": "Our Last Song Together",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:35+00:00",
+    "version": 4,
+    "volume": "2"
+   },
+   "id": "da63291a-3538-4635-a604-48d44528ecb1",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "50",
+    "createdAt": "2023-07-03T16:13:38+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-07-03T16:13:39+00:00",
+    "readableAt": "2023-07-03T16:13:39+00:00",
+    "title": "Past and Present Intersect",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:38+00:00",
+    "version": 7,
+    "volume": "2"
+   },
+   "id": "5aa058b9-bd04-4958-b788-4aa99bef8075",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "50.1",
+    "createdAt": "2023-07-06T21:33:15+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 8,
+    "publishAt": "2023-07-06T21:33:15+00:00",
+    "readableAt": "2023-07-06T21:33:15+00:00",
+    "title": "Moonlight Magazine Autumn Edition",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:39+00:00",
+    "version": 4,
+    "volume": "2"
+   },
+   "id": "b105bffa-d607-4c24-95b1-36438119c1ed",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "51",
+    "createdAt": "2023-07-09T08:28:35+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-07-09T08:28:36+00:00",
+    "readableAt": "2023-07-09T08:28:36+00:00",
+    "title": "Gravitational Pull",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:40+00:00",
+    "version": 10,
+    "volume": "2"
+   },
+   "id": "8d8c8b79-624e-4350-9c56-d949614e9480",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "52",
+    "createdAt": "2023-07-16T08:34:30+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-07-16T08:34:31+00:00",
+    "readableAt": "2023-07-16T08:34:31+00:00",
+    "title": "My Hero",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:41+00:00",
+    "version": 7,
+    "volume": "2"
+   },
+   "id": "930eb492-4c3e-42d1-a954-0090c5c81d3d",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "53",
+    "createdAt": "2023-07-30T11:48:11+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 5,
+    "publishAt": "2023-07-30T11:48:11+00:00",
+    "readableAt": "2023-07-30T11:48:11+00:00",
+    "title": "What Happens When an Introvert Sits Next to a Gyaru",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:43+00:00",
+    "version": 11,
+    "volume": "2"
+   },
+   "id": "5d9fe90a-335a-4e6e-a278-750218486e7a",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "54",
+    "createdAt": "2023-08-06T10:01:28+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-08-06T10:01:29+00:00",
+    "readableAt": "2023-08-06T10:01:29+00:00",
+    "title": "The Gyaru's Stratagem",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:47+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "341e31f0-2861-4180-8e79-46b0026d0234",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "55",
+    "createdAt": "2023-08-13T11:03:14+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-08-13T11:03:15+00:00",
+    "readableAt": "2023-08-13T11:03:15+00:00",
+    "title": "Hmmm, a Friend...?",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:48+00:00",
+    "version": 4,
+    "volume": "2"
+   },
+   "id": "68ff9a9e-47b2-458d-a648-937d5265d626",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "56",
+    "createdAt": "2023-08-27T09:53:19+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-08-27T09:53:20+00:00",
+    "readableAt": "2023-08-27T09:53:20+00:00",
+    "title": "An Introvert and a Gyaru’s Girls’ Night.",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:50+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "0e6b2c67-9094-4345-8f2c-a7823a5e47af",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "57",
+    "createdAt": "2023-09-10T10:47:07+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-09-10T10:47:08+00:00",
+    "readableAt": "2023-09-10T10:47:08+00:00",
+    "title": "It's Suffocating",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:52+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "1bd0ad37-1a09-4a14-bd3a-8e8a29bc82a5",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "58",
+    "createdAt": "2023-09-17T10:56:58+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-09-17T10:56:58+00:00",
+    "readableAt": "2023-09-17T10:56:58+00:00",
+    "title": "Chameleon",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:53+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "fb819b5b-d6b7-43b5-a99f-3c6051ffb896",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "59",
+    "createdAt": "2023-09-24T10:33:08+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-09-24T10:33:09+00:00",
+    "readableAt": "2023-09-24T10:33:09+00:00",
+    "title": "This Is Love",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:55+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "c3a7a871-2625-49ee-9a0f-5e21882f6a75",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "60",
+    "createdAt": "2023-10-01T09:37:35+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-10-01T09:37:35+00:00",
+    "readableAt": "2023-10-01T09:37:35+00:00",
+    "title": "Special",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:53:59+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "14e5eace-fe08-4a78-b2f5-5ff82e8112e7",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "61",
+    "createdAt": "2023-10-08T11:20:26+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-10-08T11:20:26+00:00",
+    "readableAt": "2023-10-08T11:20:26+00:00",
+    "title": "His Precious Niece Hasn’t Come Home",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:01+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "7488933d-68c9-451c-b829-cd7d539a71cb",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "61.1",
+    "createdAt": "2023-10-08T17:16:09+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 10,
+    "publishAt": "2023-10-08T17:16:09+00:00",
+    "readableAt": "2023-10-08T17:16:09+00:00",
+    "title": "Moonlight Magazine Winter Edition",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:01+00:00",
+    "version": 8,
+    "volume": "2"
+   },
+   "id": "83ebcc9a-a50f-408c-a776-f41dfe6d15d2",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "62",
+    "createdAt": "2023-10-15T11:12:08+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-10-15T11:12:09+00:00",
+    "readableAt": "2023-10-15T11:12:09+00:00",
+    "title": "It’s Not a Boyfriend!!!",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:03+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "1d7afa2a-5526-404d-a8ad-ee360c33aaa4",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "63",
+    "createdAt": "2023-10-22T11:58:00+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-10-22T11:58:00+00:00",
+    "readableAt": "2023-10-22T11:58:00+00:00",
+    "title": "A Girl With 120 Points in Persuasion",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:05+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "3a9ddf0c-ce40-49f7-abbf-b633711aa763",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "64",
+    "createdAt": "2023-10-29T10:44:10+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-10-29T10:44:11+00:00",
+    "readableAt": "2023-10-29T10:44:11+00:00",
+    "title": "Koga-san's Motivation Switch",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:08+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "42e1e2e3-7c14-41e7-9be3-d7b6236409ac",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "65",
+    "createdAt": "2023-11-05T12:33:30+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-11-05T12:33:31+00:00",
+    "readableAt": "2023-11-05T12:33:31+00:00",
+    "title": "These Are the Songs I Want to Listen To",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:11+00:00",
+    "version": 4,
+    "volume": "2"
+   },
+   "id": "3c1f32a6-4062-4bef-87db-20b033a93048",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "66",
+    "createdAt": "2023-11-19T10:13:09+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-11-19T10:13:10+00:00",
+    "readableAt": "2023-11-19T10:13:10+00:00",
+    "title": "Uncle, Niece and Music",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:14+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "c7ad19f5-9f8e-49dd-84c3-05b05c133140",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "67",
+    "createdAt": "2023-11-26T10:39:53+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-11-26T10:39:54+00:00",
+    "readableAt": "2023-11-26T10:39:54+00:00",
+    "title": "Distance",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:15+00:00",
+    "version": 4,
+    "volume": "2"
+   },
+   "id": "1f667211-e80d-4b01-a2b4-ffe1a2be5860",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "68",
+    "createdAt": "2023-12-03T11:06:54+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-12-03T11:06:54+00:00",
+    "readableAt": "2023-12-03T11:06:54+00:00",
+    "title": "We, on the Waiting Side",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:16+00:00",
+    "version": 6,
+    "volume": "2"
+   },
+   "id": "9f6b9a02-3514-46fe-ba25-3e1a175574d3",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "69",
+    "createdAt": "2023-12-10T10:53:04+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-12-10T10:53:04+00:00",
+    "readableAt": "2023-12-10T10:53:04+00:00",
+    "title": "A Message to That Girl",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:18+00:00",
+    "version": 7,
+    "volume": "2"
+   },
+   "id": "7f898cbd-4061-442b-8751-a8eed8a5280e",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "70",
+    "createdAt": "2023-12-17T10:25:03+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-12-17T10:25:04+00:00",
+    "readableAt": "2023-12-17T10:25:04+00:00",
+    "title": "My Star",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:19+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "b789568a-c461-4698-8617-ceb65bf1ec4a",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "71",
+    "createdAt": "2023-12-24T13:16:14+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-12-24T13:16:15+00:00",
+    "readableAt": "2023-12-24T13:16:15+00:00",
+    "title": "My Rock",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:21+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "6dcbd986-6a6f-47cd-967b-c36f70f83400",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "72",
+    "createdAt": "2023-12-31T11:28:01+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2023-12-31T11:28:02+00:00",
+    "readableAt": "2023-12-31T11:28:02+00:00",
+    "title": "What Connected Us Was Music",
+    "translatedLanguage": "en",
+    "updatedAt": "2024-05-24T06:54:23+00:00",
+    "version": 5,
+    "volume": "2"
+   },
+   "id": "8740fe66-3f03-4003-88e0-793aabcaec45",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "73",
+    "createdAt": "2024-02-04T11:52:10+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-02-04T11:52:10+00:00",
+    "readableAt": "2024-02-04T11:52:10+00:00",
+    "title": "Both In Sickness...",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:17:04+00:00",
+    "version": 6,
+    "volume": "3"
+   },
+   "id": "4c5d147b-002f-4afa-b47d-f5ab2b215b64",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "74",
+    "createdAt": "2024-02-11T12:49:59+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-02-11T12:50:00+00:00",
+    "readableAt": "2024-02-11T12:50:00+00:00",
+    "title": "There’s Nothing to Be Afraid Of",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:17:17+00:00",
+    "version": 4,
+    "volume": "3"
+   },
+   "id": "2b059b56-0647-4e28-9136-07fa2aee8da4",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "75",
+    "createdAt": "2024-02-18T11:36:08+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-02-18T11:36:09+00:00",
+    "readableAt": "2024-02-18T11:36:09+00:00",
+    "title": "Koga-san and “Onii-san”",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:17:27+00:00",
+    "version": 5,
+    "volume": "3"
+   },
+   "id": "1e8b3b61-3fe4-4569-8e5a-be5bcb3333ef",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "76",
+    "createdAt": "2024-02-25T10:41:54+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-02-25T10:41:54+00:00",
+    "readableAt": "2024-02-25T10:41:54+00:00",
+    "title": "Me and “Him”",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:17:37+00:00",
+    "version": 4,
+    "volume": "3"
+   },
+   "id": "e1efd31a-02c2-486d-8ae8-d2800664634a",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "77",
+    "createdAt": "2024-03-10T10:58:27+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-03-10T10:58:28+00:00",
+    "readableAt": "2024-03-10T10:58:28+00:00",
+    "title": "I'm Just Being Half-Assed Though",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:17:49+00:00",
+    "version": 7,
+    "volume": "3"
+   },
+   "id": "a72e6229-0757-4c78-b63c-52aa5a0b21da",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "78",
+    "createdAt": "2024-03-17T10:56:49+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-03-17T10:56:50+00:00",
+    "readableAt": "2024-03-17T10:56:50+00:00",
+    "title": "You're Too Obvious",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:17:59+00:00",
+    "version": 5,
+    "volume": "3"
+   },
+   "id": "635a948d-443e-436a-bb75-85be1e757b2e",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "79",
+    "createdAt": "2024-03-24T10:11:59+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-03-24T10:12:00+00:00",
+    "readableAt": "2024-03-24T10:12:00+00:00",
+    "title": "My Crush Is a Loyal Dog",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:18:08+00:00",
+    "version": 5,
+    "volume": "3"
+   },
+   "id": "1f69f950-3b1a-4446-a7fb-9b450503d81a",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "80",
+    "createdAt": "2024-03-31T13:39:02+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-03-31T13:39:03+00:00",
+    "readableAt": "2024-03-31T13:39:03+00:00",
+    "title": "A Place Where Worlds Connect",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:18:21+00:00",
+    "version": 6,
+    "volume": "3"
+   },
+   "id": "9dd7d308-460b-40da-b2dd-6fe0e9a5229d",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "81",
+    "createdAt": "2024-04-07T10:54:27+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-04-07T10:54:28+00:00",
+    "readableAt": "2024-04-07T10:54:28+00:00",
+    "title": "Homework For Music Lovers",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:18:32+00:00",
+    "version": 9,
+    "volume": "3"
+   },
+   "id": "878bf8f7-e63e-4350-8fbf-68b61892ebdc",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "82",
+    "createdAt": "2024-04-14T11:02:49+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-04-14T11:02:50+00:00",
+    "readableAt": "2024-04-14T11:02:50+00:00",
+    "title": "My Oasis",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:18:42+00:00",
+    "version": 5,
+    "volume": "3"
+   },
+   "id": "e277816c-6063-4f45-815d-2e941c90f2ba",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "83",
+    "createdAt": "2024-04-21T11:11:28+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-04-21T11:11:29+00:00",
+    "readableAt": "2024-04-21T11:11:29+00:00",
+    "title": "My Standpoint",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:18:54+00:00",
+    "version": 9,
+    "volume": "3"
+   },
+   "id": "5330dd88-ca49-4510-a1ba-7c855db1eda7",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "83.1",
+    "createdAt": "2024-05-02T13:06:31+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 8,
+    "publishAt": "2024-05-02T13:06:32+00:00",
+    "readableAt": "2024-05-02T13:06:32+00:00",
+    "title": "Drama CD Mini Manga",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:19:13+00:00",
+    "version": 10,
+    "volume": "3"
+   },
+   "id": "3a85f6ef-84ca-414c-a1e5-5fdf1e0e72ff",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "84",
+    "createdAt": "2024-05-05T09:53:32+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-05-05T09:53:33+00:00",
+    "readableAt": "2024-05-05T09:53:33+00:00",
+    "title": "Girls Who Can't Sleep",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:19:03+00:00",
+    "version": 10,
+    "volume": "3"
+   },
+   "id": "7d7dd2b4-ffc5-4f8f-8615-0db220316016",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  },
+  {
+   "attributes": {
+    "chapter": "85",
+    "createdAt": "2024-05-12T10:40:14+00:00",
+    "externalUrl": null,
+    "isUnavailable": false,
+    "pages": 4,
+    "publishAt": "2024-05-12T10:40:15+00:00",
+    "readableAt": "2024-05-12T10:40:15+00:00",
+    "title": "The Magic",
+    "translatedLanguage": "en",
+    "updatedAt": "2025-02-24T07:19:24+00:00",
+    "version": 4,
+    "volume": "3"
+   },
+   "id": "1d113f7c-145d-4c69-86ed-cf78b520c93a",
+   "relationships": [
+    {
+     "attributes": {
+      "altNames": [],
+      "inactive": false,
+      "locked": true,
+      "name": "Rehashed Scans",
+      "official": false,
+      "verified": false,
+      "version": 33
+     },
+     "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+     "type": "scanlation_group"
+    },
+    {
+     "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+     "type": "manga"
+    },
+    {
+     "attributes": {
+      "username": "uploader-redacted"
+     },
+     "id": "00000000-0000-4000-8000-0000000000aa",
+     "type": "user"
+    }
+   ],
+   "type": "chapter"
+  }
+ ],
+ "limit": 100,
+ "offset": 0,
+ "response": "collection",
+ "result": "ok",
+ "total": 214
+}

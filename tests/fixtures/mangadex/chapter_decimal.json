@@ -1,0 +1,48 @@
+{
+ "data": {
+  "attributes": {
+   "chapter": "152.5",
+   "createdAt": "2026-04-06T15:51:26+00:00",
+   "externalUrl": null,
+   "isUnavailable": false,
+   "pages": 7,
+   "publishAt": "2026-04-06T15:51:26+00:00",
+   "readableAt": "2026-04-06T15:51:26+00:00",
+   "title": "Moonlight Magazine - Winter 2026 Edition (Gamers Shop Volume 4 Bonus)",
+   "translatedLanguage": "en",
+   "updatedAt": "2026-04-06T15:54:00+00:00",
+   "version": 3,
+   "volume": "4"
+  },
+  "id": "cf36caad-2c81-455a-96c1-1f0f89b5e3f9",
+  "relationships": [
+   {
+    "attributes": {
+     "altNames": [],
+     "inactive": false,
+     "locked": true,
+     "name": "Rehashed Scans",
+     "official": false,
+     "verified": false,
+     "version": 33
+    },
+    "id": "7b732453-78c6-43c4-9e07-75a201f97a8a",
+    "type": "scanlation_group"
+   },
+   {
+    "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+    "type": "manga"
+   },
+   {
+    "attributes": {
+     "username": "uploader-redacted"
+    },
+    "id": "00000000-0000-4000-8000-0000000000aa",
+    "type": "user"
+   }
+  ],
+  "type": "chapter"
+ },
+ "response": "entity",
+ "result": "ok"
+}

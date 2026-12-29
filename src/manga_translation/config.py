@@ -29,3 +29,14 @@ class Settings(BaseSettings):
 
     test_migration_database_url: PostgresDsn | None = None
     """Test database as the owner role; integration tests migrate it with this URL."""
+
+    # MangaDex client (Issue #12). Defaults match ``MangaDexClientConfig``; ``application``
+    # builds that config from these fields (ingestion does not read Settings).
+    mangadex_api_base: str = "https://api.mangadex.org"
+    mangadex_report_url: str = "https://api.mangadex.network/report"
+    mangadex_user_agent: str = "MangaTranslationSystem/0.1 (local; non-commercial)"
+    """MangaDex requires a real User-Agent. Keep it generic: no personal data."""
+    mangadex_timeout_seconds: float = 30.0
+    mangadex_requests_per_second: float = 5.0
+    mangadex_at_home_requests_per_minute: float = 40.0
+    mangadex_max_retries: int = 3

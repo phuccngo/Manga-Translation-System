@@ -1,0 +1,244 @@
+{
+ "data": {
+  "attributes": {
+   "altTitles": [
+    {
+     "ja": "気になってる人が男じゃなかった"
+    },
+    {
+     "fr": "Le garçon qui l'intéressait n'en était en fait pas un"
+    },
+    {
+     "ru": "Парень, которым она увлечена, на самом деле не парень"
+    },
+    {
+     "az": "Onun maraqlandığı oğlan əslində heç oğlan deyilmiş"
+    },
+    {
+     "tr": "Hoşlandığı Çocuk Meğer Erkek Değilmiş"
+    },
+    {
+     "zh": "我在意的人不是异性"
+    },
+    {
+     "zh-hk": "我在意的人不是異性"
+    },
+    {
+     "zh-ro": "Wǒ zàiyì de rén bùshì yìxìng"
+    },
+    {
+     "id": "Pria Yang Dia Suka Ternyata Sama Sekali Bukan Pria"
+    },
+    {
+     "fr": "She wasn't a guy (Mangetsu)"
+    },
+    {
+     "th": "คนที่เธอปิ๊งความจริงไม่ใช่ผู้ชาย"
+    },
+    {
+     "es-la": "El chico que le gustaba no era un chico"
+    },
+    {
+     "vi": "Người Mà Tôi Để Ý Đến Không Phải Là Đàn Ông"
+    },
+    {
+     "uk": "Хлопець, який їй сподобався, — не хлопець"
+    },
+    {
+     "ca": "El noi en què estava interessada no era en cap cas un noi"
+    },
+    {
+     "en": "The Guy She Was Interested in Wasn't a Guy at All"
+    },
+    {
+     "es": "El Chico Que Me Gusta No Es Un Chico"
+    },
+    {
+     "pt-br": "O cara de que estou a fim não era um cara?!"
+    },
+    {
+     "en": "The Green Yuri"
+    }
+   ],
+   "availableTranslatedLanguages": [
+    "es-la",
+    "pt-br",
+    "uk",
+    "en",
+    "tr",
+    "id",
+    "pt",
+    "fr",
+    "es",
+    "ru",
+    "cs",
+    "ar",
+    "sr",
+    "ca",
+    "pl",
+    "la",
+    "mn",
+    "he"
+   ],
+   "chapterNumbersResetOnNewVolume": false,
+   "contentRating": "safe",
+   "createdAt": "2022-04-10T13:05:17+00:00",
+   "description": {},
+   "isLocked": true,
+   "lastChapter": null,
+   "lastVolume": null,
+   "latestUploadedChapter": "eeeb29c6-ce6e-4833-a5fa-1dbaaa5de1e4",
+   "links": {
+    "al": "149544",
+    "amz": "https://www.amazon.co.jp/dp/B0C3HDP7DS",
+    "ap": "the-guy-she-was-interested-in-wasnt-a-guy-at-all",
+    "bw": "series/411030",
+    "ebj": "https://ebookjapan.yahoo.co.jp/books/759188/",
+    "engtl": "https://yenpress.com/series/the-guy-she-was-interested-in-wasn-t-a-guy-at-all",
+    "kt": "63232",
+    "mal": "155861",
+    "mu": "d86l207",
+    "raw": "https://twitter.com/agu_knzm/status/1512998788025110532"
+   },
+   "officialLinks": null,
+   "originalLanguage": "ja",
+   "publicationDemographic": null,
+   "state": "published",
+   "status": "ongoing",
+   "tags": [
+    {
+     "attributes": {
+      "description": {},
+      "group": "format",
+      "name": {
+       "en": "Award Winning"
+      },
+      "version": 1
+     },
+     "id": "0a39b5a1-b235-4886-a747-1d05d216532d",
+     "relationships": [],
+     "type": "tag"
+    },
+    {
+     "attributes": {
+      "description": {},
+      "group": "genre",
+      "name": {
+       "en": "Romance"
+      },
+      "version": 1
+     },
+     "id": "423e2eae-a7a2-4a8b-ac03-a8351462d71d",
+     "relationships": [],
+     "type": "tag"
+    },
+    {
+     "attributes": {
+      "description": {},
+      "group": "genre",
+      "name": {
+       "en": "Girls' Love"
+      },
+      "version": 1
+     },
+     "id": "a3c67850-4684-404e-9b7f-c69850ee5da6",
+     "relationships": [],
+     "type": "tag"
+    },
+    {
+     "attributes": {
+      "description": {},
+      "group": "theme",
+      "name": {
+       "en": "School Life"
+      },
+      "version": 1
+     },
+     "id": "caaa44eb-cd40-4177-b930-79d3ef2afe87",
+     "relationships": [],
+     "type": "tag"
+    },
+    {
+     "attributes": {
+      "description": {},
+      "group": "format",
+      "name": {
+       "en": "Web Comic"
+      },
+      "version": 1
+     },
+     "id": "e197df38-d0e7-43b5-9b09-2842d0c326dd",
+     "relationships": [],
+     "type": "tag"
+    },
+    {
+     "attributes": {
+      "description": {},
+      "group": "genre",
+      "name": {
+       "en": "Slice of Life"
+      },
+      "version": 1
+     },
+     "id": "e5301a23-ebd9-49dd-a0cb-2add944c7fe9",
+     "relationships": [],
+     "type": "tag"
+    },
+    {
+     "attributes": {
+      "description": {},
+      "group": "theme",
+      "name": {
+       "en": "Music"
+      },
+      "version": 1
+     },
+     "id": "f42fbf9e-188a-447b-9fdc-f19dc1e4d685",
+     "relationships": [],
+     "type": "tag"
+    },
+    {
+     "attributes": {
+      "description": {},
+      "group": "theme",
+      "name": {
+       "en": "Gyaru"
+      },
+      "version": 1
+     },
+     "id": "fad12b5e-68ba-460e-b933-9ae8318f5b65",
+     "relationships": [],
+     "type": "tag"
+    }
+   ],
+   "title": {
+    "ja-ro": "Ki ni Natteru Hito ga Otoko ja Nakatta"
+   },
+   "updatedAt": "2026-03-14T02:22:17+00:00",
+   "version": 86,
+   "year": 2022
+  },
+  "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+  "relationships": [
+   {
+    "id": "12f9c76e-036f-4622-95aa-88aa54b3433a",
+    "type": "author"
+   },
+   {
+    "id": "12f9c76e-036f-4622-95aa-88aa54b3433a",
+    "type": "artist"
+   },
+   {
+    "id": "5f81a95a-cf5f-480b-82e1-93b390e66f94",
+    "type": "cover_art"
+   },
+   {
+    "id": "6db15b12-bac4-4a80-87c1-713ff4447c6e",
+    "type": "creator"
+   }
+  ],
+  "type": "manga"
+ },
+ "response": "entity",
+ "result": "ok"
+}
