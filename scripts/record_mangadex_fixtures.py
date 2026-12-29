@@ -33,6 +33,8 @@ CHAPTER_EXTERNAL_ID = "2fa99504-9691-4e51-be8f-57da9c431309"
 """One Piece chapter 1202 (en): licensed, ``externalUrl`` on MANGA Plus, 0 pages."""
 CHAPTER_MULTI_GROUP_ID = "cddae261-7cda-48a1-9e28-abe726113488"
 """Kage no Jitsuryokusha ni Naritakute! chapter 1 (fr), released by two groups together."""
+CHAPTER_NO_GROUP_ID = "af9a4326-9934-41bb-b666-fd5d8784fe4b"
+"""Ki ni Natteru Hito ga Otoko ja Nakatta chapter 1 (en), uploaded without a scanlation group."""
 MISSING_ID = "00000000-0000-4000-8000-000000000000"
 REDACTED_USER_ID = "00000000-0000-4000-8000-0000000000aa"
 
@@ -59,6 +61,7 @@ REQUESTS: list[tuple[str, str, dict[str, Any] | None]] = [
     ("chapter_decimal.json", f"/chapter/{CHAPTER_DECIMAL_ID}", CHAPTER_PARAMS),
     ("chapter_external.json", f"/chapter/{CHAPTER_EXTERNAL_ID}", CHAPTER_PARAMS),
     ("chapter_multi_group.json", f"/chapter/{CHAPTER_MULTI_GROUP_ID}", CHAPTER_PARAMS),
+    ("chapter_no_group.json", f"/chapter/{CHAPTER_NO_GROUP_ID}", CHAPTER_PARAMS),
     ("at_home_server.json", f"/at-home/server/{CHAPTER_DECIMAL_ID}", None),
     ("error_not_found.json", f"/manga/{MISSING_ID}", None),
     (
@@ -90,13 +93,15 @@ def redact(value: Any) -> Any:
     return value
 
 
-async def record(out: Path) -> None:
+async def record(out: Path, only: set[str] | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     bucket = TokenBucket(1.0, 1)
     async with httpx.AsyncClient(
         base_url=DEFAULT_API_URL, headers={"User-Agent": DEFAULT_USER_AGENT}, timeout=30
     ) as http:
         for name, path, params in REQUESTS:
+            if only is not None and name not in only:
+                continue
             await bucket.acquire()
             response = await http.get(path, params=params)
             body = redact(response.json())
@@ -113,13 +118,19 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="apply the redaction to the JSON files already in --out, without any request",
     )
+    parser.add_argument(
+        "--only",
+        action="append",
+        choices=[name for name, _, _ in REQUESTS],
+        help="record only this file (repeatable); the other fixtures are left untouched",
+    )
     args = parser.parse_args(argv)
     if args.redact_only:
         for path in sorted(args.out.glob("*.json")):
             body = redact(json.loads(path.read_text(encoding="utf-8")))
             path.write_text(_dump(body), encoding="utf-8", newline="\n")
         return 0
-    asyncio.run(record(args.out))
+    asyncio.run(record(args.out, set(args.only) if args.only else None))
     return 0
 
 

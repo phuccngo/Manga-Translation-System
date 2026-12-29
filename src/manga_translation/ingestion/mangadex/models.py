@@ -80,7 +80,8 @@ class Chapter(_Model):
     """Chapter number as published: may be null (oneshot) or decimal ("10.5")."""
     volume: str | None = None
     title: str | None = None
-    translated_language: str
+    translated_language: str | None
+    """None when MangaDex gives no language; callers must report it, never guess."""
     version: int
     pages: int
     external_url: str | None = None
@@ -173,7 +174,7 @@ class _RawChapterAttributes(_Raw):
     chapter: str | None = None
     volume: str | None = None
     title: str | None = None
-    translated_language: str
+    translated_language: str | None = None
     version: int
     pages: int
     external_url: str | None = None
@@ -294,7 +295,7 @@ def _chapter_from_entity(entity: _RawEntity) -> Chapter:
         chapter=attrs.chapter,
         volume=attrs.volume,
         title=attrs.title,
-        translated_language=attrs.translated_language,
+        translated_language=attrs.translated_language or None,
         version=attrs.version,
         pages=attrs.pages,
         external_url=attrs.external_url,

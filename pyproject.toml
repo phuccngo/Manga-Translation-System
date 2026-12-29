@@ -153,6 +153,24 @@ forbidden_modules = [
 ]
 
 [[tool.importlinter.contracts]]
+name = "temporary CLI only goes through application (Issue #14)"
+type = "forbidden"
+source_modules = ["manga_translation.cli"]
+forbidden_modules = [
+    "manga_translation.ingestion",
+    "manga_translation.storage",
+    "manga_translation.ocr",
+    "manga_translation.context",
+    "manga_translation.translation",
+    "manga_translation.imaging",
+    "manga_translation.output",
+    "manga_translation.jobs",
+]
+# The CLI calls application, which uses the business modules: only direct imports are
+# forbidden.
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
 name = "layers: web -> application -> business modules -> domain"
 type = "layers"
 layers = [

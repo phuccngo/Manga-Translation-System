@@ -175,3 +175,13 @@ def test_error_messages() -> None:
     limit = MangaDexPaginationLimitError("/chapter", 12000, 10000)
     assert limit.total == 12000
     assert "split the query" in str(limit)
+
+
+@pytest.mark.parametrize("value", [None, "", "missing"])
+def test_missing_language_is_none(value: str | None) -> None:
+    body = _chapter_body()
+    if value == "missing":
+        del body["data"]["attributes"]["translatedLanguage"]
+    else:
+        body["data"]["attributes"]["translatedLanguage"] = value
+    assert parse_chapter(body).translated_language is None
